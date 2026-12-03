@@ -61,3 +61,14 @@ Scale is user context, not calculated sizing. No deployment is performed.
 """
 
 BRIEF_PROMPT += "\nEnd with an Evidence used section that lists every supplied record ID exactly, followed by its source URL. Do not invent citations.\n"
+
+REQUIREMENTS_PROMPT += """
+Every populated value must be copied verbatim from the user request, not inferred.
+Do not add sample defaults such as sub-100ms, medium budget, compliance, or an existing stack.
+If an exact span is unavailable, use "not specified"; constraints must be exact excerpts.
+"""
+BRIEF_PROMPT += """
+Limit this draft to 350 words. Do not claim that a family meets a performance target.
+Avoid claims of compliance, guaranteed security, or suitability without supplied evidence.
+Prioritize the Evidence used section over optional elaboration.
+"""

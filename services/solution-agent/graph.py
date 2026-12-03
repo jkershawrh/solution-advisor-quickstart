@@ -154,6 +154,26 @@ def _extract_json(text: str) -> dict:
             pass
     raise ValueError("Model did not return a requirements object")
 
+def _checked_text(response) -> str:
+    metadata = getattr(response, "response_metadata", {}) or {}
+    if metadata.get("finish_reason") in {"length", "content_filter"}:
+        raise ValueError("Model output was truncated or filtered")
+    if not isinstance(response.content, str) or not response.content.strip():
+        raise ValueError("Model returned no text")
+    return response.content.strip()
+
+
+def _ground_requirements(requirements: dict, query: str) -> dict:
+    """Only retain exact user-provided spans; inferred values remain unknown."""
+    result = {}
+    for field in ("workload_type", "throughput_needed", "latency_requirements", "budget_range", "current_stack"):
+        value = requirements.get(field)
+        result[field] = value if isinstance(value, str) and value.strip() and value.casefold() in query.casefold() else "not specified"
+    constraints = requirements.get("constraints", [])
+    result["constraints"] = [x for x in constraints if isinstance(x, str) and x.strip() and x.casefold() in query.casefold()] if isinstance(constraints, list) else []
+    return result
+
+
 async def understand_requirements(state: SolutionState) -> dict:
     """Node 1: LLM extracts structured requirements from the customer query."""
     llm = _get_llm(max_tokens=512)
@@ -164,9 +184,10 @@ async def understand_requirements(state: SolutionState) -> dict:
             HumanMessage(content=state["query"]),
         ])
         latency_ms = int((time.monotonic() - start) * 1000)
-        requirements = _extract_json(response.content)
+        requirements = _extract_json(_checked_text(response))
         if not isinstance(requirements.get("workload_type"), str) or not requirements["workload_type"].strip():
             raise ValueError("Missing workload type")
+        requirements = _ground_requirements(requirements, state["query"])
     except Exception as exc:
         error = _safe_llm_error(exc)
         logger.error("RACMaaS requirement extraction failed: %s", error)
@@ -178,6 +199,7 @@ async def understand_requirements(state: SolutionState) -> dict:
         "inference_log": state.get("inference_log", []) + [{
             "node": "understand_requirements", "model": ADVISOR_MODEL,
             "latency_ms": latency_ms,
+            "finish_reason": (getattr(response, "response_metadata", {}) or {}).get("finish_reason"),
             **({"error": error} if "error" in locals() else {}),
         }],
     }
@@ -233,7 +255,7 @@ async def generate_brief(state: SolutionState) -> dict:
             HumanMessage(content=f"Generate the solution brief for: {state['query']}"),
         ])
         latency_ms = int((time.monotonic() - start) * 1000)
-        brief = response.content.strip()
+        brief = _checked_text(response)
         if not brief:
             raise ValueError("Empty model response")
     except Exception as exc:
@@ -248,6 +270,7 @@ async def generate_brief(state: SolutionState) -> dict:
         "inference_log": state.get("inference_log", []) + [{
             "node": "generate_brief", "model": ADVISOR_MODEL,
             "latency_ms": latency_ms,
+            "finish_reason": (getattr(response, "response_metadata", {}) or {}).get("finish_reason"),
             **({"error": error} if "error" in locals() else {}),
         }],
     }

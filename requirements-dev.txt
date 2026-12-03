@@ -1,5 +1,5 @@
 -c constraints.txt
 -r services/solution-agent/requirements.txt
 -r services/solution-tools/requirements.txt
-pytest>=8,<9
+pytest>=8,<10
 PyYAML>=6,<7

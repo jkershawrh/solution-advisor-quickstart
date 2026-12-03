@@ -6,4 +6,4 @@ Reference learner content remains in `intel-xeon6-ai-agent-201`; it has not been
 
 Imported deployment manifests have been replaced by the standalone Helm chart. Catalogs have been reduced to family-level product references and explicitly illustrative patterns. Release qualification remains pending in quickstart-readiness.md.
 
-Before publication, record upstream commit identities and confirm license/attribution for the extracted assets.
+The repository owner confirmed authorization to license the extracted code under Apache-2.0 on 2026-12-03. See LICENSE and NOTICE. The initial extraction is recorded by commit e108b01; application hardening and catalog replacement are tracked in this repository history.

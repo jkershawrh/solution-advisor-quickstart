@@ -13,3 +13,22 @@ def test_missing_fabricated_and_unknown_url_require_review():
     assert result["unknown_ids"]==["intel-made-up"]
     assert result["unknown_urls"]==["https://untrusted.invalid/claim"]
     assert result["uncited_ids"]==["intel-xeon6","pattern-retail-v1"]
+
+
+def test_invented_requirements_are_removed():
+    from graph import _ground_requirements
+    requirements={"workload_type":"inventory assistant", "latency_requirements":"sub-100ms", "budget_range":"medium", "current_stack":"on-premises", "constraints":["privacy controls","HIPAA compliance"]}
+    grounded=_ground_requirements(requirements,"We need an inventory assistant with privacy controls")
+    assert grounded["workload_type"]=="inventory assistant"
+    assert grounded["latency_requirements"]=="not specified"
+    assert grounded["budget_range"]=="not specified"
+    assert grounded["current_stack"]=="not specified"
+    assert grounded["constraints"]==["privacy controls"]
+
+
+def test_truncated_completion_is_not_a_successful_brief():
+    from types import SimpleNamespace
+    import pytest
+    from graph import _checked_text
+    with pytest.raises(ValueError,match="truncated"):
+        _checked_text(SimpleNamespace(content="unfinished",response_metadata={"finish_reason":"length"}))

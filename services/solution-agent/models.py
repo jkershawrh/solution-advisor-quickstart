@@ -33,6 +33,7 @@ class InferenceLogEntry(BaseModel):
     latency_ms: int = Field(ge=0)
     accelerator: Optional[str] = None
     error: Optional[str] = None
+    finish_reason: Optional[str] = None
     arguments: Optional[dict] = None
     result: Optional[dict] = None
 
