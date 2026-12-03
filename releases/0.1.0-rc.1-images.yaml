@@ -1,0 +1,4 @@
+images:
+  agent: "quay.io/rh-ee-jkershaw/solution-advisor-agent@sha256:aa733f0af468d24d390d562b78b5a9b3338f7c1da4671e1fb082c81314182892"
+  tools: "quay.io/rh-ee-jkershaw/solution-advisor-tools@sha256:4e901d623d54861c22c535ec2fcf497743541e1b5fec11a99a5140662b370697"
+  ui: "quay.io/rh-ee-jkershaw/solution-advisor-ui@sha256:538c3f189d3d6b5963e811255b6dc6b1211d2c96d0a6ca4d125bd35d29828a73"

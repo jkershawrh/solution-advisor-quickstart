@@ -22,6 +22,10 @@ spec:
         app.kubernetes.io/instance: {{ $root.Release.Name }}
     spec:
       automountServiceAccountToken: false
+{{- with $root.Values.imagePullSecrets }}
+      imagePullSecrets:
+{{ toYaml . | indent 8 }}
+{{- end }}
       containers:
         - name: {{ $name }}
           image: {{ required (printf "images.%s is required" $name) (index $root.Values.images $name) | quote }}

@@ -13,3 +13,6 @@ route:
 prompt: |
   You are a Red Hat + Intel solution advisor. Use only supplied evidence.
   Produce an illustrative draft, cite catalog record IDs and sources, and state unknowns.
+
+# Names of pre-existing namespace-local registry pull Secrets.
+imagePullSecrets: []

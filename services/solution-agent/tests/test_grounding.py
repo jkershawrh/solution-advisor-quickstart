@@ -123,6 +123,7 @@ def test_chart_scopes_resources_and_references_existing_secret():
     args=["helm","template","advisor",str(root/"chart"),"--namespace","quickstart-test"]
     for item in ("model.name=test", "model.endpoint=https://example.invalid/v1", "model.existingSecret=existing-key", "images.agent=example.invalid/agent:test", "images.tools=example.invalid/tools:test", "images.ui=example.invalid/ui:test"):
         args.extend(["--set",item])
+    args.extend(["--set", "imagePullSecrets[0].name=registry-access"])
     docs=list(yaml.safe_load_all(subprocess.check_output(args,text=True)))
     assert len([d for d in docs if d["kind"]=="Deployment"])==3
     assert len([d for d in docs if d["kind"]=="Route"])==1
@@ -130,6 +131,7 @@ def test_chart_scopes_resources_and_references_existing_secret():
     assert route["metadata"]["annotations"]["haproxy.router.openshift.io/timeout"]=="300s"
     assert not any(d["kind"] in ("Namespace","Secret","ClusterRole","ClusterRoleBinding") for d in docs)
     deployment=next(d for d in docs if d["kind"]=="Deployment" and d["metadata"]["name"]=="advisor-agent")
+    assert deployment["spec"]["template"]["spec"]["imagePullSecrets"] == [{"name":"registry-access"}]
     env=deployment["spec"]["template"]["spec"]["containers"][0]["env"]
     key=next(x for x in env if x["name"]=="LITELLM_API_KEY")
     assert key["valueFrom"]["secretKeyRef"]["name"]=="existing-key"

@@ -17,7 +17,7 @@ The QuickStart authors own the industry patterns. They are explicitly `illustrat
 5. AI/ML is always relevant to this advisory use case. Additional capability areas follow explicit keyword rules in the original request. These rules are discovery aids, not an architecture optimizer.
 6. Hardware lookup returns an Intel Xeon family candidate, not a ranked SKU or proof of serving hardware.
 
-Responses expose selection basis, policy version, catalog version, tool arguments and the actual returned records. The generated brief is instructed to cite record IDs and sources, state unknowns, and avoid unsupported claims. This is provenance visibility, not a guarantee that an LLM follows every instruction. Automated output citation/claim evaluation remains a release gate.
+Responses expose selection basis, policy version, catalog version, tool arguments and the actual returned records. The generated brief is instructed to cite record IDs and sources, state unknowns, and avoid unsupported claims. This is provenance visibility, not a guarantee that an LLM follows every instruction. The automated evaluator checks exact record-ID coverage and rejects unknown URL references as review_required; expert claim validation remains a release gate.
 
 ## Updates
 

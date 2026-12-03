@@ -1,0 +1,224 @@
+{
+  "agent": {
+    "image": "quay.io/rh-ee-jkershaw/solution-advisor-agent@sha256:aa733f0af468d24d390d562b78b5a9b3338f7c1da4671e1fb082c81314182892",
+    "severity_counts": {
+      "MEDIUM": 120,
+      "LOW": 102,
+      "HIGH": 9
+    },
+    "high_critical_findings": [
+      {
+        "package": "expat",
+        "id": "CVE-2026-137992",
+        "installed_version": "2.5.0-9.el9_9.8",
+        "fixed_version": null,
+        "severity": "HIGH",
+        "source": "redhat"
+      },
+      {
+        "package": "expat",
+        "id": "CVE-2026-76641",
+        "installed_version": "2.5.0-9.el9_9.8",
+        "fixed_version": null,
+        "severity": "HIGH",
+        "source": "redhat"
+      },
+      {
+        "package": "libzstd",
+        "id": "CVE-2026-124851",
+        "installed_version": "1.5.5-1.el9",
+        "fixed_version": null,
+        "severity": "HIGH",
+        "source": "redhat"
+      },
+      {
+        "package": "python3.11",
+        "id": "CVE-2026-11940",
+        "installed_version": "3.11.13-10.el9_8",
+        "fixed_version": null,
+        "severity": "HIGH",
+        "source": "redhat"
+      },
+      {
+        "package": "python3.11",
+        "id": "CVE-2026-19445",
+        "installed_version": "3.11.13-10.el9_8",
+        "fixed_version": null,
+        "severity": "HIGH",
+        "source": "redhat"
+      },
+      {
+        "package": "python3.11",
+        "id": "CVE-2026-19553",
+        "installed_version": "3.11.13-10.el9_8",
+        "fixed_version": null,
+        "severity": "HIGH",
+        "source": "redhat"
+      },
+      {
+        "package": "python3.11-libs",
+        "id": "CVE-2026-11940",
+        "installed_version": "3.11.13-10.el9_8",
+        "fixed_version": null,
+        "severity": "HIGH",
+        "source": "redhat"
+      },
+      {
+        "package": "python3.11-libs",
+        "id": "CVE-2026-19445",
+        "installed_version": "3.11.13-10.el9_8",
+        "fixed_version": null,
+        "severity": "HIGH",
+        "source": "redhat"
+      },
+      {
+        "package": "python3.11-libs",
+        "id": "CVE-2026-19553",
+        "installed_version": "3.11.13-10.el9_8",
+        "fixed_version": null,
+        "severity": "HIGH",
+        "source": "redhat"
+      }
+    ]
+  },
+  "tools": {
+    "image": "quay.io/rh-ee-jkershaw/solution-advisor-tools@sha256:4e901d623d54861c22c535ec2fcf497743541e1b5fec11a99a5140662b370697",
+    "severity_counts": {
+      "MEDIUM": 120,
+      "LOW": 102,
+      "HIGH": 9
+    },
+    "high_critical_findings": [
+      {
+        "package": "expat",
+        "id": "CVE-2026-137992",
+        "installed_version": "2.5.0-9.el9_9.8",
+        "fixed_version": null,
+        "severity": "HIGH",
+        "source": "redhat"
+      },
+      {
+        "package": "expat",
+        "id": "CVE-2026-76641",
+        "installed_version": "2.5.0-9.el9_9.8",
+        "fixed_version": null,
+        "severity": "HIGH",
+        "source": "redhat"
+      },
+      {
+        "package": "libzstd",
+        "id": "CVE-2026-124851",
+        "installed_version": "1.5.5-1.el9",
+        "fixed_version": null,
+        "severity": "HIGH",
+        "source": "redhat"
+      },
+      {
+        "package": "python3.11",
+        "id": "CVE-2026-11940",
+        "installed_version": "3.11.13-10.el9_8",
+        "fixed_version": null,
+        "severity": "HIGH",
+        "source": "redhat"
+      },
+      {
+        "package": "python3.11",
+        "id": "CVE-2026-19445",
+        "installed_version": "3.11.13-10.el9_8",
+        "fixed_version": null,
+        "severity": "HIGH",
+        "source": "redhat"
+      },
+      {
+        "package": "python3.11",
+        "id": "CVE-2026-19553",
+        "installed_version": "3.11.13-10.el9_8",
+        "fixed_version": null,
+        "severity": "HIGH",
+        "source": "redhat"
+      },
+      {
+        "package": "python3.11-libs",
+        "id": "CVE-2026-11940",
+        "installed_version": "3.11.13-10.el9_8",
+        "fixed_version": null,
+        "severity": "HIGH",
+        "source": "redhat"
+      },
+      {
+        "package": "python3.11-libs",
+        "id": "CVE-2026-19445",
+        "installed_version": "3.11.13-10.el9_8",
+        "fixed_version": null,
+        "severity": "HIGH",
+        "source": "redhat"
+      },
+      {
+        "package": "python3.11-libs",
+        "id": "CVE-2026-19553",
+        "installed_version": "3.11.13-10.el9_8",
+        "fixed_version": null,
+        "severity": "HIGH",
+        "source": "redhat"
+      }
+    ]
+  },
+  "ui": {
+    "image": "quay.io/rh-ee-jkershaw/solution-advisor-ui@sha256:538c3f189d3d6b5963e811255b6dc6b1211d2c96d0a6ca4d125bd35d29828a73",
+    "severity_counts": {
+      "MEDIUM": 502,
+      "LOW": 429,
+      "HIGH": 6
+    },
+    "high_critical_findings": [
+      {
+        "package": "expat",
+        "id": "CVE-2026-137992",
+        "installed_version": "2.5.0-9.el9_9.8",
+        "fixed_version": null,
+        "severity": "HIGH",
+        "source": "redhat"
+      },
+      {
+        "package": "expat",
+        "id": "CVE-2026-76641",
+        "installed_version": "2.5.0-9.el9_9.8",
+        "fixed_version": null,
+        "severity": "HIGH",
+        "source": "redhat"
+      },
+      {
+        "package": "libzstd",
+        "id": "CVE-2026-124851",
+        "installed_version": "1.5.5-1.el9",
+        "fixed_version": null,
+        "severity": "HIGH",
+        "source": "redhat"
+      },
+      {
+        "package": "python3",
+        "id": "CVE-2026-82049",
+        "installed_version": "3.9.25-17.el9_9",
+        "fixed_version": null,
+        "severity": "HIGH",
+        "source": "redhat"
+      },
+      {
+        "package": "python3-libs",
+        "id": "CVE-2026-82049",
+        "installed_version": "3.9.25-17.el9_9",
+        "fixed_version": null,
+        "severity": "HIGH",
+        "source": "redhat"
+      },
+      {
+        "package": "python3-pip-wheel",
+        "id": "CVE-2026-57585",
+        "installed_version": "21.3.1-2.el9_8",
+        "fixed_version": null,
+        "severity": "HIGH",
+        "source": "redhat"
+      }
+    ]
+  }
+}

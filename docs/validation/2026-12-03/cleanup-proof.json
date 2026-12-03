@@ -1,0 +1,6 @@
+{
+  "helm_uninstall": "passed",
+  "remaining_release_resources": 0,
+  "existing_model_secret_preserved": true,
+  "namespace_preserved": true
+}

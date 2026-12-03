@@ -2,7 +2,7 @@
 
 Turn a fictional retail workload into an evidence-linked architecture draft using catalog tools and an AI model on Red Hat OpenShift.
 
-**Work in progress:** prepared for `rh-ai-quickstart`; not submitted, transferred, certified, or live-validated. Images must currently be built by the developer.
+**Release candidate:** live-tested on OpenShift 4.18.16 and prepared for `rh-ai-quickstart`; not submitted, transferred, or certified. [Immutable image references](releases/0.1.0-rc.1-images.yaml) are available in private Quay repositories. [Acceptance gaps](docs/quickstart-readiness.md) include residual vulnerability findings and product review.
 
 ## Table of contents
 
@@ -40,7 +40,7 @@ Model serving is **external** and excluded from these totals. Use an authorized 
 - An OpenAI-compatible chat endpoint, authorized model name, and existing API-key Secret.
 - Podman for the documented image build; a registry accessible by the cluster.
 
-**Cluster version qualification is pending.** This iteration has only unit/in-process workflow and Helm-render validation; no OpenShift or OpenShift AI version is yet listed as tested.
+**Tested application platform: OpenShift 4.18.16 (amd64).** Live model: `granite-3-2-8b-instruct` through an existing MaaS endpoint. The endpoint's serving runtime/version and physical hardware were not independently inspected; no model hardware or OpenShift AI version certification is claimed.
 
 ### Required user permissions
 
@@ -73,6 +73,9 @@ oc auth can-i create routes.route.openshift.io -n "$PROJECT"
 Have your administrator provision a namespace-local Secret with an `api-key` field for the model endpoint. Do not place the key in Helm values or commit it. Helm references this Secret and leaves it intact during uninstall.
 
 ### Installation
+
+You can use the digest-pinned candidate by adding `-f releases/0.1.0-rc.1-images.yaml` to Helm instead of image overrides. The Quay repositories are private: configure an authorized registry pull Secret in your namespace and set `imagePullSecrets` to a list such as `[{name: advisor-registry}]`, or build and push to your own registry using `scripts/build-images.sh`. Do not make the images public as a workaround for missing credentials.
+
 
 Build and push the three images to a registry you control. For an x86 OpenShift target:
 
@@ -146,7 +149,7 @@ Product overview links establish reference context, not validation of a particul
 
 ## Maintenance
 
-Development owner: `jkershawrh`. Before an organizational release, assign a backup maintainer, confirm source licensing, qualify product versions, build scanned immutable images and run the clean-install test. See [provenance](docs/provenance.md).
+Development owner: `jkershawrh`. Apache-2.0 licensing is authorized and immutable images are scanned. Before organizational publication, assign a backup maintainer, review residual findings and qualify product versions. See [provenance](docs/provenance.md).
 
 ## Tags
 

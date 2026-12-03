@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://docs.redhat.com/en/documentation/openshift_container_platform",
+    "status": "unverified",
+    "error_type": "HTTPError"
+  },
+  {
+    "url": "https://docs.redhat.com/en/documentation/red_hat_build_of_microshift",
+    "status": "unverified",
+    "error_type": "HTTPError"
+  },
+  {
+    "url": "https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed",
+    "status": "unverified",
+    "error_type": "HTTPError"
+  },
+  {
+    "url": "https://www.intel.com/content/www/us/en/products/details/processors/xeon/6.html",
+    "status": "unverified",
+    "error_type": "HTTPError"
+  }
+]

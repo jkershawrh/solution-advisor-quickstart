@@ -1,0 +1,6 @@
+{
+  "unavailable_tools_http_status": 502,
+  "response": {
+    "detail": "A required model or catalog step failed. No recommendation was completed."
+  }
+}

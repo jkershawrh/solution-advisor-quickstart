@@ -42,6 +42,7 @@ assert len([x for x in logs if x.get('model')])==2
 assert {x['tool'] for x in logs if x.get('tool')} == {'intel_hardware_lookup','openshift_capabilities','reference_architectures'}
 assert all(x.get('result') for x in logs if x.get('tool'))
 assert not any(x.get('error') for x in logs)
+assert r['grounding']['status']=='citation_check_passed'
 print('PASS: workflow participation and visible source evidence; not answer correctness')
 CHECK
 ```
