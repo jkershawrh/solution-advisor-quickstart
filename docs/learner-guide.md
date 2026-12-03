@@ -1,5 +1,9 @@
 # Guided QuickStart: retail architecture discovery
 
+The audience is a retail solution architect working with an operations sponsor. The goal is to prepare a reviewable brief for an inventory-assistant proposal: what the team needs, which references support the proposed components, and which questions still prevent a design decision.
+
+At the end, you should be able to explain the proposed business workflow, identify missing requirements, and show how a changed request or prompt changes the draft. A technically successful model call alone does not meet that goal. No store system is connected and no stock order is placed.
+
 ## 1. Frame the business request
 
 Use this fictional request: “A regional retailer wants an inventory assistant using approved inventory records. Store staff need explanations, privacy controls and human approval before ordering stock.” Select Retail. Leave scale unspecified.
@@ -49,6 +53,16 @@ CHECK
 
 Clear the industry selection and submit “An application for multiple teams.” Expect a request to select an industry, not a guessed healthcare pattern. To exercise dependency failure, run the automated test suite; a controlled cluster failure exercise should use a separate test release, not a shared model endpoint.
 
-## 6. Close and clean up
+## 6. Review the business outcome and clean up
+
+Present the draft to the fictional operations sponsor and answer:
+
+- Does it describe the inventory-assistant goal and the planner's approval role?
+- Which requirements came from the request, and which remain unknown?
+- Can you trace the proposed components to supplied references?
+- What must a product expert verify before this becomes a customer design?
+- Did changing the prompt make the brief more useful for that discussion without inventing facts?
+
+Record unresolved scale, data access, privacy and integration questions. Reject unsupported assurances such as saying the design ensures privacy; a cited product reference is not proof that a control has been implemented. Any future claim of saved planning time needs a measured before/after evaluation; this exercise does not establish ROI.
 
 Summarize what was demonstrated: explicit requirements, bounded catalog access, traceable drafting and editable prompts. State unresolved customer requirements. Follow README Delete instructions and retain only non-sensitive evidence. The next step is workload-specific validation, not automatic deployment of the draft architecture.

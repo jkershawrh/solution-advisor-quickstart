@@ -7,7 +7,7 @@ This repository is a deploy-it-yourself GitHub QuickStart. It does not depend on
 | Component | Evidence | Boundary |
 |---|---|---|
 | Application on OpenShift | End-to-end, failure and reinstall tests on 4.18.16/amd64 | UBI 10 application validated; not a supported-version recommendation for a new install |
-| External model | Two successful calls using granite-3-2-8b-instruct through an OpenAI-compatible gateway | Runtime version and hardware not inspected; no OpenShift AI certification |
+| External model | rc.3: two complete workflows using qwen25-3b-cpu; historical rc.2: granite-3-2-8b-instruct | Runtime version and hardware not inspected; no OpenShift AI certification |
 | MCP | SDK initialization, discovery and tool calls tested | Read-only local catalogs, not live hardware discovery |
 | UBI runtime | UBI 10 migration candidate, Python 3.12 and vendor nginx | Zero HIGH/CRITICAL in candidate scans; see security review |
 | Intel Xeon 6 | Family candidate only | Model/runtime/processor compatibility and capacity remain to be qualified |
@@ -20,7 +20,7 @@ The same official matrix explicitly excludes **MicroShift as an OpenShift AI Sel
 
 OpenShift networking, storage, security and Virtualization catalog entries are discovery candidates. Exact operator versions, storage drivers, guest support and security requirements must be reviewed for the customer's selected stack. The chart deploys none of these optional operators. A catalog citation is not an interoperability test.
 
-For admission, record the selected OpenShift AI/operator/runtime versions, model identifier, serving image digest and supported hardware, then repeat the workload against that endpoint. Retain sanitized evidence. This qualification remains open; the reviewed vendor matrix does not replace a deployment test.
+To establish a supported Red Hat AI deployment profile, record the selected OpenShift AI/operator/runtime versions, model identifier, serving image digest and supported hardware, then repeat the workload against that endpoint. Retain sanitized evidence. This qualification remains open; the reviewed vendor matrix does not replace a deployment test.
 
 ## Catalog review status
 
@@ -28,4 +28,4 @@ The supported-configurations matrix and Python security advisories were accessib
 
 ## UBI 10 migration qualification
 
-The rc.2 candidate uses digest-pinned UBI 10 and Python 3.12. Follow the [RHEL 10 architecture requirements](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/considerations_in_adopting_rhel_10/index), including x86-64-v3 for the amd64 build, and verify the target host against the Red Hat container compatibility matrix. The changed runtime was tested on OpenShift 4.18.16: Python 3.12.16 started under an assigned non-root UID, the loader reported x86-64-v3/v4 support, and repeated live workflows plus fresh installation passed. This is observed application compatibility on that environment, not a vendor support certification for arbitrary hosts.
+The rc.3 candidate retains the digest-pinned UBI 10 and Python 3.12 base qualified during rc.2 validation. Follow the [RHEL 10 architecture requirements](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/considerations_in_adopting_rhel_10/index), including x86-64-v3 for the amd64 build, and verify the target host against the Red Hat container compatibility matrix. The changed runtime was tested on OpenShift 4.18.16: Python 3.12.16 started under an assigned non-root UID, the loader reported x86-64-v3/v4 support, and repeated live workflows plus fresh installation passed. This is observed application compatibility on that environment, not a vendor support certification for arbitrary hosts.

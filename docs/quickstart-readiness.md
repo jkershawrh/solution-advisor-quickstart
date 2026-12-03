@@ -1,25 +1,25 @@
 # rh-ai-quickstart release-candidate readiness
 
-Target: https://github.com/rh-ai-quickstart. Development source remains private under jkershawrh. No organizational transfer, public publication or vendor certification has occurred.
+Reviewed December 3, 2026. Target: [rh-ai-quickstart](https://github.com/rh-ai-quickstart). Source is currently public under [jkershawrh](https://github.com/jkershawrh/solution-advisor-quickstart), with `work-in-progress` status. Organizational transfer, catalog acceptance and certification have not occurred.
 
-## Completed engineering checks
+The candidate is ready to present for **Level 1 community review**. Acceptance remains a maintainer decision. Use the [reviewer checklist](reviewer-checklist.md) for outstanding requirements and the [upstream alignment review](quickstart-alignment.md) for the business-first assessment. Level 2 redhat.com publication is a separate, later process.
 
-- Authorized Apache-2.0 license and NOTICE.
-- Standalone business-led retail QuickStart, architecture diagram, Helm chart and learner journey; no hosted-service or ordering-system dependency.
-- Standard MCP SDK interoperability, explicit selection, exact-span requirements, truncated-output rejection and citation coverage checks.
-- Thirty Python 3.12 tests, Helm lint, secret scanning and CI pass.
-- Digest-pinned UBI 10 rc.2 images: zero HIGH/CRITICAL findings without suppression; repeatable scan and container smoke scripts.
-- Exact rc.2 digests validated on OpenShift 4.18.16/amd64 with assigned non-root UID and observed x86-64-v3/v4 support.
-- Three live workflows, fresh-install repeat, browser evidence inspection and fail-closed catalog outage check pass.
-- Temporary deployment and namespace deleted after testing; copied model Secret removed; shared model infrastructure unchanged.
-- Documentation disclosure review and full Git-history secret scan complete; no credentials or NDA-sensitive material identified in the reviewed content.
-- AI workflow and per-stage latency documented, including the failed CPU context-window trial.
+## Current engineering evidence: rc.3
 
-## Remaining admission decisions
+- Apache-2.0 license and NOTICE, authorized by the repository owner.
+- Standalone retail architecture-planning use case, diagram, Helm deployment and guided learner journey.
+- Standard MCP SDK transport; explicit industry selection; missing requirements remain unknown; model failures and detected truncation fail closed; citation coverage is visible.
+- **41 Python 3.12 tests**, Helm lint and [CI for runtime commit e0d708d](https://github.com/jkershawrh/solution-advisor-quickstart/actions/runs/47207560432) passed. Documentation changes are checked separately by subsequent CI runs.
+- Digest-pinned UBI 10 rc.3 images: **zero HIGH/CRITICAL scan findings** at validation time, plus non-root three-image smoke checks. These are time-bound scan results, not certified images.
+- Two `qwen25-3b-cpu` workflows passed on the exact rc.3 digests: **17.48 seconds inside the pod, 18.05 seconds through the external route**, with all six supplied citation IDs. Output allowance 768, deadline 180 seconds, legacy token parameter enabled. See [sanitized CPU evidence](validation/2026-12-03/cpu-validation.json).
+- Model endpoint/name, output allowance and deadline are configurable. Larger models and Mac-hosted compatible APIs have not been qualified by these runs.
+- Temporary release and namespace deleted, copied Secret removed, shared model services unchanged.
+- Secret/disclosure review found no identified credentials or NDA-sensitive material within the reviewed scope; see [disclosure review](disclosure-review.md).
 
-- Product expert review of the generated recommendations and selected product versions. Citation coverage is not factual correctness or customer suitability. Catalog references remain `product_version_review_required`.
-- External model-serving runtime/version and hardware were not independently inspected. Successful endpoint use is not OpenShift AI runtime certification or a CPU/GPU performance claim.
-- The tested CPU-labeled endpoint is not qualified: its 4,096-token context window rejected the drafting request. Retain the tested `granite-3-2-8b-instruct` configuration or qualify a replacement separately.
-- Organizational acceptance/transfer/public visibility, backup maintainer and support ownership.
+## Evidence boundaries
 
-Engineering evidence is in `validation/2026-12-03`; current image values are `releases/0.1.0-rc.3-images.yaml`. Historical rc.1 images retain known findings and are not recommended for new deployments. The QuickStart is ready for maintainer/product review, not certified or production-approved.
+The successful 3B endpoint runs supersede the earlier smaller-model incomplete-output result. The separate 8B CPU endpoint remains unqualified. Model labels do not independently establish physical hardware, runtime version or supported Red Hat AI configuration. Citation coverage does not prove answer correctness: the generated privacy assurance still needs expert review/correction.
+
+Fresh-install, browser and catalog-outage tests are **historical rc.2 evidence**, not new rc.3 executions of those checks. rc.3 adds the CPU workflow, configuration and timeout changes; see [validation history](validation/2026-12-03/README.md). The release reviewer should decide whether to repeat the complete journey on the selected handoff stack.
+
+Current immutable references: [rc.3 images](../releases/0.1.0-rc.3-images.yaml). Historical rc.1 images retain known vulnerabilities and must not be used for new deployments. Private image access or a user-controlled build is required; the source repository is public. This QuickStart is distributed through GitHub and does not depend on a maintained hosted demo.

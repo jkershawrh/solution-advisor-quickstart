@@ -1,12 +1,6 @@
-# Draft retail AI architectures from workload requirements
+# Plan a retail inventory assistant with AI
 
-Turn a fictional retail workload into an evidence-linked architecture draft using catalog tools and an AI model on Red Hat OpenShift.
-
-**Work in progress:** prepared for `rh-ai-quickstart`; not submitted, transferred, or certified. The UBI 10 candidate passes local tests, security scans and fresh OpenShift/live-model validation. The older UBI 9 candidate was live-tested on OpenShift 4.18.16. [UBI 10 candidate image references](releases/0.1.0-rc.3-images.yaml) are available in private Quay repositories. [Acceptance gaps](docs/quickstart-readiness.md) include product expert review and organizational acceptance.
-
-This is a GitHub-distributed QuickStart, not a hosted service. Deploy it in your own environment. Temporary validation deployments are not a service dependency.
-
-See the [product compatibility review](docs/product-compatibility.md) and [security review](docs/security-review.md) before choosing a deployment stack.
+Turn a retail AI idea into an architecture brief, evidence, and open questions with this quickstart on Red Hat OpenShift.
 
 ## Table of contents
 
@@ -14,24 +8,29 @@ See the [product compatibility review](docs/product-compatibility.md) and [secur
 - [Requirements](#requirements)
 - [Deploy](#deploy)
 - [Guided journey](docs/learner-guide.md)
+- [Reviewer handoff](docs/reviewer-checklist.md)
 - [References](#references)
 - [Tags](#tags)
 
 ## Detailed description
 
-A retail team needs to turn an inventory-assistant idea into a useful infrastructure discussion. Requirements often arrive as a short paragraph, with missing scale, security, and integration details. This application produces an illustrative draft and exposes the catalog records behind it so a solution architect can inspect assumptions before proposing a customer design.
+A retail operations team wants store staff to understand inventory recommendations before a planner approves stock orders. Before investing in that assistant, the team and its solution architect need to agree on the information it will use, privacy requirements, and unanswered questions. A short project brief often leaves those decisions scattered or unstated.
 
-The learner submits a fictional request, inspects extracted requirements and the selected industry pattern, then changes the prompt and compares the draft. The application uses read-only catalog tools and does not deploy the recommended architecture. Intel Xeon is a candidate CPU family in the catalog; actual inference hardware depends on the configured model endpoint and is not claimed by this application.
+This quickstart helps the architect turn that fictional request into a reviewable starting point: an illustrative architecture brief, supporting product references, and gaps to discuss with the business sponsor. The learner checks what the AI understood, inspects the evidence behind its proposal, and changes the brief's emphasis to see how the answer responds. The deliverable is a clearer architecture discussion; reductions in planning effort or cost have not been measured.
 
-Read [how the AI workflow works and where time is spent](docs/ai-workflow.md). The [disclosure review](docs/disclosure-review.md) records the documentation and secret audit.
+The application assists with planning the inventory assistant; it does not connect to store inventory, place orders, size a deployment, or approve a design. Red Hat OpenShift hosts the application, and an external model drafts the answer using supplied references. Intel Xeon appears as a candidate processor family, subject to workload and product qualification. Start with the [guided journey](docs/learner-guide.md); retain expert review of any generated recommendation.
 
 ### Architecture diagrams
 
 ![Workload request flows through the UI and fixed agent workflow to three read-only catalog tools and an external model endpoint, returning a draft and evidence](docs/images/architecture.svg)
 
+**Work in progress:** available for community review; not transferred to `rh-ai-quickstart`, accepted into its catalog, or certified. See the [reviewer checklist](docs/reviewer-checklist.md) for evidence and remaining decisions. This is a self-deployed GitHub QuickStart, with no maintained demo endpoint.
+
 Two model calls extract requirements and draft the brief. Three tool types supply hardware-family references, relevant platform capabilities, and an illustrative industry pattern. Platform lookup may call the tool multiple times for different capability areas. The workflow selects tools explicitly; this is not autonomous tool planning.
 
 ## Requirements
+
+See the [product compatibility review](docs/product-compatibility.md) and [security review](docs/security-review.md) before choosing a deployment stack.
 
 ### Hardware requirements
 
@@ -50,7 +49,7 @@ See [model and hardware configuration](docs/model-configuration.md) to use a lar
 - An OpenAI-compatible chat endpoint, authorized model name, and existing API-key Secret.
 - Podman for the documented image build; a registry accessible by the cluster.
 
-**Tested application platform: OpenShift 4.18.16 (amd64).** Live model: `granite-3-2-8b-instruct` through an existing MaaS endpoint. The endpoint's serving runtime/version and physical hardware were not independently inspected; no model hardware or OpenShift AI version certification is claimed.
+**Tested application platform: OpenShift 4.18.16 (amd64).** The rc.3 CPU-labeled endpoint `qwen25-3b-cpu` passed two workflows, including the external route, with the [documented model settings](releases/cpu-model-example.yaml). Earlier rc.2 validation used `granite-3-2-8b-instruct`. The 8B CPU configuration remains unqualified. Serving runtime/version and physical hardware were not independently inspected; these observations do not certify a supported OpenShift AI stack. See [workflow evidence and timing](docs/ai-workflow.md).
 
 ### Required user permissions
 
@@ -100,21 +99,29 @@ for component in agent tools ui; do
 done
 ```
 
-Set endpoint, model name and Secret name to your approved configuration. Endpoint may include `/v1`. Production releases should replace image tags with registry digests.
+Set endpoint, model name and Secret name to your approved configuration. Endpoint may include `/v1`. Use registry digests for repeatable deployments. Set the output allowance and deadline for your model; the values below are compact defaults. Older compatible servers may require `MODEL_LEGACY_MAX_TOKENS=true` so they honor the requested output allowance; see the [configuration guide](docs/model-configuration.md).
 
 ```bash
 export MODEL_ENDPOINT=https://YOUR_ENDPOINT/v1
 export MODEL_NAME=YOUR_AUTHORIZED_MODEL
 export MODEL_SECRET=YOUR_EXISTING_SECRET
+export MODEL_MAX_OUTPUT_TOKENS=768
+export MODEL_TIMEOUT_SECONDS=60
+export MODEL_LEGACY_MAX_TOKENS=false
 helm upgrade --install advisor ./chart --namespace "$PROJECT" \
   --set-string model.endpoint="$MODEL_ENDPOINT" \
   --set-string model.name="$MODEL_NAME" \
   --set-string model.existingSecret="$MODEL_SECRET" \
+  --set model.maxOutputTokens="$MODEL_MAX_OUTPUT_TOKENS" \
+  --set model.timeoutSeconds="$MODEL_TIMEOUT_SECONDS" \
+  --set model.legacyMaxTokens="$MODEL_LEGACY_MAX_TOKENS" \
   --set-string images.agent="$IMAGE_PREFIX-agent:$IMAGE_TAG" \
   --set-string images.tools="$IMAGE_PREFIX-tools:$IMAGE_TAG" \
   --set-string images.ui="$IMAGE_PREFIX-ui:$IMAGE_TAG" \
   --wait --timeout 5m
 ```
+
+For the tested CPU example, use an endpoint exposing `qwen25-3b-cpu`, `MODEL_TIMEOUT_SECONDS=180`, and `MODEL_LEGACY_MAX_TOKENS=true`. The model identifier is provider-specific. Larger models and Mac-hosted compatible APIs are configurable alternatives that require their own validation.
 
 ### Validating the deployment
 
@@ -145,7 +152,9 @@ No application resources with that label should remain. The existing namespace, 
 - `chart/`: namespace-scoped application deployment.
 - `docs/learner-guide.md`: inspect, customize, prove and clean up.
 - `docs/catalog-policy.md`: provenance and selection rules.
-- `docs/quickstart-readiness.md`: remaining admission/release gates.
+- `docs/quickstart-readiness.md`: current engineering evidence.
+- `docs/reviewer-checklist.md`: handoff decisions, owners and acceptance evidence.
+- `docs/quickstart-alignment.md`: upstream requirements and business-first review.
 - `.github/workflows/test.yaml`: Python 3.12 tests and Helm lint.
 
 ## References
@@ -159,7 +168,7 @@ Product overview links establish reference context, not validation of a particul
 
 ## Maintenance
 
-Development owner: `jkershawrh`. Apache-2.0 licensing is authorized and immutable images are scanned. Before organizational publication, assign a backup maintainer, review residual findings and qualify product versions. See [provenance](docs/provenance.md).
+Development owner: `jkershawrh`. The [reviewer checklist](docs/reviewer-checklist.md) proposes the ongoing maintenance plan and records the owner confirmations still needed. Apache-2.0 licensing is authorized; see [provenance](docs/provenance.md) and the [disclosure review](docs/disclosure-review.md). GitHub community handoff and later redhat.com publication are separate decisions.
 
 ## Tags
 

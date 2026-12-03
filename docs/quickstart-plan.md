@@ -1,5 +1,7 @@
 # QuickStart implementation plan
 
+Current handoff status is maintained in the [reviewer checklist](reviewer-checklist.md); this implementation plan is not an acceptance record.
+
 ## V1 outcome
 
 Deploy a three-service advisor, inspect the evidence behind a draft architecture brief, customize one bounded control, prove the behavior, and clean up only owned resources.

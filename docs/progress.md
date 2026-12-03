@@ -6,4 +6,4 @@ Two live workflows using the CPU-labeled 3B endpoint passed in 17.48 and 18.05 s
 
 The temporary validation release and namespace have been deleted. The immutable image lock is `releases/0.1.0-rc.3-images.yaml`; see the model configuration guide and sanitized CPU validation evidence.
 
-Remaining admission decisions are product/model qualification and organizational ownership/acceptance; see quickstart-readiness.md. Generated wording still requires expert review. This is a self-deployed GitHub QuickStart, not a maintained hosted demo.
+The public source is ready for Level 1 community review, with `work-in-progress` status. Remaining decisions include supported Red Hat AI evidence, recommendation review, image access and maintenance/organizational ownership; see [reviewer checklist](reviewer-checklist.md). Later redhat.com publication has separate requirements. Generated wording still requires expert review. This is a self-deployed GitHub QuickStart, not a maintained hosted demo.
