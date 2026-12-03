@@ -1,0 +1,30 @@
+{
+  "catalog_notice": "Workshop data derived from Intel product specifications. Pricing and customer sizing are intentionally excluded; validate availability and final designs with Intel and Red Hat.",
+  "source_checked": "2026-09-01",
+  "products": [
+    {
+      "sku": "6710E", "family": "xeon6", "variant": "E-core", "cores": 64,
+      "base_freq_ghz": 2.4, "max_turbo_ghz": 3.2, "tdp_watts": 205,
+      "amx_support": true, "memory_channels": 8, "max_memory_gb": 4096,
+      "socket": "FCLGA4710",
+      "use_cases": ["cloud_native", "web_serving", "microservices", "networking"],
+      "source_url": "https://www.intel.com/content/www/us/en/products/sku/240363/intel-xeon-6710e-processor-96m-cache-2-40-ghz/specifications.html"
+    },
+    {
+      "sku": "6780E", "family": "xeon6", "variant": "E-core", "cores": 144,
+      "base_freq_ghz": 2.2, "max_turbo_ghz": 3.0, "tdp_watts": 330,
+      "amx_support": true, "memory_channels": 8, "max_memory_gb": 4096,
+      "socket": "FCLGA4710",
+      "use_cases": ["cloud_native", "scale_out", "microservices", "networking"],
+      "source_url": "https://www.intel.com/content/www/us/en/products/sku/240362/intel-xeon-6780e-processor-108m-cache-2-20-ghz/specifications.html"
+    },
+    {
+      "sku": "6740P", "family": "xeon6", "variant": "P-core", "cores": 48,
+      "base_freq_ghz": 2.1, "max_turbo_ghz": 3.8, "tdp_watts": 270,
+      "amx_support": true, "memory_channels": 8, "max_memory_gb": 4096,
+      "socket": "FCLGA4710",
+      "use_cases": ["ai_inference", "hpc", "database", "virtualization"],
+      "source_url": "https://www.intel.com/content/www/us/en/products/details/processors/xeon/6-p-core-series.html"
+    }
+  ]
+}
