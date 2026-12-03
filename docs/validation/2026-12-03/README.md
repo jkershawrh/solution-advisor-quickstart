@@ -34,6 +34,6 @@ Full scanner outputs are retained locally under `/private/tmp/qs-release`; the c
 
 ## Handoff
 
-The candidate is running in the isolated validation namespace after cleanup/reinstall testing. It uses the existing model Secret and private registry access. This is a controlled-lab deployment, not a production service; authentication and ingress policy must be chosen before broader exposure.
+The candidate was left in the isolated validation namespace after cleanup/reinstall testing. Follow-up cleanup is pending refreshed cluster authentication; it is not a hosted QuickStart service. It uses the existing model Secret and private registry access. This is a controlled-lab deployment, not a production service; authentication and ingress policy must be chosen before broader exposure.
 
 Run `scripts/validate-live.py` for repeatable workload evidence. It exits 2 when citation review is required, even if transport/workflow checks pass. Use `helm uninstall advisor -n solution-advisor-qs-validation` to remove only the application; do not delete shared model infrastructure.

@@ -1,5 +1,15 @@
 FROM registry.access.redhat.com/ubi9/nginx-124@sha256:3274417074f8974cc27b0371d3aec8fbc7e14c56871b5a9f4e0e5c7c27566c5e
 
+# This immutable runtime serves static files and proxies HTTP; it does not use
+# Python or an in-container package manager. Apply updates before removing them.
+USER 0
+RUN dnf upgrade -y && dnf clean all \
+    && dnf --setopt=protected_packages= remove -y python3 python3-libs python3-pip-wheel \
+    && rm -rf /var/cache/dnf \
+    && nginx -v && command -v envsubst \
+    && ! rpm -q python3 python3-libs python3-pip-wheel
+
+
 COPY nginx.conf /etc/nginx/nginx.conf.template
 COPY index.html /opt/app-root/src/index.html
 

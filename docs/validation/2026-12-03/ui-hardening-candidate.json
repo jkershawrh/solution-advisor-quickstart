@@ -1,0 +1,38 @@
+{
+  "status": "local_candidate_not_promoted",
+  "image_id": "04969efd398df700c82b604041b47498d0fa0b95af8b134f3794fc5b5112a60a",
+  "severity_counts": {
+    "MEDIUM": 428,
+    "LOW": 401,
+    "HIGH": 3
+  },
+  "high_critical_findings": [
+    {
+      "id": "CVE-2026-137992",
+      "package": "expat",
+      "installed_version": "2.5.0-9.el9_9.8",
+      "fixed_version": null,
+      "severity": "HIGH"
+    },
+    {
+      "id": "CVE-2026-76641",
+      "package": "expat",
+      "installed_version": "2.5.0-9.el9_9.8",
+      "fixed_version": null,
+      "severity": "HIGH"
+    },
+    {
+      "id": "CVE-2026-124851",
+      "package": "libzstd",
+      "installed_version": "1.5.5-1.el9",
+      "fixed_version": null,
+      "severity": "HIGH"
+    }
+  ],
+  "smoke_test": {
+    "uid": "10001:0",
+    "http_status": 200
+  },
+  "cluster_validation": "pending_authentication",
+  "release_gate": "blocked_residual_highs"
+}

@@ -45,8 +45,7 @@ Write the recommendation with these sections:
 5. **Cost Considerations** (relative cost guidance based on the hardware tiers)
 6. **Why Red Hat + Intel Together** (the integration advantages)
 
-Be specific. Reference actual product names (Xeon 6, Gaudi, OpenShift AI, AMQ Streams, \
-etc.) rather than generic terms. Keep the total brief under 800 words.
+Use only product names present in the supplied catalog records.
 """
 
 BRIEF_PROMPT += """
@@ -71,4 +70,11 @@ BRIEF_PROMPT += """
 Limit this draft to 350 words. Do not claim that a family meets a performance target.
 Avoid claims of compliance, guaranteed security, or suitability without supplied evidence.
 Prioritize the Evidence used section over optional elaboration.
+"""
+
+BRIEF_PROMPT += """
+COMPATIBILITY: OpenShift AI Self-Managed is not supported on MicroShift.
+Treat an edge application and a central model-serving platform as separate deployment
+choices, each requiring qualification. Never infer product-version support from the
+QuickStart application test or from the presence of a product overview citation.
 """

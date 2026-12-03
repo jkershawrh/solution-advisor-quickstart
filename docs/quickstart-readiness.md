@@ -24,3 +24,7 @@ Target: https://github.com/rh-ai-quickstart. Development source remains private 
 - Organizational membership/transfer, public visibility and publication acceptance; maintainer backup and support arrangements.
 
 See validation/2026-12-03 and releases/0.1.0-rc.1-images.yaml for the candidate evidence. Do not describe this candidate as certified or production-ready.
+
+## Follow-up review
+
+See [security review](security-review.md) for the UI candidate reducing HIGH findings from six to three, and [product compatibility](product-compatibility.md) for the verified OpenShift AI/MicroShift exclusion. Original rc.1 scan counts remain historical evidence. New UI cluster validation and removal of the temporary validation namespace are pending refreshed infra01 authentication. No hosted service is part of this QuickStart.

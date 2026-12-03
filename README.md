@@ -4,6 +4,10 @@ Turn a fictional retail workload into an evidence-linked architecture draft usin
 
 **Release candidate:** live-tested on OpenShift 4.18.16 and prepared for `rh-ai-quickstart`; not submitted, transferred, or certified. [Immutable image references](releases/0.1.0-rc.1-images.yaml) are available in private Quay repositories. [Acceptance gaps](docs/quickstart-readiness.md) include residual vulnerability findings and product review.
 
+This is a GitHub-distributed QuickStart, not a hosted service. Deploy it in your own environment. Temporary validation deployments are not a service dependency.
+
+See the [product compatibility review](docs/product-compatibility.md) and [security review](docs/security-review.md) before choosing a deployment stack.
+
 ## Table of contents
 
 - [Detailed description](#detailed-description)

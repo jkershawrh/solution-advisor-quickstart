@@ -5,7 +5,7 @@
       {
         "id": "platform-ai_ml",
         "name": "Red Hat OpenShift AI",
-        "description": "Model-serving and model-development platform to evaluate for the workload.",
+        "description": "Model-serving and model-development platform to evaluate for the workload. OpenShift AI Self-Managed is not supported on MicroShift; any central model-serving endpoint must use its own supported platform.",
         "when_to_use": "When discovery identifies a requirement in ai ml; consult the selected product version documentation.",
         "evidence_status": "product_capability_reference",
         "sources": [
@@ -13,6 +13,12 @@
             "title": "Red Hat OpenShift AI documentation",
             "url": "https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed",
             "scope": "Product overview; not validation of this architecture or sizing",
+            "review_status": "product_version_review_required"
+          },
+          {
+            "title": "OpenShift AI supported configurations",
+            "url": "https://access.redhat.com/kb/rhoai-supported-configs",
+            "scope": "Reviewed 2026-12-03: excludes MicroShift as an OpenShift AI host; version-specific deployment qualification still required",
             "review_status": "product_version_review_required"
           }
         ]
@@ -90,7 +96,7 @@
       {
         "id": "platform-edge",
         "name": "Red Hat build of MicroShift",
-        "description": "Evaluate a small-footprint Kubernetes deployment for edge sites; validate its supported platform and lifecycle separately.",
+        "description": "Evaluate a small-footprint Kubernetes deployment for edge sites; validate its supported platform and lifecycle separately. OpenShift AI Self-Managed is not supported on MicroShift; any central model-serving endpoint must use its own supported platform.",
         "when_to_use": "When discovery identifies a requirement in edge; consult the selected product version documentation.",
         "evidence_status": "product_capability_reference",
         "sources": [
@@ -98,6 +104,12 @@
             "title": "MicroShift documentation",
             "url": "https://docs.redhat.com/en/documentation/red_hat_build_of_microshift",
             "scope": "Product overview; not validation of this architecture or sizing",
+            "review_status": "product_version_review_required"
+          },
+          {
+            "title": "OpenShift AI supported configurations",
+            "url": "https://access.redhat.com/kb/rhoai-supported-configs",
+            "scope": "Reviewed 2026-12-03: excludes MicroShift as an OpenShift AI host; version-specific deployment qualification still required",
             "review_status": "product_version_review_required"
           }
         ]
