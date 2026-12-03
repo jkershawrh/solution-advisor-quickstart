@@ -126,6 +126,8 @@ def test_chart_scopes_resources_and_references_existing_secret():
     docs=list(yaml.safe_load_all(subprocess.check_output(args,text=True)))
     assert len([d for d in docs if d["kind"]=="Deployment"])==3
     assert len([d for d in docs if d["kind"]=="Route"])==1
+    route=next(d for d in docs if d["kind"]=="Route")
+    assert route["metadata"]["annotations"]["haproxy.router.openshift.io/timeout"]=="300s"
     assert not any(d["kind"] in ("Namespace","Secret","ClusterRole","ClusterRoleBinding") for d in docs)
     deployment=next(d for d in docs if d["kind"]=="Deployment" and d["metadata"]["name"]=="advisor-agent")
     env=deployment["spec"]["template"]["spec"]["containers"][0]["env"]
