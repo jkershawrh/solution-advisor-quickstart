@@ -2,7 +2,7 @@
 
 Turn a fictional retail workload into an evidence-linked architecture draft using catalog tools and an AI model on Red Hat OpenShift.
 
-**Release candidate:** live-tested on OpenShift 4.18.16 and prepared for `rh-ai-quickstart`; not submitted, transferred, or certified. [Immutable image references](releases/0.1.0-rc.1-images.yaml) are available in private Quay repositories. [Acceptance gaps](docs/quickstart-readiness.md) include residual vulnerability findings and product review.
+**Work in progress:** prepared for `rh-ai-quickstart`; not submitted, transferred, or certified. The UBI 10 migration passes local tests and security scans but still requires fresh cluster validation. The older UBI 9 candidate was live-tested on OpenShift 4.18.16. [Immutable image references](releases/0.1.0-rc.1-images.yaml) are available in private Quay repositories. [Acceptance gaps](docs/quickstart-readiness.md) include new-runtime cluster qualification and product review.
 
 This is a GitHub-distributed QuickStart, not a hosted service. Deploy it in your own environment. Temporary validation deployments are not a service dependency.
 
@@ -39,7 +39,7 @@ Model serving is **external** and excluded from these totals. Use an authorized 
 
 ### Software requirements
 
-- Python 3.11 for development; Helm 3 (local rendering tested with the installed Helm CLI).
+- Python 3.12 for development; Helm 3 (local rendering tested with the installed Helm CLI).
 - An authenticated `oc` CLI and an existing OpenShift namespace with Route support.
 - An OpenAI-compatible chat endpoint, authorized model name, and existing API-key Secret.
 - Podman for the documented image build; a registry accessible by the cluster.
@@ -59,7 +59,7 @@ Clone the current development repository:
 ```bash
 git clone https://github.com/jkershawrh/solution-advisor-quickstart.git
 cd solution-advisor-quickstart
-python3.11 -m venv .venv
+python3.12 -m venv .venv
 .venv/bin/pip install -r requirements-dev.txt
 make test
 make chart-check
@@ -78,7 +78,7 @@ Have your administrator provision a namespace-local Secret with an `api-key` fie
 
 ### Installation
 
-You can use the digest-pinned candidate by adding `-f releases/0.1.0-rc.1-images.yaml` to Helm instead of image overrides. The Quay repositories are private: configure an authorized registry pull Secret in your namespace and set `imagePullSecrets` to a list such as `[{name: advisor-registry}]`, or build and push to your own registry using `scripts/build-images.sh`. Do not make the images public as a workaround for missing credentials.
+The historical rc.1 has unresolved vulnerabilities and should not be used for a new deployment. Its evidence is retained for comparison. For reference, its values can be selected by adding `-f releases/0.1.0-rc.1-images.yaml` to Helm instead of image overrides. The Quay repositories are private: configure an authorized registry pull Secret in your namespace and set `imagePullSecrets` to a list such as `[{name: advisor-registry}]`, or build and push to your own registry using `scripts/build-images.sh`. Do not make the images public as a workaround for missing credentials.
 
 
 Build and push the three images to a registry you control. For an x86 OpenShift target:
@@ -140,7 +140,7 @@ No application resources with that label should remain. The existing namespace, 
 - `docs/learner-guide.md`: inspect, customize, prove and clean up.
 - `docs/catalog-policy.md`: provenance and selection rules.
 - `docs/quickstart-readiness.md`: remaining admission/release gates.
-- `.github/workflows/test.yaml`: Python 3.11 tests and Helm lint.
+- `.github/workflows/test.yaml`: Python 3.12 tests and Helm lint.
 
 ## References
 

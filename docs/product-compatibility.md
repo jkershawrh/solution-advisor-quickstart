@@ -9,7 +9,7 @@ This repository is a deploy-it-yourself GitHub QuickStart. It does not depend on
 | Application on OpenShift | End-to-end, failure and reinstall tests on 4.18.16/amd64 | Historical application validation, not a supported-version recommendation for a new install |
 | External model | Two successful calls using granite-3-2-8b-instruct through an OpenAI-compatible gateway | Runtime version and hardware not inspected; no OpenShift AI certification |
 | MCP | SDK initialization, discovery and tool calls tested | Read-only local catalogs, not live hardware discovery |
-| UBI runtime | Digest-pinned UBI 9 images, Python 3.11 and nginx 1.24 | Residual security findings remain; see security review |
+| UBI runtime | UBI 10 migration candidate, Python 3.12 and vendor nginx | Residual security findings remain; see security review |
 | Intel Xeon 6 | Family candidate only | Model/runtime/processor compatibility and capacity remain to be qualified |
 
 ## Required deployment choices
@@ -25,3 +25,7 @@ For admission, record the selected OpenShift AI/operator/runtime versions, model
 ## Catalog review status
 
 The supported-configurations matrix and Python security advisories were accessible through web retrieval during this review. This supersedes the earlier assumption that all vendor retrieval is unavailable. It does not validate every catalog overview URL or every proposed architecture. Catalog entries remain `product_version_review_required` until their selected version and topology are qualified.
+
+## UBI 10 migration qualification
+
+The next candidate uses digest-pinned UBI 10 and Python 3.12. Follow the [RHEL 10 architecture requirements](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/considerations_in_adopting_rhel_10/index), including x86-64-v3 for the amd64 build, and verify the target host against the Red Hat container compatibility matrix. Local Podman tests do not establish OpenShift host compatibility. The prior UBI 9 cluster validation does not qualify this changed runtime.

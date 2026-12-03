@@ -1,6 +1,14 @@
 # Security review — 2026-12-03
 
-## Disposition
+## Current candidate: UBI 10
+
+The complete agent, tools and UI migration candidates scan with **zero HIGH and zero CRITICAL findings** using the current Trivy database. The runtime is digest-pinned UBI 10, Python 3.12.16 and vendor nginx. No ignore list, severity override, package-metadata removal or CVE waiver was used. Both OS and installed Python packages were scanned.
+
+All 30 tests pass under Python 3.12. The three-image smoke test passes at UID 10001:0, including UI proxying, real MCP discovery/calls, invalid input and fail-closed model handling. The UBI 10 host/CPU requirements and fresh OpenShift/live-model validation remain release gates; these are not certified images. Historical UBI 9 counts below are retained for traceability and do not describe the new candidates.
+
+Use `scripts/scan-images.sh` with IMAGE_PREFIX, IMAGE_TAG and an absolute SCAN_DIR. It retains all severities and fails on HIGH/CRITICAL or missing OS scan results. Use `scripts/smoke-images.py --prefix PREFIX --tag TAG` after installing development requirements. No model credentials are required for this smoke test.
+
+## Historical UBI 9 disposition
 
 Release remains blocked on residual HIGH findings. No CVE is suppressed or waived. The original rc.1 images retain their recorded scan results; a UI hardening candidate removes unused Python and its dependent package manager from the final runtime while retaining nginx 1.24. Updates run before removal; subsequent updates require rebuilding the image.
 
