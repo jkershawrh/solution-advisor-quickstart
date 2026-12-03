@@ -1,5 +1,5 @@
-# Initial hardening
+# Development status
 
-Implemented: model and tool failures stop the workflow; malformed requirements and empty answers are rejected; unknown industries no longer silently select healthcare; inference calls have a 60-second timeout and no automatic retries; API errors do not expose provider messages.
+Completed: fail-closed model/tool paths; provenance-bearing catalog records; removal of unverified SKU/sizing claims; industry clarification; explicit scale; evidence and rationale in the UI; configurable Helm packaging; Python 3.11 CI; guided QuickStart content.
 
-Validated with isolated tests; no live model or cluster certification yet. Remaining work is tracked in quickstart-plan.md.
+Validation: unit and in-process workflow tests with controlled model responses, plus Helm rendering/lint. This is not live inference certification. See quickstart-readiness.md for remaining release gates.

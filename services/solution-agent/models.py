@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from enum import Enum
-from typing import Optional
+from typing import Optional, Literal
 
 from pydantic import BaseModel, Field
 
@@ -22,6 +22,8 @@ class HealthResponse(BaseModel):
 
 class AdviseRequest(BaseModel):
     query: str = Field(min_length=1, max_length=50000)
+    industry: Optional[Literal["retail", "financial_services", "manufacturing", "healthcare", "telco"]] = None
+    scale: Optional[Literal["small", "medium", "large"]] = None
 
 
 class InferenceLogEntry(BaseModel):
@@ -29,8 +31,10 @@ class InferenceLogEntry(BaseModel):
     model: Optional[str] = None
     tool: Optional[str] = None
     latency_ms: int = Field(ge=0)
-    accelerator: Optional[str] = "cpu"
+    accelerator: Optional[str] = None
     error: Optional[str] = None
+    arguments: Optional[dict] = None
+    result: Optional[dict] = None
 
 
 class AdviseResponse(BaseModel):
@@ -41,3 +45,5 @@ class AdviseResponse(BaseModel):
     architecture: dict
     inference_log: list[InferenceLogEntry]
     total_ms: int = Field(ge=0)
+    selection: dict
+    catalog_version: str

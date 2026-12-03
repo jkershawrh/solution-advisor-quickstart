@@ -37,9 +37,16 @@ details pre{background:#F5F5F5;padding:10px;border-radius:4px;margin-top:6px;fon
 <header>
   <div class="brand"><span>Red Hat</span> + Intel Solution Architect</div>
 </header>
-<div id="chat"></div>
+<section style="padding:12px 24px;background:white">
+<p>Draft an architecture brief from a fictional business request. AI-generated recommendations require verification; catalog patterns are illustrative.</p>
+<label for="industry">Industry</label>
+<select id="industry"><option value="">Detect from request</option><option value="retail">Retail</option><option value="manufacturing">Manufacturing</option><option value="financial_services">Financial services</option><option value="healthcare">Healthcare</option><option value="telco">Telecommunications</option></select>
+<label for="scale">Scale context (not sizing)</label>
+<select id="scale"><option value="">Not specified</option><option>small</option><option>medium</option><option>large</option></select>
+</section>
+<div id="chat" aria-live="polite"></div>
 <div id="input-area">
-  <textarea id="prompt" rows="1" placeholder="Describe your workload requirements..."></textarea>
+  <textarea id="prompt" aria-label="Workload requirements" rows="1" placeholder="Describe your workload requirements..."></textarea>
   <button id="send">Send</button>
 </div>
 <script>
@@ -71,7 +78,8 @@ function renderTools(tools) {
   let h = '<details><summary>Tool Calls (' + tools.length + ')</summary>';
   tools.forEach(t => {
     h += '<div class="tool-item"><strong>' + esc(t.tool || t.name || 'unknown') + '</strong>';
-    if (t.duration_ms != null) h += ' &mdash; ' + t.duration_ms + 'ms';
+    if (t.latency_ms != null) h += ' &mdash; ' + t.latency_ms + 'ms';
+    if (t.arguments) h += '<pre>' + esc(JSON.stringify(t.arguments, null, 2)) + '</pre>';
     if (t.result != null) h += '<pre>' + esc(typeof t.result === 'string' ? t.result : JSON.stringify(t.result, null, 2)) + '</pre>';
     h += '</div>';
   });
@@ -105,14 +113,16 @@ async function send() {
     const res = await fetch(AGENT_URL + '/api/v1/advise', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({query: text})
+      body: JSON.stringify({query: text, industry: document.getElementById("industry").value || null, scale: document.getElementById("scale").value || null})
     });
     if (!res.ok) throw new Error('HTTP ' + res.status + ': ' + (await res.text()));
     const data = await res.json();
     const brief = data.brief || data.recommendation || data.response || JSON.stringify(data, null, 2);
-    let html = '<div>' + esc(brief).replace(/\n/g, '<br>') + '</div>';
-    html += renderTools(data.tool_calls || data.tools);
-    html += renderInference(data.inference_log || data.inference);
+    let html = '<p><strong>AI-generated draft — verify before use</strong></p><div>' + esc(brief).replace(/\n/g, '<br>') + '</div>';
+    html += '<details open><summary>Why this pattern?</summary><pre>' + esc(JSON.stringify(data.selection, null, 2)) + '</pre></details>';
+    html += '<p>Catalog version: ' + esc(data.catalog_version) + '</p>';
+    html += renderTools((data.inference_log || []).filter(x => x.tool));
+    html += renderInference((data.inference_log || []).filter(x => x.model));
     loading.innerHTML = '<div class="ts">' + ts() + '</div>' + html;
   } catch (e) {
     loading.innerHTML = '<div class="ts">' + ts() + '</div><div class="error">Error: ' + esc(e.message) + '</div>';

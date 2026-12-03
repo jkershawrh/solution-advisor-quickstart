@@ -2,11 +2,12 @@
 
 Linear pipeline: understand requirements -> lookup hardware ->
 lookup platform -> get architecture -> generate brief.
-All inference on Intel Xeon 6 CPU via RACMaaS.
+Inference uses the configured external endpoint; hardware is not inferred.
 """
 
 import json
 import logging
+import re
 import os
 import time
 from pathlib import Path
@@ -24,7 +25,7 @@ logger = logging.getLogger("solution-agent.graph")
 
 LITELLM_API_BASE = os.environ.get("LITELLM_API_BASE", "")
 LITELLM_API_KEY = os.environ.get("LITELLM_API_KEY", "")
-ADVISOR_MODEL = os.environ.get("ADVISOR_MODEL", "qwen25-3b-cpu")
+ADVISOR_MODEL = os.environ.get("ADVISOR_MODEL", "")
 MCP_SERVER_URL = os.environ.get("MCP_SERVER_URL", "http://solution-tools:8095")
 PROMPT_PATH = os.environ.get("PROMPT_PATH", "/etc/advisor/system_prompt")
 
@@ -32,6 +33,10 @@ PROMPT_PATH = os.environ.get("PROMPT_PATH", "/etc/advisor/system_prompt")
 class SolutionState(TypedDict):
     messages: list
     query: str
+    industry: Optional[str]
+    scale: Optional[str]
+    selection: dict
+    catalog_version: str
     requirements: Optional[dict]
     hardware_options: list
     platform_capabilities: list
@@ -41,9 +46,11 @@ class SolutionState(TypedDict):
 
 
 def _get_llm(max_tokens: int = 2048) -> ChatOpenAI:
+    if not LITELLM_API_BASE or not ADVISOR_MODEL:
+        raise RuntimeError("Configure model endpoint and authorized model name")
     return ChatOpenAI(
         model=ADVISOR_MODEL,
-        base_url=f"{LITELLM_API_BASE}/v1",
+        base_url=LITELLM_API_BASE.rstrip("/") if LITELLM_API_BASE.rstrip("/").endswith("/v1") else f"{LITELLM_API_BASE.rstrip(chr(47))}/v1",
         api_key=LITELLM_API_KEY or "no-key",
         temperature=0.1,
         max_tokens=max_tokens,
@@ -87,18 +94,27 @@ def _unwrap_mcp_result(payload: dict) -> dict:
 
 def _select_vertical(query: str, workload: str) -> Optional[str]:
     """Choose the reference-architecture vertical from all customer context."""
-    context = f"{query} {workload}".lower()
-    vertical_keywords = {
-        "financial_services": ("financial", "fraud", "bank", "insurance"),
-        "retail": ("retail", "store", "inventory"),
-        "manufacturing": ("manufactur", "factory", "predictive maintenance", "edge"),
-        "telco": ("telco", "telecom", "5g"),
-        "healthcare": ("health", "clinical", "medical"),
+    context = query.lower()
+    patterns = {
+        "financial_services": r"\b(financial|fraud|banking|insurance)\b",
+        "retail": r"\b(retail|stores?|inventory)\b",
+        "manufacturing": r"\b(manufacturing|manufacturers?|factories|factory|maintenance)\b",
+        "telco": r"\b(telco|telecom|telecommunications|5g)\b",
+        "healthcare": r"\b(healthcare|clinical|medical|hospital)\b",
     }
-    for vertical, keywords in vertical_keywords.items():
-        if any(keyword in context for keyword in keywords):
-            return vertical
-    return None
+    matches = [name for name, pattern in patterns.items() if re.search(pattern, context)]
+    return matches[0] if len(matches) == 1 else None
+
+
+def _capability_areas(query: str) -> list[str]:
+    areas = ["ai_ml"]  # This QuickStart is specifically an AI advisory workflow.
+    patterns = {"edge": r"\b(edge|stores?|factories|factory)\b",
+                "security": r"\b(security|privacy|regulated|confidential)\b",
+                "storage": r"\b(storage|persistent|documents?|records?)\b",
+                "virtualization": r"\b(vms?|virtualization|virtual machines?)\b",
+                "networking": r"\b(network|networking|traffic)\b"}
+    return areas + [key for key, pattern in patterns.items() if re.search(pattern, query.lower())]
+
 
 
 async def _mcp_call(tool_name: str, arguments: dict) -> dict:
@@ -149,76 +165,44 @@ async def understand_requirements(state: SolutionState) -> dict:
         "messages": [AIMessage(content=f"Requirements: {json.dumps(requirements)}")],
         "inference_log": state.get("inference_log", []) + [{
             "node": "understand_requirements", "model": ADVISOR_MODEL,
-            "latency_ms": latency_ms, "accelerator": "cpu",
+            "latency_ms": latency_ms,
             **({"error": error} if "error" in locals() else {}),
         }],
     }
 
 async def lookup_hardware(state: SolutionState) -> dict:
     """Node 2: MCP tool call to find matching Intel hardware."""
-    reqs = state.get("requirements", {})
-    use_case = reqs.get("workload_type", "ai_inference").replace(" ", "_").lower()
+    arguments = {"family": "xeon6"}
     start = time.monotonic()
-    result = await _mcp_call("intel_hardware_lookup", {
-        "family": "xeon6",
-        "use_case": use_case,
-    })
-    # Requirement extraction can produce a useful but non-catalogue label
-    # (for example "edge_computing"). Keep the Xeon 6 recommendation useful
-    # by retrying without the optional use-case filter when there is no match.
-    if isinstance(result, dict) and not result.get("products"):
-        result = await _mcp_call("intel_hardware_lookup", {"family": "xeon6"})
-    latency_ms = int((time.monotonic() - start) * 1000)
-    options = result.get("products", []) if isinstance(result, dict) else result
-    return {
-        "hardware_options": options,
-        "messages": [AIMessage(content=f"Found {len(options)} hardware options")],
-        "inference_log": state.get("inference_log", []) + [{
-            "node": "lookup_hardware", "tool": "intel_hardware_lookup",
-            "latency_ms": latency_ms,
-        }],
-    }
+    result = await _mcp_call("intel_hardware_lookup", arguments)
+    return {"hardware_options": result["products"],
+            "inference_log": state.get("inference_log", []) + [{"node":"lookup_hardware", "tool":"intel_hardware_lookup", "arguments":arguments, "result":result, "latency_ms":int((time.monotonic()-start)*1000)}]}
+
 
 async def lookup_platform(state: SolutionState) -> dict:
-    """Node 3: MCP tool call to find applicable OpenShift capabilities."""
-    start = time.monotonic()
-    result = await _mcp_call("openshift_capabilities", {
-        "capability_area": "ai_ml",
-        "detail_level": "detailed",
-    })
-    latency_ms = int((time.monotonic() - start) * 1000)
-    caps = result.get("capabilities", []) if isinstance(result, dict) else result
-    return {
-        "platform_capabilities": caps,
-        "messages": [AIMessage(content=f"Found {len(caps)} platform capabilities")],
-        "inference_log": state.get("inference_log", []) + [{
-            "node": "lookup_platform", "tool": "openshift_capabilities",
-            "latency_ms": latency_ms,
-        }],
-    }
+    caps, logs = [], list(state.get("inference_log", []))
+    for area in _capability_areas(state["query"]):
+        arguments = {"capability_area":area,"detail_level":"detailed"}
+        start = time.monotonic()
+        result = await _mcp_call("openshift_capabilities", arguments)
+        caps.extend(result["capabilities"])
+        logs.append({"node":"lookup_platform", "tool":"openshift_capabilities", "arguments":arguments, "result":result, "latency_ms":int((time.monotonic()-start)*1000)})
+    return {"platform_capabilities":caps,"inference_log":logs}
+
 
 async def get_architecture(state: SolutionState) -> dict:
-    """Node 4: MCP tool call to retrieve a reference architecture."""
-    reqs = state.get("requirements", {})
-    workload = reqs.get("workload_type", "")
-    vertical = _select_vertical(state.get("query", ""), workload)
+    vertical = state.get("industry") or _select_vertical(state["query"], "")
     if vertical is None:
-        raise ValueError("Specify an industry: retail, manufacturing, financial services, healthcare, or telco")
+        raise ValueError("Select one supported industry")
+    arguments = {"vertical":vertical}
+    if state.get("scale"):
+        arguments["scale"] = state["scale"]
     start = time.monotonic()
-    result = await _mcp_call("reference_architectures", {
-        "vertical": vertical,
-        "scale": "medium",
-    })
-    latency_ms = int((time.monotonic() - start) * 1000)
-    arch = result.get("architecture", result) if isinstance(result, dict) else result
-    return {
-        "architecture": arch,
-        "messages": [AIMessage(content="Reference architecture retrieved")],
-        "inference_log": state.get("inference_log", []) + [{
-            "node": "get_architecture", "tool": "reference_architectures",
-            "latency_ms": latency_ms,
-        }],
-    }
+    result = await _mcp_call("reference_architectures", arguments)
+    selection = {"industry":vertical, "basis":"explicit industry selection" if state.get("industry") else "unambiguous industry keyword in user request", "scale":state.get("scale"), "policy_version":"industry-pattern-v1", "limitations":"Illustrative pattern selected by industry, not a validated fit or sizing recommendation"}
+    return {"architecture":result["architecture"], "catalog_version":result["catalog_version"], "selection":selection,
+            "inference_log":state.get("inference_log", []) + [{"node":"get_architecture", "tool":"reference_architectures", "arguments":arguments,"result":result,"latency_ms":int((time.monotonic()-start)*1000)}]}
+
 
 async def generate_brief(state: SolutionState) -> dict:
     """Node 5: LLM synthesizes all tool results into a solution brief."""
@@ -228,7 +212,7 @@ async def generate_brief(state: SolutionState) -> dict:
         platform_capabilities=json.dumps(state.get("platform_capabilities", []), indent=2),
         architecture=json.dumps(state.get("architecture", {}), indent=2),
     )
-    prompt = f"{_get_advisor_prompt()}\n\n{task_context}"
+    prompt = f"{_get_advisor_prompt()}\n\n{task_context}\nSelection rationale: {json.dumps(state.get('selection', {}))}"
     llm = _get_llm(max_tokens=2048)
     start = time.monotonic()
     try:
@@ -250,7 +234,7 @@ async def generate_brief(state: SolutionState) -> dict:
         "messages": [AIMessage(content=brief)],
         "inference_log": state.get("inference_log", []) + [{
             "node": "generate_brief", "model": ADVISOR_MODEL,
-            "latency_ms": latency_ms, "accelerator": "cpu",
+            "latency_ms": latency_ms,
             **({"error": error} if "error" in locals() else {}),
         }],
     }

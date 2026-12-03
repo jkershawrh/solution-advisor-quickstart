@@ -10,6 +10,9 @@ import json
 import os
 import pathlib
 import uuid
+from jsonschema import validate, ValidationError
+
+CATALOG_VERSION = "2026-12-03.1"
 from typing import Optional
 
 import uvicorn
@@ -87,6 +90,10 @@ async def mcp_endpoint(request: dict):
                 "error": {"code": -32602, "message": f"Tool not found: {tool_name}"},
             }
 
+        try:
+            validate(arguments, TOOL_REGISTRY[tool_name]["tool"]["inputSchema"])
+        except ValidationError:
+            return {"jsonrpc": jsonrpc, "id": req_id, "error": {"code": -32602, "message": "Invalid tool arguments"}}
         result = execute_tool(tool_name, arguments)
         return {
             "jsonrpc": jsonrpc, "id": req_id,
@@ -119,7 +126,7 @@ def execute_tool(tool_name: str, arguments: dict) -> dict:
         if min_cores is not None:
             products = [p for p in products if p.get("cores", 0) >= min_cores]
 
-        return {"products": products}
+        return {"products": products, "catalog_version": CATALOG_VERSION}
 
     if tool_name == "openshift_capabilities":
         area = arguments.get("capability_area", "ai_ml")
@@ -129,11 +136,11 @@ def execute_tool(tool_name: str, arguments: dict) -> dict:
 
         if detail_level == "summary":
             capabilities = [
-                {"name": c["name"], "description": c["description"], "when_to_use": c["when_to_use"]}
+                {key: c[key] for key in ("id", "name", "description", "when_to_use", "sources", "evidence_status")}
                 for c in capabilities
             ]
 
-        return {"capability_area": area, "capabilities": capabilities}
+        return {"capability_area": area, "capabilities": capabilities, "catalog_version": CATALOG_VERSION}
 
     if tool_name == "reference_architectures":
         vertical = arguments.get("vertical", "healthcare")
@@ -143,10 +150,11 @@ def execute_tool(tool_name: str, arguments: dict) -> dict:
         if not arch:
             return {"vertical": vertical, "architecture": None, "error": f"No architecture found for vertical: {vertical}"}
 
-        result = {"vertical": vertical, "architecture": dict(arch)}
+        result = {"vertical": vertical, "architecture": dict(arch), "catalog_version": CATALOG_VERSION}
 
-        if scale and "estimated_nodes" in arch:
-            result["architecture"]["estimated_nodes"] = arch["estimated_nodes"].get(scale, arch["estimated_nodes"])
+        if scale:
+            result["architecture"]["requested_scale"] = scale
+            result["architecture"]["scale_note"] = "User-selected context only; no node count or sizing is implied."
 
         return result
 

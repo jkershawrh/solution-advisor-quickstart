@@ -1,0 +1,121 @@
+{{- $root := . -}}
+{{- $endpoint := required "model.endpoint is required" .Values.model.endpoint -}}
+{{- $model := required "model.name is required" .Values.model.name -}}
+{{- $secret := required "model.existingSecret is required" .Values.model.existingSecret -}}
+{{- range $name, $cfg := dict "agent" (dict "port" 8082 "cpu" "100m" "memory" "256Mi" "limitCpu" "500m" "limitMemory" "512Mi" "health" "/health") "tools" (dict "port" 8095 "cpu" "100m" "memory" "128Mi" "limitCpu" "500m" "limitMemory" "256Mi" "health" "/health") "ui" (dict "port" 8080 "cpu" "50m" "memory" "64Mi" "limitCpu" "200m" "limitMemory" "128Mi" "health" "/") }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $root.Release.Name }}-{{ $name }}
+  labels:
+    app.kubernetes.io/instance: {{ $root.Release.Name }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ $root.Release.Name }}-{{ $name }}
+  template:
+    metadata:
+      labels:
+        app: {{ $root.Release.Name }}-{{ $name }}
+        app.kubernetes.io/instance: {{ $root.Release.Name }}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: {{ $name }}
+          image: {{ required (printf "images.%s is required" $name) (index $root.Values.images $name) | quote }}
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+            seccompProfile:
+              type: RuntimeDefault
+          ports:
+            - containerPort: {{ $cfg.port }}
+          env:
+{{- if eq $name "agent" }}
+            - name: LITELLM_API_BASE
+              value: {{ $endpoint | quote }}
+            - name: ADVISOR_MODEL
+              value: {{ $model | quote }}
+            - name: LITELLM_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $secret | quote }}
+                  key: {{ $root.Values.model.secretKey | quote }}
+            - name: MCP_SERVER_URL
+              value: http://{{ $root.Release.Name }}-tools:8095
+            - name: PROMPT_PATH
+              value: /etc/advisor/system_prompt
+          volumeMounts:
+            - name: prompt
+              mountPath: /etc/advisor
+              readOnly: true
+{{- else if eq $name "ui" }}
+            - name: AGENT_HOST
+              value: http://{{ $root.Release.Name }}-agent:8082
+            - name: MCP_HOST
+              value: http://{{ $root.Release.Name }}-tools:8095
+{{- else }}
+            - name: SERVICE_PORT
+              value: "8095"
+{{- end }}
+          resources:
+            requests: {cpu: {{ $cfg.cpu | quote }}, memory: {{ $cfg.memory | quote }}}
+            limits: {cpu: {{ $cfg.limitCpu | quote }}, memory: {{ $cfg.limitMemory | quote }}}
+          readinessProbe:
+            httpGet: {path: {{ $cfg.health | quote }}, port: {{ $cfg.port }}}
+            initialDelaySeconds: 5
+          livenessProbe:
+            httpGet: {path: {{ $cfg.health | quote }}, port: {{ $cfg.port }}}
+            initialDelaySeconds: 30
+{{- if eq $name "agent" }}
+      volumes:
+        - name: prompt
+          configMap:
+            name: {{ $root.Release.Name }}-prompt
+{{- end }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $root.Release.Name }}-{{ $name }}
+  labels:
+    app.kubernetes.io/instance: {{ $root.Release.Name }}
+spec:
+  selector:
+    app: {{ $root.Release.Name }}-{{ $name }}
+  ports:
+    - port: {{ $cfg.port }}
+      targetPort: {{ $cfg.port }}
+{{- end }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-prompt
+  labels:
+    app.kubernetes.io/instance: {{ .Release.Name }}
+data:
+  system_prompt: |
+{{ .Values.prompt | indent 4 }}
+{{- if .Values.route.enabled }}
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: {{ .Release.Name }}
+  labels:
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  to:
+    kind: Service
+    name: {{ .Release.Name }}-ui
+  port:
+    targetPort: 8080
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
+{{- end }}

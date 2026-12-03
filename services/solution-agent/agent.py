@@ -1,7 +1,7 @@
 """Solution Architect Agent — LangGraph-powered FastAPI application.
 
 Takes a customer workload description and generates a joint Red Hat + Intel
-solution brief. LLM inference runs on Intel Xeon 6 CPU via RACMaaS.
+solution brief. LLM inference uses an explicitly configured external endpoint.
 MCP tools provide hardware, platform, and architecture lookups.
 """
 
@@ -74,7 +74,12 @@ async def advise(req: models.AdviseRequest):
         from graph import build_graph
         solution_graph = await build_graph()
 
+    from graph import _select_vertical
+    if not req.industry and not _select_vertical(req.query, ""):
+        return JSONResponse(status_code=422, content={"detail":"Select one industry: retail, financial_services, manufacturing, healthcare, or telco."})
     result = await solution_graph.ainvoke({
+        "industry": req.industry,
+        "scale": req.scale,
         "messages": [],
         "query": req.query,
         "requirements": None,
@@ -96,6 +101,8 @@ async def advise(req: models.AdviseRequest):
         architecture=result.get("architecture", {}),
         inference_log=[models.InferenceLogEntry(**e) for e in inference_log],
         total_ms=total_ms,
+        selection=result["selection"],
+        catalog_version=result["catalog_version"],
     )
 
 

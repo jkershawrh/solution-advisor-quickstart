@@ -1,0 +1,4 @@
+-r services/solution-agent/requirements.txt
+-r services/solution-tools/requirements.txt
+pytest>=8,<9
+PyYAML>=6,<7

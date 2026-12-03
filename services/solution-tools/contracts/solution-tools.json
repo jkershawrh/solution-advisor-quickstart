@@ -1,108 +1,223 @@
 {
   "name": "solution-tools",
-  "description": "MCP tools for an Intel + Red Hat solution-design workshop — sourced hardware lookup, OpenShift capabilities, and illustrative architecture patterns",
+  "description": "MCP tools for an Intel + Red Hat solution-design workshop \u2014 sourced hardware lookup, OpenShift capabilities, and illustrative architecture patterns",
   "tools": [
     {
       "name": "intel_hardware_lookup",
-      "description": "Look up sourced Intel hardware specifications by family. Results are workshop inputs, not final customer sizing guidance.",
+      "description": "Return Intel Xeon family references for discovery, not SKU sizing or measured serving hardware.",
       "inputSchema": {
         "type": "object",
-        "required": ["family"],
+        "required": [
+          "family"
+        ],
         "properties": {
           "family": {
             "type": "string",
-            "enum": ["xeon6"],
+            "enum": [
+              "xeon6"
+            ],
             "description": "Intel product family to search"
           },
           "use_case": {
             "type": "string",
             "description": "Filter by use case (e.g., ai_inference, cloud_native, hpc)"
-          },
-          "min_cores": {
-            "type": "integer",
-            "minimum": 1,
-            "description": "Minimum core count filter"
           }
-        }
+        },
+        "additionalProperties": false
       },
       "outputSchema": {
         "type": "object",
-        "required": ["products"],
+        "required": [
+          "products",
+          "catalog_version"
+        ],
         "properties": {
           "products": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["sku", "family", "cores", "base_freq_ghz", "max_turbo_ghz", "tdp_watts", "amx_support", "memory_channels", "max_memory_gb", "socket", "use_cases", "source_url"],
+              "required": [
+                "id",
+                "family",
+                "name",
+                "use_cases",
+                "sources",
+                "evidence_status"
+              ],
               "properties": {
-                "sku": { "type": "string" },
-                "family": { "type": "string" },
-                "variant": { "type": "string" },
-                "cores": { "type": "integer" },
-                "base_freq_ghz": { "type": "number" },
-                "max_turbo_ghz": { "type": "number" },
-                "tdp_watts": { "type": "integer" },
-                "amx_support": { "type": "boolean" },
-                "memory_channels": { "type": "integer" },
-                "max_memory_gb": { "type": "integer" },
-                "socket": { "type": "string" },
-                "source_url": { "type": "string", "format": "uri" },
+                "family": {
+                  "type": "string"
+                },
                 "use_cases": {
                   "type": "array",
-                  "items": { "type": "string" }
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sources": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "title",
+                      "url",
+                      "scope",
+                      "review_status"
+                    ],
+                    "properties": {
+                      "title": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string",
+                        "format": "uri"
+                      },
+                      "scope": {
+                        "type": "string"
+                      },
+                      "review_status": {
+                        "const": "product_version_review_required"
+                      }
+                    }
+                  }
+                },
+                "evidence_status": {
+                  "enum": [
+                    "product_family_reference",
+                    "product_capability_reference",
+                    "illustrative_pattern"
+                  ]
+                },
+                "name": {
+                  "type": "string"
                 }
               }
             }
+          },
+          "catalog_version": {
+            "type": "string"
           }
         }
       }
     },
     {
       "name": "openshift_capabilities",
-      "description": "Look up Red Hat OpenShift platform capabilities by area. Returns operators, resource requirements, and guidance on when to use each capability.",
+      "description": "Return product capability references with source and review status; not resource sizing.",
       "inputSchema": {
         "type": "object",
-        "required": ["capability_area"],
+        "required": [
+          "capability_area"
+        ],
         "properties": {
           "capability_area": {
             "type": "string",
-            "enum": ["ai_ml", "networking", "storage", "security", "virtualization", "edge"],
+            "enum": [
+              "ai_ml",
+              "networking",
+              "storage",
+              "security",
+              "virtualization",
+              "edge"
+            ],
             "description": "OpenShift capability area to query"
           },
           "detail_level": {
             "type": "string",
-            "enum": ["summary", "detailed"],
+            "enum": [
+              "summary",
+              "detailed"
+            ],
             "default": "summary",
             "description": "Level of detail in the response"
           }
-        }
+        },
+        "additionalProperties": false
       },
       "outputSchema": {
         "type": "object",
-        "required": ["capability_area", "capabilities"],
+        "required": [
+          "capability_area",
+          "capabilities",
+          "catalog_version"
+        ],
         "properties": {
-          "capability_area": { "type": "string" },
+          "capability_area": {
+            "type": "string"
+          },
           "capabilities": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["name", "description", "when_to_use"],
+              "required": [
+                "name",
+                "description",
+                "when_to_use",
+                "id",
+                "sources",
+                "evidence_status"
+              ],
               "properties": {
-                "name": { "type": "string" },
-                "description": { "type": "string" },
-                "operator": { "type": "string" },
-                "resource_requirements": {
-                  "type": "object",
-                  "properties": {
-                    "cpu": { "type": "string" },
-                    "memory": { "type": "string" },
-                    "gpu_optional": { "type": "boolean" },
-                    "storage": { "type": "string" }
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "operator": {
+                  "type": "string"
+                },
+                "when_to_use": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sources": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "title",
+                      "url",
+                      "scope",
+                      "review_status"
+                    ],
+                    "properties": {
+                      "title": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string",
+                        "format": "uri"
+                      },
+                      "scope": {
+                        "type": "string"
+                      },
+                      "review_status": {
+                        "const": "product_version_review_required"
+                      }
+                    }
                   }
                 },
-                "when_to_use": { "type": "string" }
+                "evidence_status": {
+                  "enum": [
+                    "product_family_reference",
+                    "product_capability_reference",
+                    "illustrative_pattern"
+                  ]
+                }
               }
             }
+          },
+          "catalog_version": {
+            "type": "string"
           }
         }
       }
@@ -112,53 +227,138 @@
       "description": "Retrieve illustrative Red Hat + Intel architecture patterns by industry vertical. Patterns require workload discovery, sizing, security, and product validation before customer use.",
       "inputSchema": {
         "type": "object",
-        "required": ["vertical"],
+        "required": [
+          "vertical"
+        ],
         "properties": {
           "vertical": {
             "type": "string",
-            "enum": ["retail", "financial_services", "manufacturing", "healthcare", "telco"],
+            "enum": [
+              "retail",
+              "financial_services",
+              "manufacturing",
+              "healthcare",
+              "telco"
+            ],
             "description": "Industry vertical"
           },
           "scale": {
             "type": "string",
-            "enum": ["small", "medium", "large"],
-            "description": "Deployment scale for node estimates"
+            "enum": [
+              "small",
+              "medium",
+              "large"
+            ],
+            "description": "Optional user scale context; never a node-count estimate"
           }
-        }
+        },
+        "additionalProperties": false
       },
       "outputSchema": {
         "type": "object",
-        "required": ["vertical", "architecture"],
+        "required": [
+          "vertical",
+          "architecture",
+          "catalog_version"
+        ],
         "properties": {
-          "vertical": { "type": "string" },
+          "vertical": {
+            "type": "string"
+          },
           "architecture": {
             "type": "object",
-            "required": ["name", "description", "openshift_components", "intel_hardware", "estimated_nodes", "key_operators", "highlights"],
+            "required": [
+              "id",
+              "name",
+              "description",
+              "openshift_components",
+              "intel_hardware",
+              "highlights",
+              "sources",
+              "evidence_status"
+            ],
             "properties": {
-              "name": { "type": "string" },
-              "description": { "type": "string" },
+              "name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
               "openshift_components": {
                 "type": "array",
-                "items": { "type": "string" }
+                "items": {
+                  "type": "string"
+                }
               },
               "intel_hardware": {
                 "type": "object",
                 "properties": {
-                  "edge": { "type": "object" },
-                  "core": { "type": "object" },
-                  "cloud": { "type": "object" }
+                  "edge": {
+                    "type": "object"
+                  },
+                  "core": {
+                    "type": "object"
+                  },
+                  "cloud": {
+                    "type": "object"
+                  }
                 }
               },
-              "estimated_nodes": { "type": "object" },
               "key_operators": {
                 "type": "array",
-                "items": { "type": "string" }
+                "items": {
+                  "type": "string"
+                }
               },
               "highlights": {
                 "type": "array",
-                "items": { "type": "string" }
+                "items": {
+                  "type": "string"
+                }
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sources": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "title",
+                    "url",
+                    "scope",
+                    "review_status"
+                  ],
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "scope": {
+                      "type": "string"
+                    },
+                    "review_status": {
+                      "const": "product_version_review_required"
+                    }
+                  }
+                }
+              },
+              "evidence_status": {
+                "enum": [
+                  "product_family_reference",
+                  "product_capability_reference",
+                  "illustrative_pattern"
+                ]
               }
             }
+          },
+          "catalog_version": {
+            "type": "string"
           }
         }
       }

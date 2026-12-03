@@ -1,0 +1,6 @@
+apiVersion: v2
+name: solution-advisor
+description: Evidence-led retail architecture advisory workflow
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
