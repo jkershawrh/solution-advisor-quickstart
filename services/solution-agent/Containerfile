@@ -1,20 +1,15 @@
-FROM registry.access.redhat.com/ubi9/python-311@sha256:7b6cb58d3ff034df7b300800bd89a469d9bd2f739d43250d76b9c9e805307ab5
-
-WORKDIR /app
-
+FROM registry.access.redhat.com/ubi9/python-311@sha256:7b6cb58d3ff034df7b300800bd89a469d9bd2f739d43250d76b9c9e805307ab5 AS builder
+WORKDIR /build
 COPY requirements.txt constraints.txt ./
-RUN pip install --no-cache-dir -c constraints.txt -r requirements.txt
+RUN pip install --no-cache-dir --ignore-installed --prefix /opt/runtime -c constraints.txt -r requirements.txt
 
-COPY models.py .
-COPY prompts.py .
-COPY graph.py .
-COPY grounding.py .
-COPY agent.py .
-
+FROM registry.access.redhat.com/ubi9/ubi-minimal@sha256:8f9823218c47955ba8bb32eb9840a3c0ee5c95a026f301cc96d041afa9fec411
+USER 0
+RUN microdnf update -y && microdnf install -y python3.11 && microdnf clean all
+COPY --from=builder /opt/runtime /opt/runtime
+ENV PYTHONPATH=/opt/runtime/lib/python3.11/site-packages PYTHONDONTWRITEBYTECODE=1
+WORKDIR /app
+COPY models.py prompts.py graph.py grounding.py agent.py ./
 USER 1001
 EXPOSE 8082
-
-HEALTHCHECK --interval=30s --timeout=5s --start-period=10s \
-    CMD curl -f http://localhost:8082/health || exit 1
-
-ENTRYPOINT ["python3", "agent.py"]
+ENTRYPOINT ["python3.11", "agent.py"]
