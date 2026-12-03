@@ -32,3 +32,18 @@ def test_truncated_completion_is_not_a_successful_brief():
     from graph import _checked_text
     with pytest.raises(ValueError,match="truncated"):
         _checked_text(SimpleNamespace(content="unfinished",response_metadata={"finish_reason":"length"}))
+
+
+def test_citation_contract_uses_only_observed_record_ids(monkeypatch):
+    import asyncio
+    from types import SimpleNamespace
+    import graph
+    class Model:
+        async def ainvoke(self,messages):
+            assert '"intel-xeon6"' in messages[0].content
+            assert '"pattern-retail-v1"' in messages[0].content
+            assert "Do not generate URLs" in messages[0].content
+            return SimpleNamespace(content="Draft. Evidence used: intel-xeon6, pattern-retail-v1",response_metadata={"finish_reason":"stop"})
+    monkeypatch.setattr(graph,"_get_llm",lambda **kw:Model())
+    result=asyncio.run(graph.generate_brief({**STATE,"query":"retail inventory","inference_log":[]}))
+    assert result["grounding"]["status"]=="citation_check_passed"

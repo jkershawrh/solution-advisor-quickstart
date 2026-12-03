@@ -247,6 +247,9 @@ async def generate_brief(state: SolutionState) -> dict:
         architecture=json.dumps(state.get("architecture", {}), indent=2),
     )
     prompt = f"{_get_advisor_prompt()}\n\n{task_context}\nSelection rationale: {json.dumps(state.get('selection', {}))}"
+    records = state.get("hardware_options", []) + state.get("platform_capabilities", []) + [state.get("architecture", {})]
+    citation_ids = [record["id"] for record in records if record.get("id")]
+    prompt += "\nOUTPUT CONTRACT: Cite only these exact record IDs: " + json.dumps(citation_ids) + ". End with an Evidence used line listing all of them. Do not generate URLs or markdown links; the application displays the authoritative source URLs separately. Do not invent latency, budget, sizing, or compatibility claims."
     llm = _get_llm(max_tokens=2048)
     start = time.monotonic()
     try:
