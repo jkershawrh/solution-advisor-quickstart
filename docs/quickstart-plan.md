@@ -21,11 +21,11 @@ Deploy a three-service advisor, inspect the evidence behind a draft architecture
 - Replace default healthcare/medium assumptions with explicit selection or clarification.
 - Select applicable capability areas from validated requirements.
 - Version catalog entries, add citations and review dates, and remove unsupported quantitative claims.
-- Verify MCP protocol interoperability; current server implements only tools/list and tools/call.
+- Verify MCP SDK initialization, discovery, tool calls and invalid-input behavior.
 - Show source evidence and honest inference status in the UI.
 - Provide standalone deployment configuration, preflight, health checks, and scoped cleanup.
 - Build immutable images for linux/amd64 and pin manifests to digests.
-- Author standalone learner content; let Intel 201 consume the versioned release.
+- Author standalone learner content and versioned reuse instructions.
 
 ## Completion gates
 
@@ -35,4 +35,4 @@ A healthy HTTP response alone is not proof of successful model execution. Catalo
 
 ## Out of scope for v1
 
-Autonomous deployment, customer sizing approval, multi-agent coordination, live hardware inventory, full TCO modeling, and Launchpad internals.
+Autonomous deployment, customer sizing approval, multi-agent coordination, live hardware inventory, full TCO modeling, and environment-specific provisioning integrations.

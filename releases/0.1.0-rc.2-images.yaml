@@ -1,4 +1,4 @@
-# UBI 10 candidate: local tests pass; fresh OpenShift/live-model validation pending.
+# UBI 10 candidate: local and OpenShift/live-model tests passed; see validation evidence.
 images:
   agent: "quay.io/rh-ee-jkershaw/solution-advisor-agent@sha256:ae91afa6d596fb7c38f2b8c2f898d68a3b852ef1ee4e773e9283bd2310d5dac0"
   tools: "quay.io/rh-ee-jkershaw/solution-advisor-tools@sha256:d78067edb3867c5da153a26b1f68b9427383ec9c0c8925ce9feeb51147dc5cb6"

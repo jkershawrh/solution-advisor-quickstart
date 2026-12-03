@@ -2,7 +2,7 @@ Solution Advisor QuickStart
 Copyright 2026 Jonathan Kershaw and contributors.
 
 Includes code originally developed in the Triforce solution-advisor services
-and the intel-quickstarts-triforce migration checkout. Source attribution is
+and subsequently extracted for this QuickStart. Source attribution is
 recorded in docs/provenance.md. The repository owner explicitly authorized
 Apache License 2.0 licensing on 2026-12-03.
 

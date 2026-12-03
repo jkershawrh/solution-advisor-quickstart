@@ -7,7 +7,7 @@
     "UpdatedAt": "2026-12-03T19:06:34.901916873Z",
     "DownloadedAt": "2026-12-03T21:00:03.445002691Z"
   },
-  "cluster_validation": "pending refreshed login and UBI 10 host qualification",
+  "cluster_validation": "Passed exact-digest OpenShift 4.18.16 live workflows, fresh installation, failure behavior and cleanup; see ubi10-openshift.json and ubi10-cleanup.json",
   "smoke": {
     "status": "passed",
     "uid": "10001:0",

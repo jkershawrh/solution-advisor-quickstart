@@ -2,7 +2,7 @@
 
 Turn a fictional retail workload into an evidence-linked architecture draft using catalog tools and an AI model on Red Hat OpenShift.
 
-**Work in progress:** prepared for `rh-ai-quickstart`; not submitted, transferred, or certified. The UBI 10 migration passes local tests and security scans but still requires fresh cluster validation. The older UBI 9 candidate was live-tested on OpenShift 4.18.16. [UBI 10 candidate image references](releases/0.1.0-rc.2-images.yaml) are available in private Quay repositories. [Acceptance gaps](docs/quickstart-readiness.md) include new-runtime cluster qualification and product review.
+**Work in progress:** prepared for `rh-ai-quickstart`; not submitted, transferred, or certified. The UBI 10 candidate passes local tests, security scans and fresh OpenShift/live-model validation. The older UBI 9 candidate was live-tested on OpenShift 4.18.16. [UBI 10 candidate image references](releases/0.1.0-rc.2-images.yaml) are available in private Quay repositories. [Acceptance gaps](docs/quickstart-readiness.md) include product expert review and organizational acceptance.
 
 This is a GitHub-distributed QuickStart, not a hosted service. Deploy it in your own environment. Temporary validation deployments are not a service dependency.
 
@@ -22,6 +22,8 @@ See the [product compatibility review](docs/product-compatibility.md) and [secur
 A retail team needs to turn an inventory-assistant idea into a useful infrastructure discussion. Requirements often arrive as a short paragraph, with missing scale, security, and integration details. This application produces an illustrative draft and exposes the catalog records behind it so a solution architect can inspect assumptions before proposing a customer design.
 
 The learner submits a fictional request, inspects extracted requirements and the selected industry pattern, then changes the prompt and compares the draft. The application uses read-only catalog tools and does not deploy the recommended architecture. Intel Xeon is a candidate CPU family in the catalog; actual inference hardware depends on the configured model endpoint and is not claimed by this application.
+
+Read [how the AI workflow works and where time is spent](docs/ai-workflow.md). The [disclosure review](docs/disclosure-review.md) records the documentation and secret audit.
 
 ### Architecture diagrams
 
@@ -80,7 +82,7 @@ Have your administrator provision a namespace-local Secret with an `api-key` fie
 
 ### Installation
 
-The UBI 10 candidate images are pinned in `releases/0.1.0-rc.2-images.yaml`. Add that values file to Helm instead of image overrides only when qualifying this candidate on a compatible host. Local scans and transport tests pass; cluster/live-model qualification remains pending. Historical rc.1 images have unresolved vulnerabilities and should not be used for new deployments. Quay repositories are private: configure an authorized pull Secret through `imagePullSecrets`, or build into your own registry using `scripts/build-images.sh`.
+The UBI 10 candidate images are pinned in `releases/0.1.0-rc.2-images.yaml`. Add that values file to Helm instead of image overrides only when qualifying this candidate on a compatible host. Local scans and OpenShift/live-model workflow tests pass for the documented configuration; this does not certify the external serving runtime or other model choices. Historical rc.1 images have unresolved vulnerabilities and should not be used for new deployments. Quay repositories are private: configure an authorized pull Secret through `imagePullSecrets`, or build into your own registry using `scripts/build-images.sh`.
 
 
 Build and push the three images to a registry you control. For an x86 OpenShift target:

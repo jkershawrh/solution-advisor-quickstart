@@ -1,0 +1,8 @@
+{
+  "helm_uninstalled": true,
+  "temporary_namespace_deleted": true,
+  "copied_model_secret_removed_with_namespace": true,
+  "temporary_registry_references_removed_with_namespace": true,
+  "shared_model_infrastructure_modified": false,
+  "hosted_quickstart_service_remaining": false
+}

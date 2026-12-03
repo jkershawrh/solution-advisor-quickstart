@@ -1,9 +1,9 @@
 # Extraction provenance
 
-Application copied from the local `intel-quickstarts-triforce/triforce` migration checkout on 2026-12-03. This copy includes MCP structuredContent parsing and mounted advisor-prompt support absent from the inspected Triforce working copy.
+The application was extracted from the Triforce solution-advisor services on 2026-12-03. Standard MCP transport, grounded requirements and standalone deployment have since been implemented in this repository.
 
-Reference learner content remains in `intel-xeon6-ai-agent-201`; it has not been copied wholesale because it depends on Launchpad order attributes and assigned credentials.
+Only the application and necessary reference catalogs were carried forward. Environment-specific learner credentials, infrastructure configuration and ordering-system integrations are excluded.
 
-Imported deployment manifests have been replaced by the standalone Helm chart. Catalogs have been reduced to family-level product references and explicitly illustrative patterns. Release qualification remains pending in quickstart-readiness.md.
+Deployment manifests were replaced with the standalone Helm chart. Catalogs contain public family-level product references and clearly labeled illustrative patterns. No confidential customer architecture or non-public product roadmap is used as catalog evidence.
 
-The repository owner confirmed authorization to license the extracted code under Apache-2.0 on 2026-12-03. See LICENSE and NOTICE. The initial extraction is recorded by commit e108b01; application hardening and catalog replacement are tracked in this repository history.
+The repository owner authorized Apache-2.0 licensing on 2026-12-03. See LICENSE and NOTICE. Initial extraction is recorded by commit e108b01; subsequent changes are tracked in this repository history.

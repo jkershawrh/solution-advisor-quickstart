@@ -1,0 +1,115 @@
+{
+  "platform": "OpenShift 4.18.16",
+  "architecture": "amd64",
+  "runtime": "UBI 10 / Python 3.12.16",
+  "runtime_uid": 1001900000,
+  "host_instruction_set": "loader confirms x86-64-v3 and v4 supported",
+  "images": {
+    "agent": {
+      "digest": "sha256:ae91afa6d596fb7c38f2b8c2f898d68a3b852ef1ee4e773e9283bd2310d5dac0",
+      "ready": true,
+      "restarts": 0
+    },
+    "tools": {
+      "digest": "sha256:d78067edb3867c5da153a26b1f68b9427383ec9c0c8925ce9feeb51147dc5cb6",
+      "ready": true,
+      "restarts": 0
+    },
+    "ui": {
+      "digest": "sha256:68231b26387944258135958a4b60e7e1e8dc2f7534ae985bd06b40ded3332c30",
+      "ready": true,
+      "restarts": 0
+    }
+  },
+  "runs": [
+    {
+      "elapsed_seconds": 21.13,
+      "requirements_seconds": 2.227,
+      "draft_seconds": 18.476,
+      "catalog_seconds": 0.227,
+      "model": "granite-3-2-8b-instruct",
+      "model_calls": 2,
+      "tool_calls": 6,
+      "citation_status": "citation_check_passed",
+      "unknown_requirement_checks": "passed",
+      "finish_reasons": [
+        "stop",
+        "stop"
+      ]
+    },
+    {
+      "elapsed_seconds": 20.36,
+      "requirements_seconds": 2.331,
+      "draft_seconds": 17.697,
+      "catalog_seconds": 0.22,
+      "model": "granite-3-2-8b-instruct",
+      "model_calls": 2,
+      "tool_calls": 6,
+      "citation_status": "citation_check_passed",
+      "unknown_requirement_checks": "passed",
+      "finish_reasons": [
+        "stop",
+        "stop"
+      ]
+    },
+    {
+      "elapsed_seconds": 22.24,
+      "requirements_seconds": 2.289,
+      "draft_seconds": 19.65,
+      "catalog_seconds": 0.208,
+      "model": "granite-3-2-8b-instruct",
+      "model_calls": 2,
+      "tool_calls": 6,
+      "citation_status": "citation_check_passed",
+      "unknown_requirement_checks": "passed",
+      "finish_reasons": [
+        "stop",
+        "stop"
+      ]
+    }
+  ],
+  "browser": "Fresh UI request displayed draft, citation coverage, six tool records and two model timings",
+  "model_hardware": "not independently verified",
+  "limits": [
+    "These are workflow timings, not isolated inference throughput benchmarks.",
+    "Citation checks do not establish architecture correctness or product compatibility.",
+    "OpenShift AI operator/runtime version was not inspected."
+  ],
+  "fresh_install": {
+    "workflow_checks": "passed",
+    "elapsed_seconds": 21.48,
+    "citation_check": {
+      "status": "citation_check_passed",
+      "cited_ids": [
+        "intel-xeon6",
+        "pattern-retail-v1",
+        "platform-ai_ml",
+        "platform-edge",
+        "platform-security",
+        "platform-storage"
+      ],
+      "uncited_ids": [],
+      "unknown_ids": [],
+      "unknown_urls": [],
+      "limitation": "Checks citation coverage only; does not establish factual correctness, suitability, sizing, or product support."
+    }
+  },
+  "dependency_failure": {
+    "status": 502,
+    "elapsed_seconds": 1.75,
+    "fabricated_brief": false,
+    "dependency": "catalog unavailable",
+    "detail": "A required model or catalog step failed. No recommendation was completed."
+  },
+  "cpu_trial": {
+    "model": "granite-3-2-8b-instruct-cpu",
+    "hardware_evidence": "CPU advertised by endpoint model identifier; physical hardware not independently verified",
+    "status": 502,
+    "elapsed_seconds": 14.96,
+    "qualification": "failed",
+    "failure_stage": "draft generation",
+    "reason": "Endpoint rejected input plus requested output beyond its 4096-token context window",
+    "output_token_allowance": 2048,
+    "timing_interpretation": "Time to controlled HTTP 502, not completed CPU inference or workload latency"
+  }
+}

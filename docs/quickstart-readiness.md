@@ -1,34 +1,25 @@
 # rh-ai-quickstart release-candidate readiness
 
-Target: https://github.com/rh-ai-quickstart. Development source remains private under jkershawrh; no organizational transfer or publication has occurred.
+Target: https://github.com/rh-ai-quickstart. Development source remains private under jkershawrh. No organizational transfer, public publication or vendor certification has occurred.
 
-## Completed
+## Completed engineering checks
 
-- Apache-2.0 license and NOTICE, authorized by repository owner on 2026-12-03.
-- Business-led retail use case, architecture diagram, standalone Helm chart and guided journey.
-- Configurable existing endpoint/Secret; no Launchpad runtime dependency.
-- Standard MCP SDK initialization, discovery, calls and error handling, tested over HTTP.
-- Catalog provenance, explicit selection, exact-span requirements and truncated-output rejection.
-- Citation coverage checks, including fabricated IDs/URLs; displayed separately from factual correctness.
-- Thirty automated tests, Helm lint, secret scan and GitHub CI.
-- Three linux/amd64 images published by digest; minimal Python runtime removes the compiler toolchain.
-- Live workflow and browser evidence validation on OpenShift 4.18.16 using granite-3-2-8b-instruct through the existing MaaS gateway.
-- Live dependency-failure, scoped uninstall and fresh reinstall tests, followed by another successful live request.
+- Authorized Apache-2.0 license and NOTICE.
+- Standalone business-led retail QuickStart, architecture diagram, Helm chart and learner journey; no hosted-service or ordering-system dependency.
+- Standard MCP SDK interoperability, explicit selection, exact-span requirements, truncated-output rejection and citation coverage checks.
+- Thirty Python 3.12 tests, Helm lint, secret scanning and CI pass.
+- Digest-pinned UBI 10 rc.2 images: zero HIGH/CRITICAL findings without suppression; repeatable scan and container smoke scripts.
+- Exact rc.2 digests validated on OpenShift 4.18.16/amd64 with assigned non-root UID and observed x86-64-v3/v4 support.
+- Three live workflows, fresh-install repeat, browser evidence inspection and fail-closed catalog outage check pass.
+- Temporary deployment and namespace deleted after testing; copied model Secret removed; shared model infrastructure unchanged.
+- Documentation disclosure review and full Git-history secret scan complete; no credentials or NDA-sensitive material identified in the reviewed content.
+- AI workflow and per-stage latency documented, including the failed CPU context-window trial.
 
-## Remaining acceptance gates
+## Remaining admission decisions
 
-- UBI 10 migration candidates clear the HIGH/CRITICAL scan gate. Fresh OpenShift and live-model validation is still required for these changed runtimes; rc.1 remains historical and has unresolved vulnerabilities.
-- Product expert review of catalog links, selected product versions and compatibility. Automated vendor-site retrieval failed; references remain marked product_version_review_required.
-- The external MaaS endpoint's underlying runtime/version and hardware were not inspected. No OpenShift AI runtime-version or CPU/GPU performance certification is implied.
-- Answer correctness and architecture suitability require expert evaluation; citation coverage does not prove either. Some earlier model runs timed out or failed citation checks and are not qualification passes.
-- Organizational membership/transfer, public visibility and publication acceptance; maintainer backup and support arrangements.
+- Product expert review of the generated recommendations and selected product versions. Citation coverage is not factual correctness or customer suitability. Catalog references remain `product_version_review_required`.
+- External model-serving runtime/version and hardware were not independently inspected. Successful endpoint use is not OpenShift AI runtime certification or a CPU/GPU performance claim.
+- The tested CPU-labeled endpoint is not qualified: its 4,096-token context window rejected the drafting request. Retain the tested `granite-3-2-8b-instruct` configuration or qualify a replacement separately.
+- Organizational acceptance/transfer/public visibility, backup maintainer and support ownership.
 
-See validation/2026-12-03 and releases/0.1.0-rc.1-images.yaml for the candidate evidence. Do not describe this candidate as certified or production-ready.
-
-## Follow-up review
-
-See [security review](security-review.md) for the UI candidate reducing HIGH findings from six to three, and [product compatibility](product-compatibility.md) for the verified OpenShift AI/MicroShift exclusion. Original rc.1 scan counts remain historical evidence. New UI cluster validation and removal of the temporary validation namespace are pending refreshed infra01 authentication. No hosted service is part of this QuickStart.
-
-## UBI 10 remediation
-
-The next candidate resolves the reported HIGH findings through vendor runtime updates, without suppressions. Thirty Python 3.12 tests and the full three-container transport/failure smoke test pass. See security-review.md. The current cluster login is expired, so new-runtime cluster validation and temporary namespace cleanup remain pending.
+Engineering evidence is in `validation/2026-12-03`; current image values are `releases/0.1.0-rc.2-images.yaml`. Historical rc.1 images retain known findings and are not recommended for new deployments. The QuickStart is ready for maintainer/product review, not certified or production-approved.
