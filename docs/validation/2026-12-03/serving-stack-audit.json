@@ -1,0 +1,62 @@
+{
+  "review_date": "2026-12-03",
+  "status": "qualification_incomplete",
+  "scope": "Read-only serving inspection; unchanged QuickStart agent and MCP catalog run locally against a tunneled existing model server. Not a fresh OpenShift application install.",
+  "previous_passing_endpoint": {
+    "implementation": "Custom OpenVINO on UBI 9 Python 3.11",
+    "is_packaged_red_hat_ai_inference": false,
+    "workflow_evidence": "cpu-validation.json"
+  },
+  "candidate": {
+    "openshift": "4.18.36",
+    "installed_openshift_ai_operator": "2.25.13",
+    "deployment_path": "standalone existing CPU deployment; not proof of operator-managed serving",
+    "image": "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:578e9946e60a14596185937f6a083c1d42f3cff343b18648090b9ac80691d2e0",
+    "resolved_image": "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:2887d47a2e5e5e396d91654ecf3077ef10c0283dab47366a69bd65e247f4f39f",
+    "vllm": "0.24.0+rhaiv.9",
+    "torch": "2.11.0",
+    "transformers": "5.14.1",
+    "model_architecture": "Qwen3ForCausalLM",
+    "declared_model_family_size": "Qwen3 14B",
+    "staged_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+    "model_repository": "not independently established",
+    "dtype": "bfloat16",
+    "max_model_len": 4096,
+    "pod_visible_cpu": "Intel Xeon 6767P",
+    "observed_flags": [
+      "avx2",
+      "avx512f",
+      "amx_tile",
+      "amx_bf16"
+    ],
+    "per_replica_cpu_request": 64,
+    "per_replica_memory_gib": 96,
+    "kv_cache_gib": 8,
+    "omp_binding": "0-63",
+    "is_quickstart_minimum": false
+  },
+  "open_checks": [
+    "Verify exact product release metadata and entitlement; registry metadata request returned unauthorized",
+    "Confirm model source repository, revision provenance and license",
+    "Review host lifecycle and hardware support for the selected deployment",
+    "Complete workload and citation checks",
+    "Product expert review of recommendations remains separate",
+    "Qualify a model/output configuration that completes requirements extraction within the application budget; the 14B candidate failed this gate."
+  ],
+  "attempts": [
+    {
+      "result": "failed_transport",
+      "stage": "requirements extraction",
+      "detail": "Local port-forward lost connection to pod; application returned HTTP 502. No model-quality conclusion."
+    },
+    {
+      "result": "failed_model_output",
+      "stage": "requirements extraction",
+      "http_model_response": 200,
+      "application_http_response": 502,
+      "detail": "Model output was truncated or filtered; application rejected it. Requirements call output allowance is 512 tokens. No draft or citation pass was produced.",
+      "model_timeout_seconds": 180,
+      "legacy_max_tokens": false
+    }
+  ]
+}

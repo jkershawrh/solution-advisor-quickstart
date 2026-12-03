@@ -1,4 +1,5 @@
-# Tested endpoint-specific example. Supply your authorized endpoint and Secret separately.
+# Tested custom OpenVINO endpoint example; not a supported Red Hat AI Inference profile.
+# Supply your authorized endpoint and Secret separately.
 # Model labels and hardware vary by provider; rerun qualification in your environment.
 model:
   name: qwen25-3b-cpu

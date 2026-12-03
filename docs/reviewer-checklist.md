@@ -1,6 +1,6 @@
 # Reviewer handoff: retail solution advisor
 
-**Requested decision:** review this work-in-progress QuickStart for Level 1 community inclusion in [rh-ai-quickstart](https://github.com/rh-ai-quickstart). This is not a request for vendor certification, production approval or immediate redhat.com publication. The source is public; no transfer or publication request has been submitted by this documentation change.
+**Requested decision:** review this work-in-progress QuickStart for Level 1 community inclusion in [rh-ai-quickstart](https://github.com/rh-ai-quickstart). This is not a request for vendor certification, production approval or immediate redhat.com publication. The public organization fork has been submitted for review in [contribution issue #85](https://github.com/rh-ai-quickstart/ai-quickstart-contrib/issues/85). Submission is not acceptance or catalog publication.
 
 ## Handoff summary
 
@@ -8,7 +8,7 @@ A retail solution architect uses a fictional inventory-assistant request to crea
 
 | Item | Review location |
 |---|---|
-| Repository and current development branch | [solution-advisor-quickstart](https://github.com/jkershawrh/solution-advisor-quickstart), `codex/initial-quickstart` |
+| Repository and current development branch | [solution-advisor-quickstart](https://github.com/rh-ai-quickstart/solution-advisor-quickstart), `codex/initial-quickstart` |
 | Business problem, installation and cleanup | [README](../README.md) |
 | Guided exercise and business outcome | [Learner guide](learner-guide.md) |
 | Current engineering status and historical boundaries | [Readiness](quickstart-readiness.md) |
@@ -35,9 +35,9 @@ Owners below are requested roles, not claims that somebody has accepted an assig
 | ID / status | Decision and closure evidence | Requested owner | Gate |
 |---|---|---|---|
 | R1 — open | Confirm architecture planning for the retail inventory-assistant scenario is a sufficiently concrete industry use case. Review the learner's brief, evidence and open questions, without treating the app as a functioning inventory system. | Receiving maintainer + use-case owner | Community scope review |
-| R2 — open | Identify the actual supported Red Hat AI component/version or accepted roadmap item used for inference. Record OpenShift, OpenShift AI if applicable, serving runtime/image digest, model revision/quantization and hardware; compare with support documentation and repeat the workflow. Current endpoint labels and application tests do not establish these facts. | Product/serving owner | Upstream “supported Red Hat AI component or roadmap item” requirement; no support claim until resolved |
+| R2 — open | Identify the actual supported Red Hat AI component/version or accepted roadmap item used for inference. Record OpenShift, OpenShift AI if applicable, serving runtime/image digest, model revision/quantization and hardware; compare with support documentation and repeat the workflow. The passing 3B endpoint is a custom OpenVINO server, not packaged Red Hat AI Inference. A separate Red Hat CPU runtime is under qualification; see the compatibility review and serving audit. | Product/serving owner | Upstream “supported Red Hat AI component or roadmap item” requirement; no support claim until resolved |
 | R3 — open | Review product references, topology and generated recommendations; resolve catalog `product_version_review_required` entries. Address the observed unsupported assertion that privacy controls are ensured, then repeat review cases. Retain the MicroShift/OpenShift AI hosting boundary. | Product expert + application owner | Recommendation-quality review before marking complete |
-| R4 — open | Agree on fork vs transfer, destination/name and default branch; confirm Intel partner review as applicable. Keep WIP until accepted. Do not confuse existing public source with organization or catalog acceptance. | Organization maintainer + repository owner | Community handoff |
+| R4 — partially complete | Organization fork created at the linked repository; default branch remains `codex/initial-quickstart`. Review requested in issue #85. Maintainers still need to accept the contribution and confirm naming/default-branch conventions and Intel partner review as applicable. Keep WIP until accepted. Do not confuse existing public source with organization or catalog acceptance. | Organization maintainer + repository owner | Community handoff |
 | R5 — open | Confirm image access or independently reproduce the documented build into a reviewer-controlled registry. Current Quay artifacts require authorized access. Record successful pull/build, exact digest, install and cleanup without contributor-specific cluster access. | Release maintainer + reviewer | Reproducible recipient install; inaccessible mandatory resources block later publication |
 | R6 — open | Accept the maintenance plan below, name a primary and backup maintainer, and confirm issue/security reporting responsibility. | Current owner `jkershawrh` + receiving maintainer | Upstream maintenance-plan requirement; backup is our resilience recommendation |
 | R7 — open | Repeat the complete learner journey on the selected handoff stack: fresh install, prompt-change comparison, missing-information behavior, failure handling, UI review and cleanup. Include ordinary namespace-user deployment and persistent AI notices. Current rc.3 proof covers the CPU workflow; some wider checks were last run on rc.2. | Independent reviewer | Completed-release confidence; review scope to agree for WIP inclusion |

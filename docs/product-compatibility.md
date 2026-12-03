@@ -7,10 +7,10 @@ This repository is a deploy-it-yourself GitHub QuickStart. It does not depend on
 | Component | Evidence | Boundary |
 |---|---|---|
 | Application on OpenShift | End-to-end, failure and reinstall tests on 4.18.16/amd64 | UBI 10 application validated; not a supported-version recommendation for a new install |
-| External model | rc.3: two complete workflows using qwen25-3b-cpu; historical rc.2: granite-3-2-8b-instruct | Runtime version and hardware not inspected; no OpenShift AI certification |
+| External model | rc.3: two complete workflows using qwen25-3b-cpu; historical rc.2: granite-3-2-8b-instruct | Follow-up inspection found a custom OpenVINO server on UBI for the 3B CPU endpoint; this is not the packaged Red Hat AI Inference runtime |
 | MCP | SDK initialization, discovery and tool calls tested | Read-only local catalogs, not live hardware discovery |
 | UBI runtime | UBI 10 migration candidate, Python 3.12 and vendor nginx | Zero HIGH/CRITICAL in candidate scans; see security review |
-| Intel Xeon 6 | Family candidate only | Model/runtime/processor compatibility and capacity remain to be qualified |
+| Intel Xeon 6 | CPU serving pods expose Xeon 6767P and AVX2/AVX-512/AMX | Guest-visible identification is not capacity qualification or a support certification |
 
 ## Required deployment choices
 
@@ -29,3 +29,23 @@ The supported-configurations matrix and Python security advisories were accessib
 ## UBI 10 migration qualification
 
 The rc.3 candidate retains the digest-pinned UBI 10 and Python 3.12 base qualified during rc.2 validation. Follow the [RHEL 10 architecture requirements](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/considerations_in_adopting_rhel_10/index), including x86-64-v3 for the amd64 build, and verify the target host against the Red Hat container compatibility matrix. The changed runtime was tested on OpenShift 4.18.16: Python 3.12.16 started under an assigned non-root UID, the loader reported x86-64-v3/v4 support, and repeated live workflows plus fresh installation passed. This is observed application compatibility on that environment, not a vendor support certification for arbitrary hosts.
+
+## Serving-stack qualification follow-up
+
+The previously passing 3B endpoint runs a custom OpenVINO server on UBI 9 Python 3.11. Observed packages are OpenVINO 2026.2.1, optimum-intel 2.0.0, Transformers 5.0.0 and PyTorch 2.12.1. No installed vLLM package was found. Red Hat UBI provenance does not extend Red Hat AI product support to this assembled server. Keep the rc.3 result as application/API compatibility evidence only.
+
+Choose one of these paths explicitly:
+
+| Path | Version selection | Qualification boundary |
+|---|---|---|
+| Standalone Red Hat AI Inference CPU container | The [3.5 CPU guide](https://docs.redhat.com/en/documentation/red_hat_ai_inference/3.5/html/getting_started/about-cpu-inference_getting-started) documents `registry.redhat.io/rhaii/vllm-cpu-rhel9:3.5.0`. Resolve and retain its immutable digest using authorized registry access. | The [deployment matrix](https://docs.redhat.com/en/documentation/red_hat_ai/3/html/supported_product_and_hardware_configurations/rhaiis-supported-deployment-environments_supported-configurations) lists OpenShift 4.14+ and RHEL 9.2+. Check host lifecycle, entitlement and hardware independently. This path does not establish OpenShift AI integration. |
+| OpenShift AI managed serving | Select an operator, serving runtime and OpenShift version together from the current matrix above. | Existing application tests on 4.18 do not qualify OpenShift AI 3.4/3.5. The [2.x matrix](https://access.redhat.com/kb/rhoai-supported-configs-2.x) and [lifecycle policy](https://access.redhat.com/support/policy/updates/rhoai) must be checked for an older installation. |
+| Other compatible API, including a Mac-hosted model | Configure endpoint, model, output allowance and timeout. | API compatibility only; no claim that the Red Hat CPU container is supported on Apple Silicon or that arbitrary models are interchangeable. |
+
+The [CPU hardware matrix](https://docs.redhat.com/en/documentation/red_hat_ai/3/html/supported_product_and_hardware_configurations/rhaiis-supported-ai-accelerators_supported-configurations) lists Intel Xeon and AMD EPYC, with AVX2 as the baseline and AVX-512/AMX where available. Its general memory guidance is not model sizing. A 14B CPU example requiring 64 cores and 96 GiB per replica must not become the QuickStart's minimum or default recommendation.
+
+A read-only inspection found a separate running CPU candidate on OpenShift 4.18.36 with vLLM `0.24.0+rhaiv.9`, BF16 Qwen3 architecture, a 4,096-token context and the Red Hat AI Inference image. See [serving audit](validation/2026-12-03/serving-stack-audit.json) for digests and unresolved checks. The [product/version matrix](https://docs.redhat.com/en/documentation/red_hat_ai/3/html/supported_product_and_hardware_configurations/rhaiis-product-and-version-compatibility_supported-configurations) associates vLLM 0.24.0 with release 3.5.0; this alone does not verify the exact release label of that image. Direct registry metadata inspection required credentials unavailable to the audit. No shared serving deployment was changed.
+
+Before closing R2, verify the image's product release and entitlement, model repository/revision and license, hardware/host support and selected deployment topology; then retain a complete passing workload against that exact profile. Separately review the generated recommendations under R3. Neither product packaging nor citation coverage establishes factual accuracy.
+
+The candidate workflow retry reached vLLM (HTTP 200), but requirement extraction was rejected as truncated or filtered under the existing 512-token extraction allowance. The application returned HTTP 502 and produced no brief. This is a failed qualification, not a passing 14B profile or a throughput benchmark. Select and test a suitable model/output configuration before advertising this path; do not silently increase shared server limits or treat a rejected answer as success.

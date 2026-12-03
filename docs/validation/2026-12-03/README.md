@@ -4,6 +4,10 @@
 
 See `cpu-validation.json`: two complete CPU-labeled endpoint workflows passed, including the external route and all citation IDs. The corrected output parameter is required for this provider. 41 tests, Helm validation, non-root image smoke tests and all three HIGH/CRITICAL scans pass. The 8B CPU configuration remains unqualified; successful 3B runs do not qualify every model.
 
+## Serving-stack follow-up
+
+See [serving-stack-audit.json](serving-stack-audit.json) and the [product compatibility review](../../product-compatibility.md). The successful rc.3 endpoint is a custom OpenVINO server on UBI; it does not establish packaged Red Hat AI Inference compatibility. A separate Red Hat CPU image was inspected. Its qualification status and live attempts are recorded independently; no shared model deployment was modified.
+
 ## Historical rc.2 result
 
 The UBI 10 rc.2 digests passed three live workflows (20.36–22.24 seconds), a fresh-install workflow (21.48 seconds), browser evidence review and dependency-failure handling. Actual pods used Python 3.12.16 with a non-root assigned UID; the loader confirmed x86-64-v3/v4 host support. See ubi10-candidate.json, ubi10-openshift.json and ubi10-cleanup.json.
