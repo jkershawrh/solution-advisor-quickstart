@@ -8,7 +8,8 @@ FROM registry.access.redhat.com/ubi9/ubi-minimal@sha256:8f9823218c47955ba8bb32eb
 USER 0
 RUN microdnf update -y && microdnf install -y python3.11 && microdnf clean all
 COPY --from=builder /opt/runtime /opt/runtime
-ENV PYTHONPATH=/opt/runtime/lib/python3.11/site-packages PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONPATH=/opt/runtime/lib/python3.11/site-packages:/opt/runtime/lib64/python3.11/site-packages PYTHONDONTWRITEBYTECODE=1
+RUN python3.11 -c "import fastapi, mcp, pydantic_core"
 WORKDIR /app
 COPY server.py ./
 COPY data/ /app/data/
