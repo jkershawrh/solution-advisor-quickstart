@@ -1,0 +1,174 @@
+{
+  "source_commit": "0cd4ed9",
+  "scanner_image": "docker.io/aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
+  "database": {
+    "Version": 2,
+    "NextUpdate": "2026-12-04T19:06:34.901916753Z",
+    "UpdatedAt": "2026-12-03T19:06:34.901916873Z",
+    "DownloadedAt": "2026-12-03T21:00:03.445002691Z"
+  },
+  "cluster_validation": "pending refreshed login and UBI 10 host qualification",
+  "smoke": {
+    "status": "passed",
+    "uid": "10001:0",
+    "checks": [
+      "UI HTTP",
+      "agent-to-MCP discovery",
+      "MCP call through nginx",
+      "invalid tool input",
+      "422 clarification",
+      "502 without model"
+    ],
+    "live_model_test": false
+  },
+  "images": {
+    "agent": {
+      "image": "quay.io/rh-ee-jkershaw/solution-advisor-agent@sha256:ae91afa6d596fb7c38f2b8c2f898d68a3b852ef1ee4e773e9283bd2310d5dac0",
+      "image_id": "sha256:17e39def5cc7ba38b608e8ac4a91051a4e1f9a153e89b574bc7e47d9998348b9",
+      "scan_created_at": "2026-12-03T21:00:05.285463726Z",
+      "report_sha256": "6dcb7b4149d4c5c7c7c8bce6034cdedfe3d470760a4b7f6390f31e4fb009ff68",
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "UNKNOWN": 0
+      },
+      "os": {
+        "Family": "redhat",
+        "Name": "10.3"
+      },
+      "scanned_targets": [
+        {
+          "class": "os-pkgs",
+          "type": "redhat",
+          "packages": 107
+        },
+        {
+          "class": "lang-pkgs",
+          "type": "python-pkg",
+          "packages": 64
+        }
+      ],
+      "reviewed_packages": [
+        {
+          "name": "expat",
+          "version": "2.7.3",
+          "release": "2.el10_3.8"
+        },
+        {
+          "name": "libzstd",
+          "version": "1.5.5",
+          "release": "9.el10"
+        },
+        {
+          "name": "python3",
+          "version": "3.12.16",
+          "release": "3.el10_3"
+        },
+        {
+          "name": "python3-libs",
+          "version": "3.12.16",
+          "release": "3.el10_3"
+        }
+      ]
+    },
+    "tools": {
+      "image": "quay.io/rh-ee-jkershaw/solution-advisor-tools@sha256:d78067edb3867c5da153a26b1f68b9427383ec9c0c8925ce9feeb51147dc5cb6",
+      "image_id": "sha256:42e80978b98132bab3b45066de6b0b7476aa5ad12f27cfe4637c38227ccc5c0a",
+      "scan_created_at": "2026-12-03T21:00:10.174745032Z",
+      "report_sha256": "3e63cd760bdf09fa8db690c0eab231d5eb9fe411c31504bccb5bd63e5f2d36c3",
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "UNKNOWN": 0
+      },
+      "os": {
+        "Family": "redhat",
+        "Name": "10.3"
+      },
+      "scanned_targets": [
+        {
+          "class": "os-pkgs",
+          "type": "redhat",
+          "packages": 107
+        },
+        {
+          "class": "lang-pkgs",
+          "type": "python-pkg",
+          "packages": 32
+        }
+      ],
+      "reviewed_packages": [
+        {
+          "name": "expat",
+          "version": "2.7.3",
+          "release": "2.el10_3.8"
+        },
+        {
+          "name": "libzstd",
+          "version": "1.5.5",
+          "release": "9.el10"
+        },
+        {
+          "name": "python3",
+          "version": "3.12.16",
+          "release": "3.el10_3"
+        },
+        {
+          "name": "python3-libs",
+          "version": "3.12.16",
+          "release": "3.el10_3"
+        }
+      ]
+    },
+    "ui": {
+      "image": "quay.io/rh-ee-jkershaw/solution-advisor-ui@sha256:68231b26387944258135958a4b60e7e1e8dc2f7534ae985bd06b40ded3332c30",
+      "image_id": "sha256:e27b5428f3373415cc531e7ba7e6387cfa300a0b72ebf091e0d55b8fcc7c2836",
+      "scan_created_at": "2026-12-03T21:00:12.797185613Z",
+      "report_sha256": "55846acdd73af17dc4386088a11a82aec540eb75c9358a9c4506f9d92d9f126a",
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "UNKNOWN": 0
+      },
+      "os": {
+        "Family": "redhat",
+        "Name": "10.3"
+      },
+      "scanned_targets": [
+        {
+          "class": "os-pkgs",
+          "type": "redhat",
+          "packages": 137
+        }
+      ],
+      "reviewed_packages": [
+        {
+          "name": "expat",
+          "version": "2.7.3",
+          "release": "2.el10_3.8"
+        },
+        {
+          "name": "libzstd",
+          "version": "1.5.5",
+          "release": "9.el10"
+        },
+        {
+          "name": "nginx",
+          "version": "1.26.3",
+          "release": "16.el10_3.3"
+        },
+        {
+          "name": "nginx-core",
+          "version": "1.26.3",
+          "release": "16.el10_3.3"
+        }
+      ]
+    }
+  }
+}

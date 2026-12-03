@@ -2,7 +2,7 @@
 
 Turn a fictional retail workload into an evidence-linked architecture draft using catalog tools and an AI model on Red Hat OpenShift.
 
-**Work in progress:** prepared for `rh-ai-quickstart`; not submitted, transferred, or certified. The UBI 10 migration passes local tests and security scans but still requires fresh cluster validation. The older UBI 9 candidate was live-tested on OpenShift 4.18.16. [Immutable image references](releases/0.1.0-rc.1-images.yaml) are available in private Quay repositories. [Acceptance gaps](docs/quickstart-readiness.md) include new-runtime cluster qualification and product review.
+**Work in progress:** prepared for `rh-ai-quickstart`; not submitted, transferred, or certified. The UBI 10 migration passes local tests and security scans but still requires fresh cluster validation. The older UBI 9 candidate was live-tested on OpenShift 4.18.16. [UBI 10 candidate image references](releases/0.1.0-rc.2-images.yaml) are available in private Quay repositories. [Acceptance gaps](docs/quickstart-readiness.md) include new-runtime cluster qualification and product review.
 
 This is a GitHub-distributed QuickStart, not a hosted service. Deploy it in your own environment. Temporary validation deployments are not a service dependency.
 
@@ -32,6 +32,8 @@ Two model calls extract requirements and draft the brief. Three tool types suppl
 ## Requirements
 
 ### Hardware requirements
+
+The current amd64 candidate uses UBI 10: qualify an x86-64-v3-capable target and its supported container host before deployment. See the compatibility review.
 
 Application requests: **250m CPU / 448 MiB memory** across three pods. Limits: **1.2 CPU / 896 MiB memory**. No GPU or persistent volume is requested by this application. These are manifest allocations, not measured capacity guarantees.
 
@@ -78,7 +80,7 @@ Have your administrator provision a namespace-local Secret with an `api-key` fie
 
 ### Installation
 
-The historical rc.1 has unresolved vulnerabilities and should not be used for a new deployment. Its evidence is retained for comparison. For reference, its values can be selected by adding `-f releases/0.1.0-rc.1-images.yaml` to Helm instead of image overrides. The Quay repositories are private: configure an authorized registry pull Secret in your namespace and set `imagePullSecrets` to a list such as `[{name: advisor-registry}]`, or build and push to your own registry using `scripts/build-images.sh`. Do not make the images public as a workaround for missing credentials.
+The UBI 10 candidate images are pinned in `releases/0.1.0-rc.2-images.yaml`. Add that values file to Helm instead of image overrides only when qualifying this candidate on a compatible host. Local scans and transport tests pass; cluster/live-model qualification remains pending. Historical rc.1 images have unresolved vulnerabilities and should not be used for new deployments. Quay repositories are private: configure an authorized pull Secret through `imagePullSecrets`, or build into your own registry using `scripts/build-images.sh`.
 
 
 Build and push the three images to a registry you control. For an x86 OpenShift target:
