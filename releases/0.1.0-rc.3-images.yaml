@@ -1,0 +1,5 @@
+# CPU configuration candidate; see docs/validation/2026-12-03/cpu-validation.json.
+images:
+  agent: "quay.io/rh-ee-jkershaw/solution-advisor-agent@sha256:e7afc2d535a8fee445a4831f9d65a1256251ef2258e2ac45083346c92703bfbb"
+  ui: "quay.io/rh-ee-jkershaw/solution-advisor-ui@sha256:4f8734d5cd02d4149ca8b284feb7277dac2f5303074d859cbfb57a136fec609b"
+  tools: "quay.io/rh-ee-jkershaw/solution-advisor-tools@sha256:d78067edb3867c5da153a26b1f68b9427383ec9c0c8925ce9feeb51147dc5cb6"

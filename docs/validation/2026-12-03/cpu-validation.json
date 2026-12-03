@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-03",
+  "model": "qwen25-3b-cpu",
+  "hardware_independently_verified": false,
+  "max_output_tokens": 768,
+  "legacy_max_tokens": true,
+  "timeout_seconds": 180,
+  "images": {
+    "agent": "sha256:e7afc2d535a8fee445a4831f9d65a1256251ef2258e2ac45083346c92703bfbb",
+    "ui": "sha256:4f8734d5cd02d4149ca8b284feb7277dac2f5303074d859cbfb57a136fec609b",
+    "tools": "sha256:d78067edb3867c5da153a26b1f68b9427383ec9c0c8925ce9feeb51147dc5cb6"
+  },
+  "runs": [
+    {
+      "path": "in-pod",
+      "elapsed_seconds": 17.48,
+      "workflow_checks": "passed",
+      "citation_check": {
+        "status": "citation_check_passed",
+        "cited_ids": [
+          "intel-xeon6",
+          "pattern-retail-v1",
+          "platform-ai_ml",
+          "platform-edge",
+          "platform-security",
+          "platform-storage"
+        ],
+        "uncited_ids": [],
+        "unknown_ids": [],
+        "unknown_urls": [],
+        "limitation": "Checks citation coverage only; does not establish factual correctness, suitability, sizing, or product support."
+      },
+      "inference": [
+        {
+          "node": "understand_requirements",
+          "model": "qwen25-3b-cpu",
+          "latency_ms": 3994,
+          "finish_reason": "stop",
+          "input_tokens": 279,
+          "output_tokens": 90
+        },
+        {
+          "node": "generate_brief",
+          "model": "qwen25-3b-cpu",
+          "latency_ms": 13130,
+          "finish_reason": "stop",
+          "input_tokens": 1024,
+          "output_tokens": 338
+        }
+      ]
+    },
+    {
+      "path": "external route",
+      "elapsed_seconds": 18.05,
+      "workflow_checks": "passed",
+      "citation_check": {
+        "status": "citation_check_passed",
+        "cited_ids": [
+          "intel-xeon6",
+          "pattern-retail-v1",
+          "platform-ai_ml",
+          "platform-edge",
+          "platform-security",
+          "platform-storage"
+        ],
+        "uncited_ids": [],
+        "unknown_ids": [],
+        "unknown_urls": [],
+        "limitation": "Checks citation coverage only; does not establish factual correctness, suitability, sizing, or product support."
+      },
+      "inference": [
+        {
+          "node": "understand_requirements",
+          "model": "qwen25-3b-cpu",
+          "latency_ms": 3941,
+          "finish_reason": "stop",
+          "input_tokens": 279,
+          "output_tokens": 90
+        },
+        {
+          "node": "generate_brief",
+          "model": "qwen25-3b-cpu",
+          "latency_ms": 13743,
+          "finish_reason": "stop",
+          "input_tokens": 1024,
+          "output_tokens": 338
+        }
+      ]
+    }
+  ],
+  "tests_passed": 41,
+  "image_high_critical_findings": 0,
+  "limitations": [
+    "Two runs of one fictional case; not a model or hardware benchmark.",
+    "Citation coverage is not factual or product qualification. The generated claim that privacy controls are ensured still needs expert correction/review.",
+    "The 8B CPU endpoint timed out before the legacy parameter fix and was not requalified.",
+    "The smaller CPU endpoint ignored max_completion_tokens and returned 128 tokens; explicit max_tokens yielded complete cited answers."
+  ],
+  "cleanup": {
+    "helm_release_removed": true,
+    "temporary_namespace_deleted": true,
+    "shared_model_services_modified": false
+  }
+}

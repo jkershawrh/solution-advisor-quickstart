@@ -1,6 +1,6 @@
 # Release candidate validation — 2026-12-03
 
-## Current rc.2 result
+## Historical rc.2 result
 
 The UBI 10 rc.2 digests passed three live workflows (20.36–22.24 seconds), a fresh-install workflow (21.48 seconds), browser evidence review and dependency-failure handling. Actual pods used Python 3.12.16 with a non-root assigned UID; the loader confirmed x86-64-v3/v4 host support. See ubi10-candidate.json, ubi10-openshift.json and ubi10-cleanup.json.
 
@@ -46,4 +46,8 @@ Full scanner outputs are retained outside the repository; the committed summary 
 
 ## Handoff
 
-Use the rc.2 image lock and standalone deployment instructions. Validation evidence is historical; no maintained demo endpoint is part of the QuickStart. Run `scripts/validate-live.py` in a new user-owned deployment to repeat the workload. It exits 2 when citation review is required. Use the documented Helm cleanup afterward and retain only sanitized evidence.
+Use the rc.3 image lock and standalone deployment instructions. Validation evidence is historical; no maintained demo endpoint is part of the QuickStart. Run `scripts/validate-live.py` in a new user-owned deployment to repeat the workload. It exits 2 when citation review is required. Use the documented Helm cleanup afterward and retain only sanitized evidence.
+
+## Current rc.3 CPU result
+
+See `cpu-validation.json`: two complete CPU-labeled endpoint workflows passed, including the external route and all citation IDs. The corrected output parameter is required for this provider. 41 tests, Helm validation, non-root image smoke tests and all three HIGH/CRITICAL scans pass. The 8B CPU configuration remains unqualified; successful 3B runs do not qualify every model.

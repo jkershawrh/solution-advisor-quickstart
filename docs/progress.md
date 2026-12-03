@@ -1,7 +1,9 @@
 # Release-candidate progress
 
-The UBI 10 rc.2 candidate clears local tests, HIGH/CRITICAL scans, exact-digest OpenShift live workflows, fresh installation, browser checks and dependency-failure testing. The temporary validation namespace has been deleted. Current image values are in releases/0.1.0-rc.2-images.yaml.
+The UBI 10 rc.3 candidate adds configurable endpoint/model selection, output allowance, model deadlines and an opt-in legacy token parameter. It passes 41 tests, Helm validation, non-root image smoke tests and zero HIGH/CRITICAL findings across all three images.
 
-Documentation now explains the two sequential model calls, measured stage timings, and the CPU endpoint's context-window limitation. Documentation and Git-history disclosure/secret audits found no credentials or NDA-sensitive material in the reviewed content.
+Two live workflows using the CPU-labeled 3B endpoint passed in 17.48 and 18.05 seconds, including the external OpenShift route and all required citation IDs. Physical serving hardware was not independently verified. The 8B CPU configuration remains unqualified. Larger models and Mac-hosted compatible APIs are configurable, not certified by these tests.
 
-Remaining admission decisions are product/model qualification and organizational ownership/acceptance; see quickstart-readiness.md. This is a self-deployed GitHub QuickStart, not a maintained hosted demo.
+The temporary validation release and namespace have been deleted. The immutable image lock is `releases/0.1.0-rc.3-images.yaml`; see the model configuration guide and sanitized CPU validation evidence.
+
+Remaining admission decisions are product/model qualification and organizational ownership/acceptance; see quickstart-readiness.md. Generated wording still requires expert review. This is a self-deployed GitHub QuickStart, not a maintained hosted demo.

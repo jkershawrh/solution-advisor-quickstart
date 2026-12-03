@@ -29,6 +29,13 @@ logger = logging.getLogger("solution-agent.graph")
 LITELLM_API_BASE = os.environ.get("LITELLM_API_BASE", "")
 LITELLM_API_KEY = os.environ.get("LITELLM_API_KEY", "")
 ADVISOR_MODEL = os.environ.get("ADVISOR_MODEL", "")
+MODEL_LEGACY_MAX_TOKENS = os.environ.get("MODEL_LEGACY_MAX_TOKENS", "false").lower() == "true"
+BRIEF_MAX_TOKENS = int(os.environ.get("BRIEF_MAX_TOKENS", "768"))
+if not 128 <= BRIEF_MAX_TOKENS <= 32768:
+    raise ValueError("BRIEF_MAX_TOKENS must be between 128 and 32768")
+MODEL_TIMEOUT_SECONDS = int(os.environ.get("MODEL_TIMEOUT_SECONDS", "60"))
+if not 1 <= MODEL_TIMEOUT_SECONDS <= 600:
+    raise ValueError("MODEL_TIMEOUT_SECONDS must be between 1 and 600")
 MCP_SERVER_URL = os.environ.get("MCP_SERVER_URL", "http://solution-tools:8095")
 PROMPT_PATH = os.environ.get("PROMPT_PATH", "/etc/advisor/system_prompt")
 
@@ -58,9 +65,16 @@ def _get_llm(max_tokens: int = 2048) -> ChatOpenAI:
         api_key=LITELLM_API_KEY or "no-key",
         temperature=0.1,
         max_tokens=max_tokens,
-        timeout=60,
+        extra_body={"max_tokens": max_tokens} if MODEL_LEGACY_MAX_TOKENS else None,
+        timeout=MODEL_TIMEOUT_SECONDS,
         max_retries=0,
     )
+
+
+async def _invoke_model(llm, messages):
+    # HTTP read timeouts are not a total deadline if an endpoint keeps sending data.
+    async with asyncio.timeout(MODEL_TIMEOUT_SECONDS):
+        return await llm.ainvoke(messages)
 
 
 def _safe_llm_error(exc: Exception) -> str:
@@ -179,7 +193,7 @@ async def understand_requirements(state: SolutionState) -> dict:
     llm = _get_llm(max_tokens=512)
     start = time.monotonic()
     try:
-        response = await llm.ainvoke([
+        response = await _invoke_model(llm, [
             SystemMessage(content=REQUIREMENTS_PROMPT),
             HumanMessage(content=state["query"]),
         ])
@@ -200,6 +214,7 @@ async def understand_requirements(state: SolutionState) -> dict:
             "node": "understand_requirements", "model": ADVISOR_MODEL,
             "latency_ms": latency_ms,
             "finish_reason": (getattr(response, "response_metadata", {}) or {}).get("finish_reason"),
+            **_token_usage(response),
             **({"error": error} if "error" in locals() else {}),
         }],
     }
@@ -238,22 +253,39 @@ async def get_architecture(state: SolutionState) -> dict:
             "inference_log":state.get("inference_log", []) + [{"node":"get_architecture", "tool":"reference_architectures", "arguments":arguments,"result":result,"latency_ms":int((time.monotonic()-start)*1000)}]}
 
 
+def _brief_record(record: dict) -> dict:
+    """Omit transport/source duplication, never the record's substantive limits.
+
+    Full records remain in state for the UI, source links and citation validation.
+    """
+    compact = {key: value for key, value in record.items() if key != "sources"}
+    sources = record.get("sources", [])
+    for field in ("review_status", "scope"):
+        values = list(dict.fromkeys(source[field] for source in sources if source.get(field)))
+        if values:
+            compact[field] = values
+    return compact
+
+
+def _token_usage(response) -> dict:
+    usage = getattr(response, "usage_metadata", None) or {}
+    return {key: usage[key] for key in ("input_tokens", "output_tokens") if usage.get(key) is not None}
+
+
 async def generate_brief(state: SolutionState) -> dict:
     """Node 5: LLM synthesizes all tool results into a solution brief."""
-    task_context = BRIEF_PROMPT.format(
-        requirements=json.dumps(state.get("requirements", {}), indent=2),
-        hardware_options=json.dumps(state.get("hardware_options", []), indent=2),
-        platform_capabilities=json.dumps(state.get("platform_capabilities", []), indent=2),
-        architecture=json.dumps(state.get("architecture", {}), indent=2),
-    )
-    prompt = f"{_get_advisor_prompt()}\n\n{task_context}\nSelection rationale: {json.dumps(state.get('selection', {}))}"
     records = state.get("hardware_options", []) + state.get("platform_capabilities", []) + [state.get("architecture", {})]
-    citation_ids = [record["id"] for record in records if record.get("id")]
-    prompt += "\nOUTPUT CONTRACT: Cite only these exact record IDs: " + json.dumps(citation_ids) + ". End with an Evidence used line listing all of them. Do not generate URLs or markdown links; the application displays the authoritative source URLs separately. Do not invent latency, budget, sizing, or compatibility claims."
-    llm = _get_llm(max_tokens=2048)
+    compact_json = lambda value: json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+    task_context = BRIEF_PROMPT.format(
+        requirements=compact_json(state.get("requirements", {})),
+        evidence=compact_json([_brief_record(record) for record in records if record]),
+        selection=compact_json(state.get("selection", {})),
+    )
+    prompt = f"{_get_advisor_prompt()}\n{task_context}"
+    llm = _get_llm(max_tokens=BRIEF_MAX_TOKENS)
     start = time.monotonic()
     try:
-        response = await llm.ainvoke([
+        response = await _invoke_model(llm, [
             SystemMessage(content=prompt),
             HumanMessage(content=f"Generate the solution brief for: {state['query']}"),
         ])
@@ -274,6 +306,7 @@ async def generate_brief(state: SolutionState) -> dict:
             "node": "generate_brief", "model": ADVISOR_MODEL,
             "latency_ms": latency_ms,
             "finish_reason": (getattr(response, "response_metadata", {}) or {}).get("finish_reason"),
+            **_token_usage(response),
             **({"error": error} if "error" in locals() else {}),
         }],
     }

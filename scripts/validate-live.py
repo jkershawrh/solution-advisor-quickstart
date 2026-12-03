@@ -9,11 +9,12 @@ import urllib.request
 parser = argparse.ArgumentParser()
 parser.add_argument('--url', required=True)
 parser.add_argument('--output', type=Path, required=True)
+parser.add_argument('--timeout', type=int, default=300, help='Whole HTTP request timeout in seconds')
 args = parser.parse_args()
 payload = {'query': 'A fictional regional retailer needs an inventory assistant using approved records with privacy controls. Store staff need explanations. A planner approves any stock order. Produce an illustrative architecture, not sizing.', 'industry': 'retail'}
 request = urllib.request.Request(args.url.rstrip('/') + '/api/v1/advise', data=json.dumps(payload).encode(), headers={'Content-Type': 'application/json'})
 started = time.monotonic()
-with urllib.request.urlopen(request, timeout=300) as response:
+with urllib.request.urlopen(request, timeout=args.timeout) as response:
     result = json.load(response)
 logs = result['inference_log']
 assert result['brief'].strip()

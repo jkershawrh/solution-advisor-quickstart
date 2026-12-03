@@ -2,7 +2,7 @@
 
 Turn a fictional retail workload into an evidence-linked architecture draft using catalog tools and an AI model on Red Hat OpenShift.
 
-**Work in progress:** prepared for `rh-ai-quickstart`; not submitted, transferred, or certified. The UBI 10 candidate passes local tests, security scans and fresh OpenShift/live-model validation. The older UBI 9 candidate was live-tested on OpenShift 4.18.16. [UBI 10 candidate image references](releases/0.1.0-rc.2-images.yaml) are available in private Quay repositories. [Acceptance gaps](docs/quickstart-readiness.md) include product expert review and organizational acceptance.
+**Work in progress:** prepared for `rh-ai-quickstart`; not submitted, transferred, or certified. The UBI 10 candidate passes local tests, security scans and fresh OpenShift/live-model validation. The older UBI 9 candidate was live-tested on OpenShift 4.18.16. [UBI 10 candidate image references](releases/0.1.0-rc.3-images.yaml) are available in private Quay repositories. [Acceptance gaps](docs/quickstart-readiness.md) include product expert review and organizational acceptance.
 
 This is a GitHub-distributed QuickStart, not a hosted service. Deploy it in your own environment. Temporary validation deployments are not a service dependency.
 
@@ -40,6 +40,8 @@ The current amd64 candidate uses UBI 10: qualify an x86-64-v3-capable target and
 Application requests: **250m CPU / 448 MiB memory** across three pods. Limits: **1.2 CPU / 896 MiB memory**. No GPU or persistent volume is requested by this application. These are manifest allocations, not measured capacity guarantees.
 
 Model serving is **external** and excluded from these totals. Use an authorized open-weight model served through Red Hat OpenShift AI or Red Hat AI Inference Server. Model size, hardware requirements and supported runtime must be qualified independently. The chart does not install an operator or deploy a model.
+
+See [model and hardware configuration](docs/model-configuration.md) to use a larger model, a local Mac model server, or different output/time budgets.
 
 ### Software requirements
 
@@ -82,7 +84,7 @@ Have your administrator provision a namespace-local Secret with an `api-key` fie
 
 ### Installation
 
-The UBI 10 candidate images are pinned in `releases/0.1.0-rc.2-images.yaml`. Add that values file to Helm instead of image overrides only when qualifying this candidate on a compatible host. Local scans and OpenShift/live-model workflow tests pass for the documented configuration; this does not certify the external serving runtime or other model choices. Historical rc.1 images have unresolved vulnerabilities and should not be used for new deployments. Quay repositories are private: configure an authorized pull Secret through `imagePullSecrets`, or build into your own registry using `scripts/build-images.sh`.
+The UBI 10 candidate images are pinned in `releases/0.1.0-rc.3-images.yaml`. Add that values file to Helm instead of image overrides only when qualifying this candidate on a compatible host. Local scans and OpenShift/live-model workflow tests pass for the documented configuration; this does not certify the external serving runtime or other model choices. Historical rc.1 images have unresolved vulnerabilities and should not be used for new deployments. Quay repositories are private: configure an authorized pull Secret through `imagePullSecrets`, or build into your own registry using `scripts/build-images.sh`.
 
 
 Build and push the three images to a registry you control. For an x86 OpenShift target:

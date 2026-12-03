@@ -34,6 +34,8 @@ class InferenceLogEntry(BaseModel):
     accelerator: Optional[str] = None
     error: Optional[str] = None
     finish_reason: Optional[str] = None
+    input_tokens: Optional[int] = Field(default=None, ge=0)
+    output_tokens: Optional[int] = Field(default=None, ge=0)
     arguments: Optional[dict] = None
     result: Optional[dict] = None
 

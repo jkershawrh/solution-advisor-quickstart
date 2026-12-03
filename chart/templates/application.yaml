@@ -1,6 +1,15 @@
 {{- $root := . -}}
 {{- $endpoint := required "model.endpoint is required" .Values.model.endpoint -}}
 {{- $model := required "model.name is required" .Values.model.name -}}
+{{- $tokens := int .Values.model.maxOutputTokens -}}
+{{- if or (lt $tokens 128) (gt $tokens 32768) -}}
+{{- fail "model.maxOutputTokens must be between 128 and 32768" -}}
+{{- end -}}
+{{- $timeout := int .Values.model.timeoutSeconds -}}
+{{- if or (lt $timeout 1) (gt $timeout 600) -}}
+{{- fail "model.timeoutSeconds must be between 1 and 600" -}}
+{{- end -}}
+{{- $requestTimeout := add (mul $timeout 2) 180 -}}
 {{- $secret := required "model.existingSecret is required" .Values.model.existingSecret -}}
 {{- range $name, $cfg := dict "agent" (dict "port" 8082 "cpu" "100m" "memory" "256Mi" "limitCpu" "500m" "limitMemory" "512Mi" "health" "/health") "tools" (dict "port" 8095 "cpu" "100m" "memory" "128Mi" "limitCpu" "500m" "limitMemory" "256Mi" "health" "/health") "ui" (dict "port" 8080 "cpu" "50m" "memory" "64Mi" "limitCpu" "200m" "limitMemory" "128Mi" "health" "/") }}
 ---
@@ -42,6 +51,12 @@ spec:
 {{- if eq $name "agent" }}
             - name: LITELLM_API_BASE
               value: {{ $endpoint | quote }}
+            - name: MODEL_TIMEOUT_SECONDS
+              value: {{ $timeout | quote }}
+            - name: MODEL_LEGACY_MAX_TOKENS
+              value: {{ $root.Values.model.legacyMaxTokens | quote }}
+            - name: BRIEF_MAX_TOKENS
+              value: {{ $tokens | quote }}
             - name: ADVISOR_MODEL
               value: {{ $model | quote }}
             - name: LITELLM_API_KEY
@@ -58,6 +73,8 @@ spec:
               mountPath: /etc/advisor
               readOnly: true
 {{- else if eq $name "ui" }}
+            - name: PROXY_READ_TIMEOUT
+              value: {{ add $requestTimeout 60 | quote }}
             - name: AGENT_HOST
               value: http://{{ $root.Release.Name }}-agent:8082
             - name: MCP_HOST
@@ -111,7 +128,7 @@ apiVersion: route.openshift.io/v1
 kind: Route
 metadata:
   annotations:
-    haproxy.router.openshift.io/timeout: "300s"
+    haproxy.router.openshift.io/timeout: {{ printf "%ds" (int $requestTimeout) | quote }}
   name: {{ .Release.Name }}
   labels:
     app.kubernetes.io/instance: {{ .Release.Name }}

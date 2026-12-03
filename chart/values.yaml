@@ -8,6 +8,10 @@ model:
   name: ""
   existingSecret: ""
   secretKey: api-key
+  # Qualify against the endpoint context window and the chosen workload.
+  maxOutputTokens: 768
+  timeoutSeconds: 60
+  legacyMaxTokens: false
 route:
   enabled: true
 prompt: |

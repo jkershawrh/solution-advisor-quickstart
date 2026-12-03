@@ -1,0 +1,7 @@
+# Tested endpoint-specific example. Supply your authorized endpoint and Secret separately.
+# Model labels and hardware vary by provider; rerun qualification in your environment.
+model:
+  name: qwen25-3b-cpu
+  maxOutputTokens: 768
+  timeoutSeconds: 180
+  legacyMaxTokens: true

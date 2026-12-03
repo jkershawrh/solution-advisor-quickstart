@@ -22,4 +22,4 @@ Target: https://github.com/rh-ai-quickstart. Development source remains private 
 - The tested CPU-labeled endpoint is not qualified: its 4,096-token context window rejected the drafting request. Retain the tested `granite-3-2-8b-instruct` configuration or qualify a replacement separately.
 - Organizational acceptance/transfer/public visibility, backup maintainer and support ownership.
 
-Engineering evidence is in `validation/2026-12-03`; current image values are `releases/0.1.0-rc.2-images.yaml`. Historical rc.1 images retain known findings and are not recommended for new deployments. The QuickStart is ready for maintainer/product review, not certified or production-approved.
+Engineering evidence is in `validation/2026-12-03`; current image values are `releases/0.1.0-rc.3-images.yaml`. Historical rc.1 images retain known findings and are not recommended for new deployments. The QuickStart is ready for maintainer/product review, not certified or production-approved.
