@@ -103,22 +103,19 @@ async def advise(req: models.AdviseRequest):
         total_ms=total_ms,
         selection=result["selection"],
         catalog_version=result["catalog_version"],
+        grounding=result["grounding"],
     )
 
 
 @app.get("/api/v1/tools")
 async def list_tools():
     """List available MCP tools from the solution-tools server."""
+    from graph import list_catalog_tools
     try:
-        async with httpx.AsyncClient(timeout=10) as client:
-            resp = await client.post(f"{MCP_SERVER_URL}/mcp", json={
-                "jsonrpc": "2.0", "id": "1",
-                "method": "tools/list", "params": {},
-            })
-            data = resp.json()
-            return data.get("result", data)
-    except Exception as e:
-        return {"error": str(e), "tools": []}
+        return await list_catalog_tools()
+    except Exception:
+        return JSONResponse(status_code=502, content={"detail":"Catalog service unavailable", "tools":[]})
+
 
 
 if __name__ == "__main__":

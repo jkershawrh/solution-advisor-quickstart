@@ -9,16 +9,16 @@ Loads all data from JSON files at startup — no hardcoded product data.
 import json
 import os
 import pathlib
-import uuid
+from contextlib import asynccontextmanager
+from typing import Literal, Any
+from mcp.server.fastmcp import FastMCP
+from starlette.responses import JSONResponse
 from jsonschema import validate, ValidationError
 
 CATALOG_VERSION = "2026-12-03.1"
 from typing import Optional
 
-import uvicorn
-from fastapi import FastAPI
 
-app = FastAPI(title="Triforce Solution Tools", version="0.1.0")
 
 SERVICE_PORT = int(os.environ.get("SERVICE_PORT", "8095"))
 DATA_DIR = pathlib.Path(os.environ.get("DATA_DIR", str(pathlib.Path(__file__).parent / "data")))
@@ -33,7 +33,6 @@ ARCHITECTURES: dict[str, dict] = {}
 TOOL_REGISTRY: dict[str, dict] = {}
 
 
-@app.on_event("startup")
 async def load_data():
     global INTEL_CATALOG, OPENSHIFT_CATALOG, ARCHITECTURES
 
@@ -56,62 +55,55 @@ async def load_data():
             }
 
 
-@app.get("/health")
-async def health():
-    return {
-        "status": "healthy",
-        "service": "solution-tools",
-        "tools": len(TOOL_REGISTRY),
-        "intel_skus": len(INTEL_CATALOG),
-        "capability_areas": len(OPENSHIFT_CATALOG),
-        "verticals": len(ARCHITECTURES),
-    }
+@asynccontextmanager
+async def lifespan(server):
+    await load_data()
+    yield {}
 
 
-@app.post("/mcp")
-async def mcp_endpoint(request: dict):
-    """MCP JSON-RPC 2.0 endpoint — tools/list and tools/call."""
-    jsonrpc = request.get("jsonrpc", "2.0")
-    req_id = request.get("id", str(uuid.uuid4()))
-    method = request.get("method", "")
-    params = request.get("params", {})
-
-    if method == "tools/list":
-        tools = [entry["tool"] for entry in TOOL_REGISTRY.values()]
-        return {"jsonrpc": jsonrpc, "id": req_id, "result": {"tools": tools}}
-
-    if method == "tools/call":
-        tool_name = params.get("name", "")
-        arguments = params.get("arguments", {})
-
-        if tool_name not in TOOL_REGISTRY:
-            return {
-                "jsonrpc": jsonrpc, "id": req_id,
-                "error": {"code": -32602, "message": f"Tool not found: {tool_name}"},
-            }
-
-        try:
-            validate(arguments, TOOL_REGISTRY[tool_name]["tool"]["inputSchema"])
-        except ValidationError:
-            return {"jsonrpc": jsonrpc, "id": req_id, "error": {"code": -32602, "message": "Invalid tool arguments"}}
-        result = execute_tool(tool_name, arguments)
-        return {
-            "jsonrpc": jsonrpc, "id": req_id,
-            "result": {
-                "content": [{"type": "text", "text": json.dumps(result)}],
-                "structuredContent": result,
-                "isError": False,
-            },
-        }
-
-    return {
-        "jsonrpc": jsonrpc, "id": req_id,
-        "error": {"code": -32601, "message": f"Method not found: {method}"},
-    }
+mcp = FastMCP("Solution Advisor Catalog", host="0.0.0.0", port=SERVICE_PORT,
+              stateless_http=True, json_response=True, lifespan=lifespan)
 
 
-def execute_tool(tool_name: str, arguments: dict) -> dict:
-    """Execute an MCP tool and return structured data."""
+@mcp.custom_route("/health", methods=["GET"])
+async def health(request):
+    return JSONResponse({"status":"healthy", "tools":len(TOOL_REGISTRY), "catalog_version":CATALOG_VERSION})
+
+
+@mcp.tool(structured_output=True)
+def intel_hardware_lookup(family: Literal["xeon6"], use_case: Optional[str] = None) -> dict[str, Any]:
+    """Return source-linked Intel family discovery inputs, not validated sizing."""
+    args = {"family":family}
+    if use_case is not None:
+        args["use_case"] = use_case
+    return execute_tool("intel_hardware_lookup", args)
+
+
+@mcp.tool(structured_output=True)
+def openshift_capabilities(capability_area: Literal["ai_ml","networking","storage","security","virtualization","edge"], detail_level: Literal["summary","detailed"] = "summary") -> dict[str, Any]:
+    """Return source-linked platform capabilities and their review status."""
+    return execute_tool("openshift_capabilities", {"capability_area":capability_area,"detail_level":detail_level})
+
+
+@mcp.tool(structured_output=True)
+def reference_architectures(vertical: Literal["retail","financial_services","manufacturing","healthcare","telco"], scale: Optional[Literal["small","medium","large"]] = None) -> dict[str, Any]:
+    """Return a QuickStart-authored illustrative pattern, never validated sizing."""
+    args = {"vertical":vertical}
+    if scale is not None:
+        args["scale"] = scale
+    return execute_tool("reference_architectures", args)
+
+
+def execute_tool(tool_name: str, arguments: dict) -> dict[str, Any]:
+    """Execute an MCP tool and validate its input and output contracts."""
+    contract = TOOL_REGISTRY[tool_name]["tool"]
+    validate(arguments, contract["inputSchema"])
+    result = _execute_tool(tool_name, arguments)
+    validate(result, contract["outputSchema"])
+    return result
+
+
+def _execute_tool(tool_name: str, arguments: dict) -> dict[str, Any]:
 
     if tool_name == "intel_hardware_lookup":
         family = arguments.get("family", "xeon6")
@@ -162,4 +154,4 @@ def execute_tool(tool_name: str, arguments: dict) -> dict:
 
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=SERVICE_PORT)
+    mcp.run(transport="streamable-http")

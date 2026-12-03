@@ -13,7 +13,10 @@ import time
 from pathlib import Path
 from typing import Optional
 
-import httpx
+import asyncio
+from mcp import ClientSession
+from mcp.client.streamable_http import streamable_http_client
+from grounding import evaluate_citations
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
 from langgraph.graph import END, StateGraph
@@ -37,6 +40,7 @@ class SolutionState(TypedDict):
     scale: Optional[str]
     selection: dict
     catalog_version: str
+    grounding: dict
     requirements: Optional[dict]
     hardware_options: list
     platform_capabilities: list
@@ -120,16 +124,24 @@ def _capability_areas(query: str) -> list[str]:
 async def _mcp_call(tool_name: str, arguments: dict) -> dict:
     """Call an MCP tool via JSON-RPC 2.0."""
     try:
-        async with httpx.AsyncClient(timeout=30) as client:
-            resp = await client.post(f"{MCP_SERVER_URL}/mcp", json={
-                "jsonrpc": "2.0", "id": "1",
-                "method": "tools/call",
-                "params": {"name": tool_name, "arguments": arguments},
-            })
-            resp.raise_for_status()
-            return _unwrap_mcp_result(resp.json())
+        async with asyncio.timeout(30):
+            async with streamable_http_client(f"{MCP_SERVER_URL.rstrip('/')}/mcp") as (read, write, _):
+                async with ClientSession(read, write) as session:
+                    await session.initialize()
+                    result = await session.call_tool(tool_name, arguments)
+                    return _unwrap_mcp_result({"result":result.model_dump(by_alias=True)})
     except Exception as e:
         raise RuntimeError("Catalog service unavailable or invalid response") from e
+
+
+async def list_catalog_tools() -> dict:
+    async with asyncio.timeout(15):
+        async with streamable_http_client(f"{MCP_SERVER_URL.rstrip('/')}/mcp") as (read, write, _):
+            async with ClientSession(read, write) as session:
+                await session.initialize()
+                result = await session.list_tools()
+                return {"tools":[tool.model_dump(by_alias=True) for tool in result.tools]}
+
 
 def _extract_json(text: str) -> dict:
     """Extract a JSON object from LLM output."""
@@ -231,6 +243,7 @@ async def generate_brief(state: SolutionState) -> dict:
 
     return {
         "brief": brief,
+        "grounding": evaluate_citations(brief, state),
         "messages": [AIMessage(content=brief)],
         "inference_log": state.get("inference_log", []) + [{
             "node": "generate_brief", "model": ADVISOR_MODEL,

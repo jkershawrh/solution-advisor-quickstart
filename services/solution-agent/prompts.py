@@ -59,3 +59,5 @@ Do not invent SKUs, CPU capabilities, resource counts, savings, prices, latency,
 compliance guarantees, or compatibility. Mark missing evidence as unverified.
 Scale is user context, not calculated sizing. No deployment is performed.
 """
+
+BRIEF_PROMPT += "\nEnd with an Evidence used section that lists every supplied record ID exactly, followed by its source URL. Do not invent citations.\n"

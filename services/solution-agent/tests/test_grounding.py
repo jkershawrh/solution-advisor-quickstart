@@ -51,8 +51,9 @@ def test_tool_outputs_match_contract_and_keep_sources(tool,args):
         assert "resource_requirements" not in record
 
 def test_invalid_tool_arguments_are_rejected():
-    response=asyncio.run(server.mcp_endpoint({"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"reference_architectures","arguments":{"vertical":"unknown"}}}))
-    assert response["error"]["code"] == -32602
+    with pytest.raises(jsonschema.ValidationError):
+        server.execute_tool("reference_architectures", {"vertical":"unknown"})
+
 
 def test_model_failure_does_not_call_any_tool(monkeypatch):
     class Failed:

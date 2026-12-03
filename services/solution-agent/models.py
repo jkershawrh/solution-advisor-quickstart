@@ -47,3 +47,4 @@ class AdviseResponse(BaseModel):
     total_ms: int = Field(ge=0)
     selection: dict
     catalog_version: str
+    grounding: dict

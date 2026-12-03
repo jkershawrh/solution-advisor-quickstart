@@ -120,6 +120,7 @@ async function send() {
     const brief = data.brief || data.recommendation || data.response || JSON.stringify(data, null, 2);
     let html = '<p><strong>AI-generated draft — verify before use</strong></p><div>' + esc(brief).replace(/\n/g, '<br>') + '</div>';
     html += '<details open><summary>Why this pattern?</summary><pre>' + esc(JSON.stringify(data.selection, null, 2)) + '</pre></details>';
+    html += '<details open><summary>Citation coverage</summary><pre>' + esc(JSON.stringify(data.grounding, null, 2)) + '</pre></details>';
     html += '<p>Catalog version: ' + esc(data.catalog_version) + '</p>';
     html += renderTools((data.inference_log || []).filter(x => x.tool));
     html += renderInference((data.inference_log || []).filter(x => x.model));
