@@ -1,8 +1,11 @@
-# Plan a retail inventory assistant with AI
+# Red Hat x Intel Solution Architect Advisor
 
-Turn a business request into clearer discovery questions and inspect the evidence
-needed for an architecture discussion. Run locally with your chosen model endpoint;
-Red Hat + Intel product references provide the example content.
+Turn customer requirements into an evidence-backed discovery brief for Red Hat and
+Intel solutions. Built for solution architects, specialists and technical sellers,
+the advisor runs locally with your chosen model endpoint.
+
+Retail is the guided example—not the product identity. The included catalog also
+provides manufacturing, financial services, healthcare and telecommunications examples.
 
 ## Contents
 
@@ -33,7 +36,9 @@ but additional vendors are not a built-in catalog switch.
 
 ## What this QuickStart does
 
-A retailer wants staff to understand inventory recommendations before a planner
+The advisor helps teams prepare discovery conversations about Red Hat and Intel
+solutions across the included industries. For the guided example, a retailer wants
+staff to understand inventory recommendations before a planner
 approves stock orders. This application helps the solution architect identify
 requirements, inspect catalog references and surface unanswered decisions.
 It does not connect to inventory, place orders or approve an architecture.

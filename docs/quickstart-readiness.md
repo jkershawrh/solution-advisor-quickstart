@@ -1,4 +1,4 @@
-# Local QuickStart status
+# Red Hat x Intel Solution Architect Advisor — local status
 
 The current source is ready to share as a **local discovery tool**. It is not a validated architecture recommendation engine. Organizational acceptance of [submission #85](https://github.com/rh-ai-quickstart/ai-quickstart-contrib/issues/85) remains a maintainer decision, not implied by tests or public source.
 

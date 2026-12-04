@@ -1,6 +1,18 @@
-# Local QuickStart handoff
+# Red Hat x Intel Solution Architect Advisor — handoff
 
 Repository: [rh-ai-quickstart/solution-advisor-quickstart](https://github.com/rh-ai-quickstart/solution-advisor-quickstart), development branch `codex/initial-quickstart`. [Contribution issue #85](https://github.com/rh-ai-quickstart/ai-quickstart-contrib/issues/85) is a submission, not confirmation of upstream acceptance.
+
+## What we are handing over
+
+Red Hat x Intel Solution Architect Advisor is a local AI-assisted discovery
+QuickStart for solution architects, specialists and technical sellers. It turns
+customer requirements into questions, illustrative catalog workflows and an
+exportable evidence-backed brief for Red Hat and Intel solutions. Retail is the
+guided walkthrough; manufacturing, financial services, healthcare and
+telecommunications are additional included examples.
+
+It is a discovery advisor, not a running retail inventory system or an architecture
+approval engine. Use the full product name above when describing the contribution.
 
 ## What to try
 

@@ -1,4 +1,6 @@
-# Guided QuickStart: from business request to evidence-backed discovery
+# Red Hat x Intel Solution Architect Advisor: guided example
+
+Retail is the walkthrough for the advisor, not its only industry or product identity.
 
 ## 1. Frame the business problem
 
