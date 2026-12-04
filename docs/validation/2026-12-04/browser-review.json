@@ -1,0 +1,28 @@
+{
+  "scope": "Local browser review with synthetic-visual-fixture model and real MCP catalogs",
+  "viewports": [
+    "1280x720",
+    "390x844"
+  ],
+  "verified": [
+    "request submission",
+    "discovery response and attributed workflow",
+    "missing versus confirmation questions",
+    "customer negation preserved",
+    "scrollable response footer",
+    "mobile filter labels and spacing after fix",
+    "download button executes without console errors"
+  ],
+  "changes": [
+    "separate responsive filter controls",
+    "explicit minimum chat flex height",
+    "reduced-motion spinner support"
+  ],
+  "tests_passed": 84,
+  "download_file_confirmation": "Not verified: browser download-event check interrupted; no saved path confirmed. Prior isolated Markdown content test passed.",
+  "limitations": [
+    "No real model qualification",
+    "No claim of complete accessibility audit"
+  ],
+  "source_base": "a0c9229"
+}
