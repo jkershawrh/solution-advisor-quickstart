@@ -14,7 +14,7 @@ The QuickStart is a client of an OpenAI-compatible chat API. Choose the server a
 
 Enable `legacyMaxTokens` only when the provider requires the older parameter. Verify actual returned token counts and complete answers; some servers report `stop` even when a server-side cap cuts an answer short.
 
-The requirements call reserves 512 output tokens. Both calls use the chosen model and deadline. The Helm chart automatically aligns the OpenShift route and nginx wait limits with the model deadline. The application makes no automatic retry after a failed model call.
+The production requirements call reserves 512 output tokens and uses the chosen model and deadline. Drafting is experimental only; `BRIEF_MAX_TOKENS` does not affect production extraction. The Helm chart automatically aligns the OpenShift route and nginx wait limits with the model deadline. The application makes no automatic retry after a failed model call.
 
 ## Larger model example
 
@@ -28,7 +28,7 @@ model:
   timeoutSeconds: 180
 ```
 
-Apply these values with the README Helm command or update your existing release:
+Apply these values with the [optional OpenShift guide](openshift-install.md) Helm command or update your existing release:
 
 ```bash
 helm upgrade advisor ./chart -n "$PROJECT" --reuse-values -f model-values.yaml --wait
@@ -46,7 +46,7 @@ More memory or faster hardware can permit a larger model or improve latency, but
 
 ## Validate your choice
 
-Run the same fictional workload, inspect both complete responses and citation coverage, and review factual suitability. Token usage is reported when supplied by the endpoint; missing usage is not zero. For a deliberately longer deadline, pass an adequate whole-request limit to the validator:
+Run the same fictional workload, inspect extracted requirements, the discovery summary and citation coverage, and review factual suitability. Token usage is reported when supplied by the endpoint; missing usage is not zero. For a deliberately longer deadline, pass an adequate whole-request limit to the validator:
 
 ```bash
 .venv/bin/python scripts/validate-live.py --url "$APP_URL" --timeout 600 --output /tmp/advisor-proof.json
@@ -56,7 +56,7 @@ A CPU/GPU label is not proof of physical hardware. Record the serving configurat
 
 ## Qwen thinking mode
 
-For a compatible Qwen3 template on vLLM, `model.thinkingMode: disabled` requests direct answers for the extraction and drafting calls. It does not disable citation checks or change server-wide settings. Keep `default` for other providers unless their API explicitly supports this extension. A model can spend its completion allowance on reasoning before emitting the required JSON; increasing the draft limit does not increase the separate 512-token extraction allowance. Revalidate both calls whenever changing models or this setting.
+For a compatible Qwen3 template on vLLM, `model.thinkingMode: disabled` requests direct answers for the extraction and drafting calls. It does not disable citation checks or change server-wide settings. Keep `default` for other providers unless their API explicitly supports this extension. A model can spend its completion allowance on reasoning before emitting the required JSON; increasing the draft limit does not increase the separate 512-token extraction allowance. Revalidate extraction whenever changing models or this setting; test experimental drafting separately if using it.
 
 The option requires an agent image built from the source that introduces it; rc.3 images predate it. Do not apply a new Helm setting to an old agent image and assume it is effective.
 

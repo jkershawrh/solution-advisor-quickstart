@@ -14,9 +14,9 @@ All three overlays change only the top-level Helm `prompt` value. They retain th
 
 ## What the customization actually changes
 
-In [graph.py](../services/solution-agent/graph.py), `_get_advisor_prompt()` reads the mounted prompt and `generate_brief()` prepends it to the fixed `BRIEF_PROMPT` in [prompts.py](../services/solution-agent/prompts.py). It does not replace the requirements extractor or the catalog-selection policy. Extraction has a 512-token output budget; drafting uses `BRIEF_MAX_TOKENS`, supplied by Helm `model.maxOutputTokens` (default 768). The examples do not change either budget. The 180-word instruction is not an automatic word-count validator, and tokens are not words. Truncated completions are treated as failures.
+In [graph.py](../services/solution-agent/graph.py), `_get_advisor_prompt()` reads the mounted prompt and `experimental_generate_brief()` prepends it to the fixed `BRIEF_PROMPT` in [prompts.py](../services/solution-agent/prompts.py). It does not replace the requirements extractor or the catalog-selection policy. Extraction has a 512-token output budget; drafting uses `BRIEF_MAX_TOKENS`, supplied by Helm `model.maxOutputTokens` (default 768). The examples do not change either budget. The 180-word instruction is not an automatic word-count validator, and tokens are not words. Truncated completions are treated as failures.
 
-The app makes two model calls and uses read-only MCP tools for checked-in Intel hardware, OpenShift capabilities and illustrative industry patterns. It does not ingest customer documents or retrieve inventory records. Retrieval mentioned in a catalog pattern describes a proposed business workflow, not a demonstrated application capability. No proposed infrastructure is provisioned.
+The experimental workflow makes two model calls. The production app makes one extraction call and uses read-only MCP tools for checked-in Intel hardware, OpenShift capabilities and illustrative industry patterns. It does not ingest customer documents or retrieve inventory records. Retrieval mentioned in a catalog pattern describes a proposed business workflow, not a demonstrated application capability. No proposed infrastructure is provisioned.
 
 ## Evidence is a review aid
 

@@ -4,7 +4,7 @@
 
 Use this walkthrough to turn a permission-cleared product document into a small, source-linked JSON record that the Solution Advisor can return through its existing MCP tools. The result is a reviewed catalog release, not a document upload, RAG index, or automatic ingestion pipeline. Source URLs are references: the tools do not fetch or search their contents.
 
-The current implementation is defined by [the tool contracts](../services/solution-tools/contracts/solution-tools.json), [the catalog server](../services/solution-tools/server.py), and [the selection policy](catalog-policy.md). You need Python with `requirements-dev.txt` installed and Helm for local checks; Podman, registry push access, and authorized OpenShift namespace access are needed only for release steps. Run commands from the repository root.
+The current implementation is defined by [the tool contracts](../services/solution-tools/contracts/solution-tools.json), [the catalog server](../services/solution-tools/server.py), and [the selection policy](catalog-policy.md). You need Python with `requirements-dev.txt` installed for local use; Helm is optional for chart checks; Podman, registry push access, and authorized OpenShift namespace access are needed only for release steps. Run commands from the repository root.
 
 ## 1. Approve the source and bound the claim
 
@@ -37,7 +37,7 @@ Required record fields come from each tool's `outputSchema`:
 
 - Intel: `id`, `family`, `name`, `use_cases`, `sources`, `evidence_status`.
 - OpenShift: `id`, `name`, `description`, `when_to_use`, `sources`, `evidence_status`.
-- Architecture: `id`, `name`, `description`, `openshift_components`, `intel_hardware`, `highlights`, `sources`, `evidence_status`.
+- Architecture: `id`, `name`, `description`, `openshift_components`, `intel_hardware`, `highlights`, `sources`, `evidence_status`, `topology`. Each topology entry has `component` and `host`; use `unresolved` when hosting is unknown.
 
 Each source requires `title`, `url`, `scope`, and `review_status`. Use `product_family_reference` for Intel family discovery, `product_capability_reference` for Red Hat capabilities, and `illustrative_pattern` for QuickStart-authored designs. The schema permits these three evidence values; source `review_status` is fixed to `product_version_review_required`. Document approval does **not** authorize replacing that value with `approved` or claiming a vendor-validated design.
 
@@ -134,7 +134,14 @@ Add a regression case for each changed claim or selection expectation before imp
 
 Require both editorial/product review and passing checks. Citation coverage checks IDs and unknown URLs; it does not prove factual correctness, suitability, compatibility, or compliance.
 
-## 5. Rebuild and deploy the tools catalog
+## 5. Apply locally, or optionally rebuild containers
+
+For the primary local path, stop and restart `scripts/run-local.py` after editing
+the catalog and passing `make test`. Inspect the updated tool results and version
+in the browser. No Helm, registry push or image rebuild is needed. The remainder
+of this section applies only to container/OpenShift releases.
+
+### Optional container release
 
 `services/solution-tools/Containerfile` copies `data/` and `contracts/` into the image. Data loads at process startup. The current chart has no catalog upload, hot reload, or catalog volume setting. Editing local JSON or restarting the old image cannot deploy new catalog content.
 
