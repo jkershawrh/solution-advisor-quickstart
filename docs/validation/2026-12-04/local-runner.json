@@ -1,0 +1,18 @@
+{
+  "scope": "Python-only local launcher, UI proxy, agent and real MCP catalog; synthetic OpenAI-compatible model fixture",
+  "tests_passed": 82,
+  "checks": [
+    "loopback startup",
+    "UI HTTP",
+    "one extraction request through local proxy",
+    "three MCP tool types",
+    "customer target preserved as unverified",
+    "empty measurements",
+    "discovery-only output",
+    "SIGTERM stops owned processes and releases all three ports",
+    "env-file values are literal, not shell evaluated"
+  ],
+  "real_local_model_qualification": false,
+  "openshift_required": false,
+  "limitation": "Model quality, hardware sizing and third-party serving products are not qualified by this test."
+}

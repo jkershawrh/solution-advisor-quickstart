@@ -1,5 +1,7 @@
 # Reviewer handoff: retail solution advisor
 
+> **Local-first scope:** local startup, model-endpoint configuration, MCP evidence, discovery checks and shutdown are the primary acceptance path. Other serving stacks and independent OpenShift installation are optional and do not block local handoff. Historical R2/R5/R7 cluster-specific requirements below apply only to that optional path. Scoped evidence review remains required before enabling recommendations.
+
 **Requested decision:** review this work-in-progress QuickStart for Level 1 community inclusion in [rh-ai-quickstart](https://github.com/rh-ai-quickstart). This is not a request for vendor certification, production approval or immediate redhat.com publication. The public organization fork has been submitted for review in [contribution issue #85](https://github.com/rh-ai-quickstart/ai-quickstart-contrib/issues/85). Submission is not acceptance or catalog publication.
 
 ## Handoff summary

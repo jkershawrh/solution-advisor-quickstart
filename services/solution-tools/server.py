@@ -61,7 +61,7 @@ async def lifespan(server):
     yield {}
 
 
-mcp = FastMCP("Solution Advisor Catalog", host="0.0.0.0", port=SERVICE_PORT,
+mcp = FastMCP("Solution Advisor Catalog", host=os.environ.get("SERVICE_HOST", "0.0.0.0"), port=SERVICE_PORT,
               stateless_http=True, json_response=True, lifespan=lifespan)
 
 

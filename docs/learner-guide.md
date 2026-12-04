@@ -49,5 +49,6 @@ available for isolated research; they do not change the production summary. See
 
 ## 7. Clean up
 
-Follow the deployment cleanup instructions in the README. Remove only resources
-you created for this exercise; do not delete a shared model-serving deployment.
+For local use, press Ctrl+C in the launcher terminal. It stops its UI, agent and
+MCP processes, leaving your model server intact. For optional OpenShift installs,
+follow the separate deployment cleanup instructions; do not delete shared resources.
