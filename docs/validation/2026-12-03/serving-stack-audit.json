@@ -1,7 +1,7 @@
 {
   "review_date": "2026-12-03",
-  "status": "qualification_incomplete",
-  "scope": "Read-only serving inspection; unchanged QuickStart agent and MCP catalog run locally against a tunneled existing model server. Not a fresh OpenShift application install.",
+  "status": "technical_client_qualification_passed",
+  "scope": "Standalone Red Hat AI Inference CPU integration: final source and built linux/amd64 non-root agent each tested against existing model server through local-only tunnel. Not a fresh OpenShift application install or operator-managed serving certification.",
   "previous_passing_endpoint": {
     "implementation": "Custom OpenVINO on UBI 9 Python 3.11",
     "is_packaged_red_hat_ai_inference": false,
@@ -19,7 +19,7 @@
     "model_architecture": "Qwen3ForCausalLM",
     "declared_model_family_size": "Qwen3 14B",
     "staged_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
-    "model_repository": "not independently established",
+    "model_repository": "Qwen/Qwen3-14B",
     "dtype": "bfloat16",
     "max_model_len": 4096,
     "pod_visible_cpu": "Intel Xeon 6767P",
@@ -33,15 +33,20 @@
     "per_replica_memory_gib": 96,
     "kv_cache_gib": 8,
     "omp_binding": "0-63",
-    "is_quickstart_minimum": false
+    "is_quickstart_minimum": false,
+    "product": "Red Hat AI Inference Server for CPU",
+    "product_version": "3.5.0",
+    "product_release": "1786546422",
+    "product_label_source": "/root/buildinfo/labels.json inside the digest-pinned serving container",
+    "model_license": "Apache-2.0",
+    "model_source_verification": "Publisher API resolved the staged revision to Qwen/Qwen3-14B and apache-2.0",
+    "thinking_mode": "disabled (per-request chat_template_kwargs.enable_thinking=false)"
   },
   "open_checks": [
-    "Verify exact product release metadata and entitlement; registry metadata request returned unauthorized",
-    "Confirm model source repository, revision provenance and license",
-    "Review host lifecycle and hardware support for the selected deployment",
-    "Complete workload and citation checks",
-    "Product expert review of recommendations remains separate",
-    "Qualify a model/output configuration that completes requirements extraction within the application budget; the 14B candidate failed this gate."
+    "Receiving maintainer acceptance of technical qualification",
+    "Customer entitlement and supported host lifecycle are recipient prerequisites",
+    "Independent recipient install and full learner journey remain R5/R7",
+    "Product expert review of recommendations remains R3"
   ],
   "attempts": [
     {
@@ -57,6 +62,111 @@
       "detail": "Model output was truncated or filtered; application rejected it. Requirements call output allowance is 512 tokens. No draft or citation pass was produced.",
       "model_timeout_seconds": 180,
       "legacy_max_tokens": false
+    },
+    {
+      "result": "workflow_complete_citation_review_required",
+      "thinking_mode": "disabled",
+      "elapsed_seconds": 66.02,
+      "uncited_ids": [
+        "platform-storage"
+      ],
+      "note": "Earlier prompt; not a qualification pass."
     }
-  ]
+  ],
+  "client_settings": {
+    "thinking_mode": "disabled",
+    "requirements_max_output_tokens": 512,
+    "brief_max_output_tokens": 768,
+    "model_timeout_seconds": 180,
+    "legacy_max_tokens": false
+  },
+  "final_runs": [
+    {
+      "execution": "local_python_agent",
+      "elapsed_seconds": 57.87,
+      "workflow_checks": "passed",
+      "citation_check": {
+        "status": "citation_check_passed",
+        "cited_ids": [
+          "intel-xeon6",
+          "pattern-retail-v1",
+          "platform-ai_ml",
+          "platform-edge",
+          "platform-security",
+          "platform-storage"
+        ],
+        "uncited_ids": [],
+        "unknown_ids": [],
+        "unknown_urls": [],
+        "limitation": "Checks citation coverage only; does not establish factual correctness, suitability, sizing, or product support. Does not check claim-source agreement, missing requirements, unsupported assurances, or conflicting evidence; semantic review is still required."
+      },
+      "brief": "**Proposal**  \nThe architecture proposes using Red Hat OpenShift AI for model-serving and Red Hat build of MicroShift for edge deployment. Inventory records are used as input to generate explanations, which are reviewed by store planners. Intel Xeon 6 is a candidate for central processing. OpenShift security provides role-based access and workload controls. Storage is selected based on workload needs.  \n\n**Flow**  \nInventory records \u2192 retrieval tool \u2192 model-generated explanation \u2192 store planner review. The model runs on a central OpenShift AI endpoint, while edge sites use MicroShift for lightweight deployment.  \n\n**Unknowns**  \n- What are the latency/throughput requirements for model inference?  \n- What is the budget range for hardware and software?  \n- Are there existing infrastructure or stack constraints?  \n- What are the data location and access rules for inventory records?  \n- What specific privacy controls are required?  \n\n**Evidence used**  \n- intel-xeon6  \n- platform-ai_ml  \n- platform-edge  \n- platform-security  \n- platform-storage  \n- pattern-retail-v1",
+      "model_calls": [
+        {
+          "node": "understand_requirements",
+          "latency_ms": 13565,
+          "finish_reason": "stop",
+          "input_tokens": 356,
+          "output_tokens": 63
+        },
+        {
+          "node": "generate_brief",
+          "latency_ms": 44071,
+          "finish_reason": "stop",
+          "input_tokens": 1243,
+          "output_tokens": 216
+        }
+      ]
+    },
+    {
+      "execution": "built_amd64_container_uid_10001",
+      "elapsed_seconds": 51.77,
+      "workflow_checks": "passed",
+      "citation_check": {
+        "status": "citation_check_passed",
+        "cited_ids": [
+          "intel-xeon6",
+          "pattern-retail-v1",
+          "platform-ai_ml",
+          "platform-edge",
+          "platform-security",
+          "platform-storage"
+        ],
+        "uncited_ids": [],
+        "unknown_ids": [],
+        "unknown_urls": [],
+        "limitation": "Checks citation coverage only; does not establish factual correctness, suitability, sizing, or product support. Does not check claim-source agreement, missing requirements, unsupported assurances, or conflicting evidence; semantic review is still required."
+      },
+      "brief": "**Proposal**  \nThe architecture proposes using Red Hat OpenShift AI for model-serving and Red Hat build of MicroShift for edge deployment. Inventory records are used as input, and model-generated explanations are reviewed by store planners. Intel Xeon 6 is a candidate for central processing. OpenShift security is evaluated for access controls. Storage is selected based on workload needs.  \n\n**Flow**  \nInventory records \u2192 retrieval tool \u2192 model-generated explanation \u2192 store planner review. OpenShift AI provides the model-serving endpoint. MicroShift is used for edge deployment. Security controls are applied to ensure access is restricted.  \n\n**Unknowns**  \n- What are the latency and throughput requirements for model inference?  \n- What is the current stack in use?  \n- Are there specific data location or access rules?  \n- What is the budget range?  \n- What storage provider is preferred?  \n\n**Evidence used**  \n- intel-xeon6  \n- platform-ai_ml  \n- platform-edge  \n- platform-security  \n- platform-storage  \n- pattern-retail-v1",
+      "model_calls": [
+        {
+          "node": "understand_requirements",
+          "latency_ms": 11913,
+          "finish_reason": "stop",
+          "input_tokens": 356,
+          "output_tokens": 63
+        },
+        {
+          "node": "generate_brief",
+          "latency_ms": 39375,
+          "finish_reason": "stop",
+          "input_tokens": 1243,
+          "output_tokens": 211
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "tests_passed": 56,
+    "helm_lint": "passed",
+    "non_root_image_smoke": "passed",
+    "secret_scan": "passed",
+    "image_scan_high_critical": {
+      "agent": 0,
+      "tools": 0,
+      "ui": 0
+    }
+  },
+  "agent_image": "quay.io/rh-ee-jkershaw/solution-advisor-agent@sha256:587086405989f4eacac4f4befbf99ec618ddd16c253a9871233c14eeb34f2f17",
+  "image_lock": "releases/0.1.0-rc.4-images.yaml"
 }

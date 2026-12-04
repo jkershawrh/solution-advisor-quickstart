@@ -8,6 +8,9 @@ Turn a retail AI idea into an architecture brief, evidence, and open questions w
 - [Requirements](#requirements)
 - [Deploy](#deploy)
 - [Guided journey](docs/learner-guide.md)
+- [Customize approved evidence](docs/customization.md)
+- [Audience examples](docs/audience-guidance.md)
+- [Recommendation review](docs/recommendation-review.md)
 - [Reviewer handoff](docs/reviewer-checklist.md)
 - [References](#references)
 - [Tags](#tags)
@@ -18,13 +21,13 @@ A retail operations team wants store staff to understand inventory recommendatio
 
 This quickstart helps the architect turn that fictional request into a reviewable starting point: an illustrative architecture brief, supporting product references, and gaps to discuss with the business sponsor. The learner checks what the AI understood, inspects the evidence behind its proposal, and changes the brief's emphasis to see how the answer responds. The deliverable is a clearer architecture discussion; reductions in planning effort or cost have not been measured.
 
-The application assists with planning the inventory assistant; it does not connect to store inventory, place orders, size a deployment, or approve a design. Red Hat OpenShift hosts the application, and an external model drafts the answer using supplied references. Intel Xeon appears as a candidate processor family, subject to workload and product qualification. Start with the [guided journey](docs/learner-guide.md); retain expert review of any generated recommendation.
+The application assists with planning the inventory assistant; it does not connect to store inventory, place orders, size a deployment, or approve a design. Red Hat OpenShift hosts the application, and an external model drafts the answer using supplied references. Intel Xeon appears as a candidate processor family, subject to workload and product qualification. The Red Hat + Intel catalogs are the reference content, while requirements extraction, evidence retrieval and drafting form the reusable workflow. Document customization does not constitute automatic ingestion or a validated replacement partner solution. Start with the [guided journey](docs/learner-guide.md); retain expert review of any generated recommendation.
 
 ### Architecture diagrams
 
 ![Workload request flows through the UI and fixed agent workflow to three read-only catalog tools and an external model endpoint, returning a draft and evidence](docs/images/architecture.svg)
 
-**Work in progress:** available for community review; not transferred to `rh-ai-quickstart`, accepted into its catalog, or certified. See the [reviewer checklist](docs/reviewer-checklist.md) for evidence and remaining decisions. This is a self-deployed GitHub QuickStart, with no maintained demo endpoint.
+**Work in progress:** available for community review; submitted as an [organization fork](https://github.com/rh-ai-quickstart/solution-advisor-quickstart) in [review issue #85](https://github.com/rh-ai-quickstart/ai-quickstart-contrib/issues/85); not yet accepted into its catalog or certified. See the [reviewer checklist](docs/reviewer-checklist.md) for evidence and remaining decisions. This is a self-deployed GitHub QuickStart, with no maintained demo endpoint.
 
 Two model calls extract requirements and draft the brief. Three tool types supply hardware-family references, relevant platform capabilities, and an illustrative industry pattern. Platform lookup may call the tool multiple times for different capability areas. The workflow selects tools explicitly; this is not autonomous tool planning.
 
@@ -49,7 +52,7 @@ See [model and hardware configuration](docs/model-configuration.md) to use a lar
 - An OpenAI-compatible chat endpoint, authorized model name, and existing API-key Secret.
 - Podman for the documented image build; a registry accessible by the cluster.
 
-**Tested application platform: OpenShift 4.18.16 (amd64).** The rc.3 CPU-labeled endpoint `qwen25-3b-cpu` passed two workflows, including the external route, with the [documented model settings](releases/cpu-model-example.yaml). Earlier rc.2 validation used `granite-3-2-8b-instruct`. The 8B CPU configuration remains unqualified. Serving runtime/version and physical hardware were not independently inspected; these observations do not certify a supported OpenShift AI stack. See [workflow evidence and timing](docs/ai-workflow.md).
+**Tested application platform: OpenShift 4.18.16 (amd64).** The rc.3 CPU-labeled endpoint `qwen25-3b-cpu` passed two workflows, including the external route, with the [documented model settings](releases/cpu-model-example.yaml). Earlier rc.2 validation used `granite-3-2-8b-instruct`. The 8B CPU configuration remains unqualified. The 3B endpoint was subsequently identified as custom OpenVINO on UBI, not packaged Red Hat AI Inference. See the [serving audit](docs/product-compatibility.md) for separate Red Hat runtime qualification; these observations do not certify an OpenShift AI stack. See [workflow evidence and timing](docs/ai-workflow.md).
 
 ### Required user permissions
 
@@ -62,7 +65,7 @@ Namespace-scoped permission to create Deployments, Services, ConfigMaps, Routes 
 Clone the current development repository:
 
 ```bash
-git clone https://github.com/jkershawrh/solution-advisor-quickstart.git
+git clone https://github.com/rh-ai-quickstart/solution-advisor-quickstart.git
 cd solution-advisor-quickstart
 python3.12 -m venv .venv
 .venv/bin/pip install -r requirements-dev.txt
@@ -83,7 +86,7 @@ Have your administrator provision a namespace-local Secret with an `api-key` fie
 
 ### Installation
 
-The UBI 10 candidate images are pinned in `releases/0.1.0-rc.3-images.yaml`. Add that values file to Helm instead of image overrides only when qualifying this candidate on a compatible host. Local scans and OpenShift/live-model workflow tests pass for the documented configuration; this does not certify the external serving runtime or other model choices. Historical rc.1 images have unresolved vulnerabilities and should not be used for new deployments. Quay repositories are private: configure an authorized pull Secret through `imagePullSecrets`, or build into your own registry using `scripts/build-images.sh`.
+The current UBI 10 candidate images are pinned in `releases/0.1.0-rc.4-images.yaml`. The updated agent supports the [Red Hat AI CPU profile](releases/rhai-cpu-example.yaml); rc.3 predates that option. Add that values file to Helm instead of image overrides only when qualifying this candidate on a compatible host. Local scans and OpenShift/live-model workflow tests pass for the documented configuration; this does not certify the external serving runtime or other model choices. Historical rc.1 images have unresolved vulnerabilities and should not be used for new deployments. Quay repositories are private: configure an authorized pull Secret through `imagePullSecrets`, or build into your own registry using `scripts/build-images.sh`.
 
 
 Build and push the three images to a registry you control. For an x86 OpenShift target:

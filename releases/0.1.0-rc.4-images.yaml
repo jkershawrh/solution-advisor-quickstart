@@ -1,0 +1,6 @@
+# Red Hat AI CPU client qualification; see serving-stack-audit.json.
+# tools/UI unchanged from rc.3; agent adds thinkingMode and strengthened prompts.
+images:
+  agent: "quay.io/rh-ee-jkershaw/solution-advisor-agent@sha256:587086405989f4eacac4f4befbf99ec618ddd16c253a9871233c14eeb34f2f17"
+  ui: "quay.io/rh-ee-jkershaw/solution-advisor-ui@sha256:4f8734d5cd02d4149ca8b284feb7277dac2f5303074d859cbfb57a136fec609b"
+  tools: "quay.io/rh-ee-jkershaw/solution-advisor-tools@sha256:d78067edb3867c5da153a26b1f68b9427383ec9c0c8925ce9feeb51147dc5cb6"

@@ -9,6 +9,9 @@
 {{- if or (lt $timeout 1) (gt $timeout 600) -}}
 {{- fail "model.timeoutSeconds must be between 1 and 600" -}}
 {{- end -}}
+{{- if not (has .Values.model.thinkingMode (list "default" "enabled" "disabled")) -}}
+{{- fail "model.thinkingMode must be default, enabled or disabled" -}}
+{{- end -}}
 {{- $requestTimeout := add (mul $timeout 2) 180 -}}
 {{- $secret := required "model.existingSecret is required" .Values.model.existingSecret -}}
 {{- range $name, $cfg := dict "agent" (dict "port" 8082 "cpu" "100m" "memory" "256Mi" "limitCpu" "500m" "limitMemory" "512Mi" "health" "/health") "tools" (dict "port" 8095 "cpu" "100m" "memory" "128Mi" "limitCpu" "500m" "limitMemory" "256Mi" "health" "/health") "ui" (dict "port" 8080 "cpu" "50m" "memory" "64Mi" "limitCpu" "200m" "limitMemory" "128Mi" "health" "/") }}
@@ -55,6 +58,8 @@ spec:
               value: {{ $timeout | quote }}
             - name: MODEL_LEGACY_MAX_TOKENS
               value: {{ $root.Values.model.legacyMaxTokens | quote }}
+            - name: MODEL_THINKING_MODE
+              value: {{ $root.Values.model.thinkingMode | quote }}
             - name: BRIEF_MAX_TOKENS
               value: {{ $tokens | quote }}
             - name: ADVISOR_MODEL

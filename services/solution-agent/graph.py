@@ -30,6 +30,9 @@ LITELLM_API_BASE = os.environ.get("LITELLM_API_BASE", "")
 LITELLM_API_KEY = os.environ.get("LITELLM_API_KEY", "")
 ADVISOR_MODEL = os.environ.get("ADVISOR_MODEL", "")
 MODEL_LEGACY_MAX_TOKENS = os.environ.get("MODEL_LEGACY_MAX_TOKENS", "false").lower() == "true"
+MODEL_THINKING_MODE = os.environ.get("MODEL_THINKING_MODE", "default")
+if MODEL_THINKING_MODE not in {"default", "enabled", "disabled"}:
+    raise ValueError("MODEL_THINKING_MODE must be default, enabled or disabled")
 BRIEF_MAX_TOKENS = int(os.environ.get("BRIEF_MAX_TOKENS", "768"))
 if not 128 <= BRIEF_MAX_TOKENS <= 32768:
     raise ValueError("BRIEF_MAX_TOKENS must be between 128 and 32768")
@@ -59,13 +62,16 @@ class SolutionState(TypedDict):
 def _get_llm(max_tokens: int = 2048) -> ChatOpenAI:
     if not LITELLM_API_BASE or not ADVISOR_MODEL:
         raise RuntimeError("Configure model endpoint and authorized model name")
+    extra_body = {"max_tokens": max_tokens} if MODEL_LEGACY_MAX_TOKENS else {}
+    if MODEL_THINKING_MODE != "default":
+        extra_body["chat_template_kwargs"] = {"enable_thinking": MODEL_THINKING_MODE == "enabled"}
     return ChatOpenAI(
         model=ADVISOR_MODEL,
         base_url=LITELLM_API_BASE.rstrip("/") if LITELLM_API_BASE.rstrip("/").endswith("/v1") else f"{LITELLM_API_BASE.rstrip(chr(47))}/v1",
         api_key=LITELLM_API_KEY or "no-key",
         temperature=0.1,
         max_tokens=max_tokens,
-        extra_body={"max_tokens": max_tokens} if MODEL_LEGACY_MAX_TOKENS else None,
+        extra_body=extra_body or None,
         timeout=MODEL_TIMEOUT_SECONDS,
         max_retries=0,
     )

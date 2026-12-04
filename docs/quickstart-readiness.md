@@ -1,10 +1,16 @@
 # rh-ai-quickstart release-candidate readiness
 
-Reviewed December 3, 2026. Target: [rh-ai-quickstart](https://github.com/rh-ai-quickstart). Source is currently public under [jkershawrh](https://github.com/jkershawrh/solution-advisor-quickstart), with `work-in-progress` status. Organizational transfer, catalog acceptance and certification have not occurred.
+Reviewed December 3, 2026. Target: [rh-ai-quickstart](https://github.com/rh-ai-quickstart). The [organization fork](https://github.com/rh-ai-quickstart/solution-advisor-quickstart) is submitted in contribution issue #85 with `work-in-progress` status. Acceptance and certification have not occurred.
 
 The candidate is ready to present for **Level 1 community review**. Acceptance remains a maintainer decision. Use the [reviewer checklist](reviewer-checklist.md) for outstanding requirements and the [upstream alignment review](quickstart-alignment.md) for the business-first assessment. Level 2 redhat.com publication is a separate, later process.
 
-## Current engineering evidence: rc.3
+## Current source and rc.4 follow-up
+
+56 tests, Helm validation, non-root image smoke checks and zero HIGH/CRITICAL findings on all three candidate images passed. The final source and built amd64 agent each completed the two-call workload against Red Hat AI Inference CPU 3.5.0/Qwen3-14B with all six citation IDs (57.87 s and 51.77 s). These are individual observations, not capacity benchmarks. See the [serving audit](validation/2026-12-03/serving-stack-audit.json) and [CPU overlay](../releases/rhai-cpu-example.yaml). Fresh OpenShift deployment, independent installation and expert recommendation review remain separate gates.
+
+Approved-content onboarding, three role prompts, a before/after learner exercise and a recommendation-review rubric are now included. The app still uses curated JSON catalogs, not document ingestion.
+
+## Historical engineering evidence: rc.3
 
 - Apache-2.0 license and NOTICE, authorized by the repository owner.
 - Standalone retail architecture-planning use case, diagram, Helm deployment and guided learner journey.
@@ -22,4 +28,6 @@ The successful 3B endpoint runs supersede the earlier smaller-model incomplete-o
 
 Fresh-install, browser and catalog-outage tests are **historical rc.2 evidence**, not new rc.3 executions of those checks. rc.3 adds the CPU workflow, configuration and timeout changes; see [validation history](validation/2026-12-03/README.md). The release reviewer should decide whether to repeat the complete journey on the selected handoff stack.
 
-Current immutable references: [rc.3 images](../releases/0.1.0-rc.3-images.yaml). Historical rc.1 images retain known vulnerabilities and must not be used for new deployments. Private image access or a user-controlled build is required; the source repository is public. This QuickStart is distributed through GitHub and does not depend on a maintained hosted demo.
+Historical immutable references: [rc.3 images](../releases/0.1.0-rc.3-images.yaml). Historical rc.1 images retain known vulnerabilities and must not be used for new deployments. Private image access or a user-controlled build is required; the source repository is public. This QuickStart is distributed through GitHub and does not depend on a maintained hosted demo.
+
+Current immutable references: [rc.4 images](../releases/0.1.0-rc.4-images.yaml). The agent is updated; tools/UI are unchanged from rc.3. Private registry access or an independent build remains necessary.

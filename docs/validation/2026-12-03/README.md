@@ -1,6 +1,10 @@
 # Release candidate validation — 2026-12-03
 
-## Current rc.3 CPU result
+## Current rc.4 serving qualification
+
+The [serving audit](serving-stack-audit.json) records the exact Red Hat AI Inference CPU 3.5.0 image/model provenance, client settings, two passing final runs, earlier failures and review limits. The [rc.4 image lock](../../../releases/0.1.0-rc.4-images.yaml) identifies the tested agent update and unchanged tools/UI. 56 tests, Helm, non-root smoke and zero HIGH/CRITICAL image scan findings passed. No temporary OpenShift application deployment was created in this follow-up.
+
+## Historical rc.3 CPU result
 
 See `cpu-validation.json`: two complete CPU-labeled endpoint workflows passed, including the external route and all citation IDs. The corrected output parameter is required for this provider. 41 tests, Helm validation, non-root image smoke tests and all three HIGH/CRITICAL scans pass. The 8B CPU configuration remains unqualified; successful 3B runs do not qualify every model.
 

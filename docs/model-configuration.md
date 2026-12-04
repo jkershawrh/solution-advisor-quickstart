@@ -8,6 +8,7 @@ The QuickStart is a client of an OpenAI-compatible chat API. Choose the server a
 | `model.name` | `ADVISOR_MODEL` | Required | Exact model identifier exposed by that server |
 | `model.maxOutputTokens` | `BRIEF_MAX_TOKENS` | 768 | Draft output allowance, 128–32,768 tokens |
 | `model.legacyMaxTokens` | `MODEL_LEGACY_MAX_TOKENS` | false | Also send `max_tokens` for older compatible servers that ignore `max_completion_tokens` |
+| `model.thinkingMode` | `MODEL_THINKING_MODE` | default | `default` sends no override; `disabled`/`enabled` set `chat_template_kwargs.enable_thinking` only for compatible model servers |
 | `model.timeoutSeconds` | `MODEL_TIMEOUT_SECONDS` | 60 | Wall-clock deadline per model call, 1–600 seconds |
 | `model.existingSecret` | `LITELLM_API_KEY` | Required Secret for Helm | Credentials remain server-side; never put a key in Helm values or Git |
 
@@ -52,3 +53,11 @@ Run the same fictional workload, inspect both complete responses and citation co
 ```
 
 A CPU/GPU label is not proof of physical hardware. Record the serving configuration separately before making hardware-performance claims.
+
+## Qwen thinking mode
+
+For a compatible Qwen3 template on vLLM, `model.thinkingMode: disabled` requests direct answers for the extraction and drafting calls. It does not disable citation checks or change server-wide settings. Keep `default` for other providers unless their API explicitly supports this extension. A model can spend its completion allowance on reasoning before emitting the required JSON; increasing the draft limit does not increase the separate 512-token extraction allowance. Revalidate both calls whenever changing models or this setting.
+
+The option requires an agent image built from the source that introduces it; rc.3 images predate it. Do not apply a new Helm setting to an old agent image and assume it is effective.
+
+Use [rhai-cpu-example.yaml](../releases/rhai-cpu-example.yaml) for the tested Qwen3 settings, supplying your own endpoint, served model name, Secret and current agent image. See [compatibility evidence](product-compatibility.md); the application chart does not provision the external model.

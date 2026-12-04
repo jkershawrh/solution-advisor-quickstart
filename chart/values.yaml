@@ -12,6 +12,8 @@ model:
   maxOutputTokens: 768
   timeoutSeconds: 60
   legacyMaxTokens: false
+  # Only opt in for model servers accepting chat_template_kwargs.enable_thinking.
+  thinkingMode: default
 route:
   enabled: true
 prompt: |

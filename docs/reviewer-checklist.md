@@ -12,8 +12,8 @@ A retail solution architect uses a fictional inventory-assistant request to crea
 | Business problem, installation and cleanup | [README](../README.md) |
 | Guided exercise and business outcome | [Learner guide](learner-guide.md) |
 | Current engineering status and historical boundaries | [Readiness](quickstart-readiness.md) |
-| Tested runtime source | Commit `e0d708d8a105742a7f7172b567f6eadc4d03f62f`; subsequent handoff edits are documentation only |
-| Immutable candidate and CPU configuration | [rc.3 image lock](../releases/0.1.0-rc.3-images.yaml), [CPU example](../releases/cpu-model-example.yaml), [configuration guide](model-configuration.md) |
+| Tested runtime source | Current rc.4 source includes explicit thinking-mode configuration and stronger prompts; see serving audit. Commit `e0d708d8a105742a7f7172b567f6eadc4d03f62f` describes historical rc.3 only |
+| Immutable candidate and CPU configuration | [rc.4 image lock](../releases/0.1.0-rc.4-images.yaml), [Red Hat CPU example](../releases/rhai-cpu-example.yaml), [configuration guide](model-configuration.md) |
 | Evidence | [CPU validation](validation/2026-12-03/cpu-validation.json), [validation history](validation/2026-12-03/README.md) |
 | License and disclosure | [LICENSE](../LICENSE), [NOTICE](../NOTICE), [provenance](provenance.md), [disclosure review](disclosure-review.md) |
 | Security and product limits | [Security review](security-review.md), [compatibility review](product-compatibility.md) |
@@ -24,7 +24,7 @@ A retail solution architect uses a fictional inventory-assistant request to crea
 - [x] Source repository has an About description and `work-in-progress` topic; public visibility checked December 3, 2026. No repository visibility or ownership was changed in this pass.
 - [x] Apache-2.0 licensing authorized; diagram, namespace-scoped chart, configurable model and guided exercise present.
 - [x] rc.3: 41 tests and Helm checks passed; all three images scanned with zero HIGH/CRITICAL findings at validation time; non-root smoke test passed.
-- [x] rc.3: CPU-labeled 3B endpoint completed two workflows, including the external route, with all six citation IDs. The 8B CPU endpoint is not qualified by these results.
+- [x] rc.3: CPU-labeled 3B endpoint completed two workflows, including the external route, with all six citation IDs. The older 8B CPU endpoint is not qualified by these results. A separate 14B Red Hat runtime profile is qualified below.
 - [x] Temporary OpenShift release/namespace deleted; shared model service untouched.
 - [x] Earlier rc.2 fresh-install, browser and catalog-outage evidence is labeled historical rather than presented as rc.3 revalidation.
 
@@ -35,7 +35,7 @@ Owners below are requested roles, not claims that somebody has accepted an assig
 | ID / status | Decision and closure evidence | Requested owner | Gate |
 |---|---|---|---|
 | R1 — open | Confirm architecture planning for the retail inventory-assistant scenario is a sufficiently concrete industry use case. Review the learner's brief, evidence and open questions, without treating the app as a functioning inventory system. | Receiving maintainer + use-case owner | Community scope review |
-| R2 — open | Identify the actual supported Red Hat AI component/version or accepted roadmap item used for inference. Record OpenShift, OpenShift AI if applicable, serving runtime/image digest, model revision/quantization and hardware; compare with support documentation and repeat the workflow. The passing 3B endpoint is a custom OpenVINO server, not packaged Red Hat AI Inference. A separate Red Hat CPU runtime is under qualification; see the compatibility review and serving audit. | Product/serving owner | Upstream “supported Red Hat AI component or roadmap item” requirement; no support claim until resolved |
+| R2 — technical qualification complete; acceptance pending | Red Hat AI Inference CPU 3.5.0 image labels/digests, Qwen3-14B revision/license, BF16, guest-visible Xeon and client settings recorded in the [serving audit](validation/2026-12-03/serving-stack-audit.json). Final local and built-container workflows passed all six citation checks. Standalone runtime path only; no OpenShift AI operator certification. Recipient entitlement/host lifecycle and R5/R7 remain separate. | Product/serving owner + receiving maintainer | Review evidence for upstream supported-component requirement; not a vendor certification |
 | R3 — open | Review product references, topology and generated recommendations; resolve catalog `product_version_review_required` entries. Address the observed unsupported assertion that privacy controls are ensured, then repeat review cases. Retain the MicroShift/OpenShift AI hosting boundary. | Product expert + application owner | Recommendation-quality review before marking complete |
 | R4 — partially complete | Organization fork created at the linked repository; default branch remains `codex/initial-quickstart`. Review requested in issue #85. Maintainers still need to accept the contribution and confirm naming/default-branch conventions and Intel partner review as applicable. Keep WIP until accepted. Do not confuse existing public source with organization or catalog acceptance. | Organization maintainer + repository owner | Community handoff |
 | R5 — open | Confirm image access or independently reproduce the documented build into a reviewer-controlled registry. Current Quay artifacts require authorized access. Record successful pull/build, exact digest, install and cleanup without contributor-specific cluster access. | Release maintainer + reviewer | Reproducible recipient install; inaccessible mandatory resources block later publication |
@@ -60,3 +60,7 @@ The user-requested delivery is a GitHub QuickStart. These items are recorded for
 ## Suggested review outcome to record
 
 Record **accept as Level 1 WIP**, **request changes**, or **defer**, with the reviewer/date and the disposition of R1–R7. Identify accepted open items and their owners explicitly. Do not mark factual accuracy, supported hardware, model quality or catalog publication as proven by citation coverage or by this checklist.
+
+## Customization and quality follow-up
+
+The [approved-content walkthrough](customization.md), [audience examples](audience-guidance.md), expanded [before/after exercise](learner-guide.md) and [recommendation rubric](recommendation-review.md) are implemented. Current source passes 56 tests and Helm checks. These additions do not close independent installation, maintenance ownership or expert recommendation review. The R3 fixed cases are reviewer exercises, not a claim that every model passes them.

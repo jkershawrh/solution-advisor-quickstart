@@ -1,0 +1,9 @@
+# Red Hat AI Inference 3.5.0 / Qwen3-14B BF16 qualification settings.
+# Build the current agent source: rc.3 does not implement thinkingMode.
+# Set your endpoint, served model name, existing Secret and image digests separately.
+# This file configures the CLIENT; it does not install the 64-core/96-GiB model server.
+model:
+  maxOutputTokens: 768
+  timeoutSeconds: 180
+  legacyMaxTokens: false
+  thinkingMode: disabled
