@@ -1,0 +1,23 @@
+# Keep local credentials, caches and review artifacts out of build contexts.
+.env
+.env.*
+.git
+.venv
+__pycache__
+**/__pycache__
+*.pyc
+**/*.pyc
+.pytest_cache
+.kube
+*kubeconfig*
+.aws
+.ssh
+.docker
+.config
+*.pem
+*.key
+auth.json
+*.log
+reports
+artifacts
+exports

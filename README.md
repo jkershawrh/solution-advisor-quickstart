@@ -230,6 +230,10 @@ Changing a review-status string does not enable recommendation generation.
 For a complete record example and schema checks, see [catalog customization](docs/customization.md).
 For ordinary local experiments, its container/Helm release section is optional.
 Keep `.env`, credentials, restricted documents and customer data out of Git.
+Use ignored `reports/`, `exports/` or `artifacts/` directories for local outputs.
+Reports can contain the original request and tool results; review and sanitize any
+evidence before deliberately adding it under `docs/validation/`. Container contexts
+also exclude common local credentials and generated artifacts.
 
 ## Use Claude Code or Codex
 

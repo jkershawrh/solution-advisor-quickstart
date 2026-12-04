@@ -8,3 +8,21 @@ __pycache__/
 .kube/
 *kubeconfig*
 .DS_Store
+
+# Local credentials and workstation state
+.aws/
+.ssh/
+.docker/
+.config/containers/
+auth.json
+.netrc
+*.pem
+*.key
+
+# Local reports and exports (reviewed evidence belongs in docs/validation/)
+/artifacts/
+/reports/
+/exports/
+*.log
+.coverage
+htmlcov/
