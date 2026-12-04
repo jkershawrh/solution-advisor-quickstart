@@ -15,7 +15,7 @@ from mcp.server.fastmcp import FastMCP
 from starlette.responses import JSONResponse
 from jsonschema import validate, ValidationError
 
-CATALOG_VERSION = "2026-12-03.1"
+CATALOG_VERSION = "2026-12-04.1"
 from typing import Optional
 
 
@@ -128,7 +128,7 @@ def _execute_tool(tool_name: str, arguments: dict) -> dict[str, Any]:
 
         if detail_level == "summary":
             capabilities = [
-                {key: c[key] for key in ("id", "name", "description", "when_to_use", "sources", "evidence_status")}
+                {key: c[key] for key in ("id", "name", "description", "when_to_use", "sources", "evidence_status", "excluded_hosts") if key in c}
                 for c in capabilities
             ]
 

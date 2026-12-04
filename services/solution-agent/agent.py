@@ -104,6 +104,7 @@ async def advise(req: models.AdviseRequest):
         selection=result["selection"],
         catalog_version=result["catalog_version"],
         grounding=result["grounding"],
+        evidence_check=result.get("evidence_check", {}),
     )
 
 

@@ -64,3 +64,7 @@ Record **accept as Level 1 WIP**, **request changes**, or **defer**, with the re
 ## Customization and quality follow-up
 
 The [approved-content walkthrough](customization.md), [audience examples](audience-guidance.md), expanded [before/after exercise](learner-guide.md) and [recommendation rubric](recommendation-review.md) are implemented. Current source passes 73 tests and Helm checks. These additions do not close independent installation, maintenance ownership or expert recommendation review. The R3 fixed cases are now reproducible through an opt-in harness. Baseline live failures are retained; product-expert acceptance remains open.
+
+## Current source evidence gate
+
+Production drafting is now withheld: one extraction call plus deterministic discovery. Structured hosting exclusions and unresolved topology are exposed in the API/UI. This mitigates free-form proposal risks by narrowing behavior, not by certifying model accuracy. rc.5 remains historical; current source needs new immutable images and recipient qualification. R3 remains open for scoped product evidence and any future constrained synthesis. See [evidence gate](evidence-gate.md).

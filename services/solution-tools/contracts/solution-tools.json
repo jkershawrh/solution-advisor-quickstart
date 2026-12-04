@@ -212,6 +212,27 @@
                     "product_capability_reference",
                     "illustrative_pattern"
                   ]
+                },
+                "excluded_hosts": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "component",
+                      "host"
+                    ],
+                    "properties": {
+                      "component": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "host": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "additionalProperties": false
+                  }
                 }
               }
             }
@@ -275,7 +296,8 @@
               "intel_hardware",
               "highlights",
               "sources",
-              "evidence_status"
+              "evidence_status",
+              "topology"
             ],
             "properties": {
               "name": {
@@ -354,6 +376,27 @@
                   "product_capability_reference",
                   "illustrative_pattern"
                 ]
+              },
+              "topology": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "component",
+                    "host"
+                  ],
+                  "properties": {
+                    "component": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "host": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "additionalProperties": false
+                }
               }
             }
           },

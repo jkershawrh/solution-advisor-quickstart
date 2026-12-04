@@ -1,0 +1,49 @@
+# Evidence-first discovery
+
+The business outcome is clearer discovery, without invented architecture assurances.
+Current source uses **one model call** to extract requirements, retrieves catalog
+records through MCP, then produces a deterministic discovery summary. It does not
+currently generate architecture proposals, even when no known exclusion matches.
+This conservative first increment replaces the production drafting call; historical
+rc.5 images and two-call validation results do not describe this new behavior.
+
+## What is checked
+
+Architecture `topology` contains `{component, host}` pairs. Platform `excluded_hosts`
+contains prohibited pairs. Exact matches produce `blocked` and both record IDs.
+OpenShift AI Self-Managed hosted on MicroShift matches the checked-in exclusion;
+a separate edge application on MicroShift does not. Missing topology or an
+`unresolved` host remains unknown. Absence of a matching exclusion is not approval.
+Catalog version: `2026-12-04.1`. Validate edits against the MCP output schemas.
+
+`evidence_check` separates `customer_requirements`, empty `measurements`, known
+`conflicts`, and `topology_unresolved`. Every response remains `needs_review` or
+`blocked`, with `response_kind: discovery_summary`. Extracted requirements are
+unverified customer text, not capabilities; compare them to the original request,
+particularly negation and qualifications. No latency, savings, compliance or
+hardware sizing claims are produced by the summary.
+
+## Demonstrate the story
+
+1. Submit a fictional retail request with a 10ms target and batch as an option.
+2. Inspect extracted requirements and catalog tool results.
+3. Show that 10ms is not a measured capability or a promise.
+4. Show the topology decision and discovery questions that remain unresolved.
+5. In isolated tests, change the hosting pair to MicroShift: the exclusion names
+   the two conflicting records rather than proposing a different topology.
+
+The UI renders source records separately for inspection, not as approved claims.
+Dependency failures remain errors; the fallback does not conceal an unavailable
+model or catalog. No additional judge-model call is used.
+
+## Remaining work
+
+Scoped product review, provenance/expiry checks, a complete qualified topology and
+constrained, claim-level synthesis are still needed before enabling recommendations.
+Do not change a review-status string to bypass this gate; there is no approval
+switch. R3 expert acceptance remains open. The historical prompt-review harness
+explicitly calls `experimental_generate_brief`, outside the production path, to
+retain reproducible adverse samples. Its citation passes are not gate passes.
+
+Rebuild all three images for this source revision. Existing published image locks
+remain historical; this change is not yet an immutable, live-qualified release.

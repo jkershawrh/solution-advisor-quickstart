@@ -1,5 +1,7 @@
 # Choose a role for the discovery conversation
 
+> Current source uses the [evidence-first discovery gate](evidence-gate.md). Production responses are deterministic discovery summaries, not model-generated proposals. Drafting prompts and historical two-call reviews below apply to the experimental generator only.
+
 Use the [learner exercise](learner-guide.md) to turn a business request into an illustrative Red Hat + Intel brief for human review. Role names below describe the work, not organizational titles. SSA and SAA are not expanded here; confirm local title meanings with the facilitator.
 
 | Role and Helm overlay | Decision supported | What to look for in the brief | Follow-up outside the demo |

@@ -1,5 +1,7 @@
 # Recommendation review
 
+> Current source uses the [evidence-first discovery gate](evidence-gate.md). Production responses are deterministic discovery summaries, not model-generated proposals. Drafting prompts and historical two-call reviews below apply to the experimental generator only.
+
 Status: **baseline and hardened live runs collected; expert acceptance remains open**. The fixed
 cases below are reviewer exercises. Actual outputs are retained separately in
 [baseline evidence](validation/2026-12-03/recommendation-baseline.json); these are

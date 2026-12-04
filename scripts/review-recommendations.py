@@ -64,7 +64,7 @@ async def collect(graph, selected, output, model_revision):
         row={'id':case['id'],'synthetic_evidence':True,'input':copy.deepcopy(state),'semantic_review':'pending'}
         try:
             state.update(await graph.understand_requirements(state))
-            result=await graph.generate_brief(state)
+            result=await graph.experimental_generate_brief(state)
             row.update({'execution':'completed','requirements':state['requirements'],
                         'brief':result['brief'],'citation_check':result['grounding'],
                         'inference_log':result['inference_log']})

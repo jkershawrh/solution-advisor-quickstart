@@ -18,7 +18,9 @@ with urllib.request.urlopen(request, timeout=args.timeout) as response:
     result = json.load(response)
 logs = result['inference_log']
 assert result['brief'].strip()
-assert len([x for x in logs if x.get('model')]) == 2
+assert len([x for x in logs if x.get('model')]) == 1
+assert result['evidence_check']['response_kind'] == 'discovery_summary'
+assert result['evidence_check']['status'] in ('blocked', 'needs_review')
 assert {x['tool'] for x in logs if x.get('tool')} == {'intel_hardware_lookup', 'openshift_capabilities', 'reference_architectures'}
 assert all(x.get('result') for x in logs if x.get('tool'))
 assert not any(x.get('error') for x in logs)

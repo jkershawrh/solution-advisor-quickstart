@@ -1,5 +1,5 @@
 {
-  "catalog_version": "2026-12-03.1",
+  "catalog_version": "2026-12-04.1",
   "architectures": {
     "retail": {
       "id": "pattern-retail-v1",
@@ -44,6 +44,12 @@
       "limitations": [
         "No validated sizing, savings, compliance or performance claims",
         "Deployment topology and scale require workload discovery"
+      ],
+      "topology": [
+        {
+          "component": "openshift-ai-self-managed",
+          "host": "unresolved"
+        }
       ]
     },
     "financial_services": {
@@ -89,6 +95,12 @@
       "limitations": [
         "No validated sizing, savings, compliance or performance claims",
         "Deployment topology and scale require workload discovery"
+      ],
+      "topology": [
+        {
+          "component": "openshift-ai-self-managed",
+          "host": "unresolved"
+        }
       ]
     },
     "manufacturing": {
@@ -134,6 +146,12 @@
       "limitations": [
         "No validated sizing, savings, compliance or performance claims",
         "Deployment topology and scale require workload discovery"
+      ],
+      "topology": [
+        {
+          "component": "openshift-ai-self-managed",
+          "host": "unresolved"
+        }
       ]
     },
     "healthcare": {
@@ -179,6 +197,12 @@
       "limitations": [
         "No validated sizing, savings, compliance or performance claims",
         "Deployment topology and scale require workload discovery"
+      ],
+      "topology": [
+        {
+          "component": "openshift-ai-self-managed",
+          "host": "unresolved"
+        }
       ]
     },
     "telco": {
@@ -224,6 +248,12 @@
       "limitations": [
         "No validated sizing, savings, compliance or performance claims",
         "Deployment topology and scale require workload discovery"
+      ],
+      "topology": [
+        {
+          "component": "openshift-ai-self-managed",
+          "host": "unresolved"
+        }
       ]
     }
   }

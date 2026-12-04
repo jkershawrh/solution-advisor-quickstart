@@ -38,7 +38,7 @@ details pre{background:#F5F5F5;padding:10px;border-radius:4px;margin-top:6px;fon
   <div class="brand"><span>Red Hat</span> + Intel Solution Architect</div>
 </header>
 <section style="padding:12px 24px;background:white">
-<p>Draft an architecture brief from a fictional business request. AI-generated recommendations require verification; catalog patterns are illustrative.</p>
+<p>Turn a fictional business request into discovery questions and inspect catalog evidence. Architecture recommendations remain withheld pending qualification.</p>
 <label for="industry">Industry</label>
 <select id="industry"><option value="">Detect from request</option><option value="retail">Retail</option><option value="manufacturing">Manufacturing</option><option value="financial_services">Financial services</option><option value="healthcare">Healthcare</option><option value="telco">Telecommunications</option></select>
 <label for="scale">Scale context (not sizing)</label>
@@ -118,7 +118,8 @@ async function send() {
     if (!res.ok) throw new Error('HTTP ' + res.status + ': ' + (await res.text()));
     const data = await res.json();
     const brief = data.brief || data.recommendation || data.response || JSON.stringify(data, null, 2);
-    let html = '<p><strong>AI-generated draft — verify before use</strong></p><div>' + esc(brief).replace(/\n/g, '<br>') + '</div>';
+    let html = '<p><strong>Discovery summary — architecture decision pending</strong></p><div>' + esc(brief).replace(/\n/g, '<br>') + '</div>';
+    html += '<details open><summary>Evidence checks and customer requirements</summary><pre>' + esc(JSON.stringify(data.evidence_check, null, 2)) + '</pre></details>';
     html += '<details open><summary>Why this pattern?</summary><pre>' + esc(JSON.stringify(data.selection, null, 2)) + '</pre></details>';
     html += '<details open><summary>Citation coverage</summary><pre>' + esc(JSON.stringify(data.grounding, null, 2)) + '</pre></details>';
     html += '<p>Catalog version: ' + esc(data.catalog_version) + '</p>';

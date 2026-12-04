@@ -34,7 +34,7 @@ def test_capture_preserves_failures_without_sensitive_error_text(tmp_path):
         return {'brief':'unsupported but cited','grounding':{'status':'citation_check_passed'},'inference_log':[]}
     graph=SimpleNamespace(ADVISOR_MODEL='test',MODEL_THINKING_MODE='disabled',BRIEF_MAX_TOKENS=768,
         MODEL_TIMEOUT_SECONDS=180,MODEL_LEGACY_MAX_TOKENS=False,_get_advisor_prompt=lambda:'review',
-        understand_requirements=extract,generate_brief=draft)
+        understand_requirements=extract,experimental_generate_brief=draft)
     path=tmp_path/'report.json'
     result=asyncio.run(harness.collect(graph,harness.cases()[:2],path,'revision'))
     assert result==2

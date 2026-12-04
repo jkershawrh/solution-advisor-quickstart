@@ -86,9 +86,10 @@ def test_complete_workflow_preserves_catalog_evidence(monkeypatch):
         workflow = await graph.build_graph()
         return await workflow.ainvoke({"query":"retail inventory records with privacy controls", "industry":"retail", "scale":None, "inference_log":[]})
     result=asyncio.run(run())
-    assert len(calls)==2
+    assert len(calls)==1
+    assert result["evidence_check"]["response_kind"] == "discovery_summary"
     assert result["selection"]["scale"] is None
-    assert result["catalog_version"] == "2026-12-03.1"
+    assert result["catalog_version"] == "2026-12-04.1"
     assert {x["arguments"]["capability_area"] for x in result["inference_log"] if x.get("tool")=="openshift_capabilities"} == {"ai_ml","storage","security"}
     assert all(x.get("result") for x in result["inference_log"] if x.get("tool"))
 

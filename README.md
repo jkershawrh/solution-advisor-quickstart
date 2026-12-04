@@ -140,7 +140,7 @@ curl --fail --max-time 300 "$APP_URL/api/v1/advise" \
   -o /tmp/advisor-proof.json
 ```
 
-Open `$APP_URL`, inspect **Why this pattern?**, tool arguments/results, source references and the two inference records. Follow the [guided journey](docs/learner-guide.md) for completion checks. Readiness alone does not prove model access.
+Open `$APP_URL`, inspect **Why this pattern?**, tool arguments/results, source references and the requirement-extraction inference record and deterministic evidence check. Follow the [guided journey](docs/learner-guide.md) for completion checks. Readiness alone does not prove model access.
 
 ### Delete
 
@@ -183,3 +183,7 @@ Development owner: `jkershawrh`. The [reviewer checklist](docs/reviewer-checklis
 - **Use case:** Architecture advisory, productivity
 - **Partner:** Intel
 - **Status:** work-in-progress
+
+## Evidence-first discovery update
+
+Current source uses one AI call to extract customer requirements, then reads MCP catalogs and applies explicit component/host exclusions. It returns a deterministic discovery summary rather than an unqualified architecture recommendation. All shipped patterns still need topology and product-version review. See [evidence gate](docs/evidence-gate.md). Published rc.5 images predate this change; build current source to test it.

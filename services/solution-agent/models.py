@@ -51,3 +51,4 @@ class AdviseResponse(BaseModel):
     selection: dict
     catalog_version: str
     grounding: dict
+    evidence_check: dict = Field(default_factory=dict)

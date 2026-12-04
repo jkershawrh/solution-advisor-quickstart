@@ -1,5 +1,5 @@
 {
-  "catalog_version": "2026-12-03.1",
+  "catalog_version": "2026-12-04.1",
   "capabilities": {
     "ai_ml": [
       {
@@ -20,6 +20,12 @@
             "url": "https://access.redhat.com/kb/rhoai-supported-configs",
             "scope": "Reviewed 2026-12-03: excludes MicroShift as an OpenShift AI host; version-specific deployment qualification still required",
             "review_status": "product_version_review_required"
+          }
+        ],
+        "excluded_hosts": [
+          {
+            "component": "openshift-ai-self-managed",
+            "host": "microshift"
           }
         ]
       }

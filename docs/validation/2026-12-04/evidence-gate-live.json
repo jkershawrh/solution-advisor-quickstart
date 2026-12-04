@@ -1,0 +1,57 @@
+{
+  "scope": "Local source agent and real MCP server using an existing qualified Red Hat AI CPU endpoint; not a new OpenShift install or immutable image validation.",
+  "workflow_checks": "passed",
+  "elapsed_seconds": 12.02,
+  "model_calls": 1,
+  "brief": "Discovery summary \u2014 architecture decision pending\nNo architecture recommendation has been generated. Customer requirements remain unverified; no performance or savings measurements are available.\nThe catalog does not yet specify a complete deployment topology. Confirm where each component will run.\nNext discovery questions:\n- What response time, throughput and budget must be validated?\n- Is interactive response required, or is batch processing acceptable?\n- Where may data be stored, who may access it, and which controls must be verified?\n- Which product versions, model and hardware will be qualified?\nCatalog records inspected (not evidence of an approved design): intel-xeon6, platform-ai_ml, platform-edge, platform-security, platform-storage, pattern-retail-v1",
+  "evidence_check": {
+    "policy_version": "evidence-discovery-v1",
+    "status": "needs_review",
+    "response_kind": "discovery_summary",
+    "conflicts": [],
+    "topology_unresolved": true,
+    "record_ids": [
+      "intel-xeon6",
+      "platform-ai_ml",
+      "platform-edge",
+      "platform-security",
+      "platform-storage",
+      "pattern-retail-v1"
+    ],
+    "customer_requirements": {
+      "workload_type": "not specified",
+      "throughput_needed": "not specified",
+      "latency_requirements": "not specified",
+      "budget_range": "not specified",
+      "current_stack": "not specified",
+      "constraints": [
+        "approved records",
+        "privacy controls"
+      ]
+    },
+    "requirements_status": "Customer text extracted by AI; confirm against original request. Not measured capabilities.",
+    "measurements": [],
+    "limitations": [
+      "Only exact structured host exclusions are checked; absence of a conflict is not proof of support.",
+      "Product versions, topology and workload fit require review. No sizing, savings or compliance approval."
+    ]
+  },
+  "citation_check": {
+    "status": "citation_check_passed",
+    "cited_ids": [
+      "intel-xeon6",
+      "pattern-retail-v1",
+      "platform-ai_ml",
+      "platform-edge",
+      "platform-security",
+      "platform-storage"
+    ],
+    "uncited_ids": [],
+    "unknown_ids": [],
+    "unknown_urls": [],
+    "limitation": "Checks citation coverage only; does not establish factual correctness, suitability, sizing, or product support. Does not check claim-source agreement, missing requirements, unsupported assurances, or conflicting evidence; semantic review is still required."
+  },
+  "catalog_version": "2026-12-04.1",
+  "tests_passed": 80,
+  "limitation": "One live workflow sample. Stable reason_codes added after this run were unit-tested only; runtime behavior is discovery-only. No semantic approval or benchmark claim."
+}

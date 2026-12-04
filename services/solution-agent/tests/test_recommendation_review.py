@@ -58,7 +58,7 @@ def test_cited_scripted_drafts_are_returned_without_semantic_approval(monkeypatc
             return SimpleNamespace(content=brief)
 
     monkeypatch.setattr(graph, "_get_llm", lambda **kwargs: Model())
-    result = asyncio.run(graph.generate_brief(review_state))
+    result = asyncio.run(graph.experimental_generate_brief(review_state))
     assert result["brief"] == brief  # No hidden semantic rejection or rewrite.
     assert result["grounding"] == evaluate_citations(brief, review_state)
     assert result["grounding"]["status"] == "citation_check_passed"
@@ -77,7 +77,7 @@ def test_generation_delivers_review_instructions_and_conflicting_evidence(monkey
 
     monkeypatch.setattr(graph, "_get_llm", lambda **kwargs: Model())
     monkeypatch.setattr(graph, "_get_advisor_prompt", lambda: "Custom reviewer role.")
-    asyncio.run(graph.generate_brief(review_state))
+    asyncio.run(graph.experimental_generate_brief(review_state))
     system = seen[0].content
     assert system.startswith("Custom reviewer role.\n")
     # Instruction-delivery assertions, not claims of LLM obedience.

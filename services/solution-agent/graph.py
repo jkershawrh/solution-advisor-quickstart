@@ -17,6 +17,7 @@ import asyncio
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 from grounding import evaluate_citations
+from evidence_gate import assess_evidence, discovery_summary
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
 from langgraph.graph import END, StateGraph
@@ -51,6 +52,7 @@ class SolutionState(TypedDict):
     selection: dict
     catalog_version: str
     grounding: dict
+    evidence_check: dict
     requirements: Optional[dict]
     hardware_options: list
     platform_capabilities: list
@@ -278,7 +280,7 @@ def _token_usage(response) -> dict:
     return {key: usage[key] for key in ("input_tokens", "output_tokens") if usage.get(key) is not None}
 
 
-async def generate_brief(state: SolutionState) -> dict:
+async def experimental_generate_brief(state: SolutionState) -> dict:
     """Node 5: LLM synthesizes all tool results into a solution brief."""
     records = state.get("hardware_options", []) + state.get("platform_capabilities", []) + [state.get("architecture", {})]
     compact_json = lambda value: json.dumps(value, ensure_ascii=False, separators=(",", ":"))
@@ -317,6 +319,17 @@ async def generate_brief(state: SolutionState) -> dict:
             **({"error": error} if "error" in locals() else {}),
         }],
     }
+
+async def generate_brief(state: SolutionState) -> dict:
+    """Production path: deterministic discovery until evidence is qualified."""
+    report = assess_evidence(state)
+    brief = discovery_summary(report)
+    return {"brief": brief, "evidence_check": report,
+            "grounding": evaluate_citations(brief, state),
+            "messages": [AIMessage(content=brief)],
+            "inference_log": state.get("inference_log", []) + [{
+                "node": "evidence_gate", "latency_ms": 0, "result": report}]}
+
 
 async def build_graph():
     """Build and compile the solution architect StateGraph."""

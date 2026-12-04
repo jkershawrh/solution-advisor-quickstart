@@ -46,7 +46,7 @@ def test_cpu_draft_has_bounded_completion_and_retains_citations(monkeypatch):
         return Model()
     monkeypatch.setattr(graph,'_get_llm',model)
     monkeypatch.setattr(graph,'BRIEF_MAX_TOKENS',768)
-    result = asyncio.run(graph.generate_brief(state))
+    result = asyncio.run(graph.experimental_generate_brief(state))
     assert seen['max_tokens'] == 768
     assert result['grounding']['status'] == 'citation_check_passed'
     entry = InferenceLogEntry(**result['inference_log'][0])

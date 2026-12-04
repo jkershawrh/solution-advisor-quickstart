@@ -1,5 +1,7 @@
 # Bring an approved document into the Red Hat + Intel catalog
 
+> Current source uses the [evidence-first discovery gate](evidence-gate.md). Production responses are deterministic discovery summaries, not model-generated proposals. Drafting prompts and historical two-call reviews below apply to the experimental generator only.
+
 Use this walkthrough to turn a permission-cleared product document into a small, source-linked JSON record that the Solution Advisor can return through its existing MCP tools. The result is a reviewed catalog release, not a document upload, RAG index, or automatic ingestion pipeline. Source URLs are references: the tools do not fetch or search their contents.
 
 The current implementation is defined by [the tool contracts](../services/solution-tools/contracts/solution-tools.json), [the catalog server](../services/solution-tools/server.py), and [the selection policy](catalog-policy.md). You need Python with `requirements-dev.txt` installed and Helm for local checks; Podman, registry push access, and authorized OpenShift namespace access are needed only for release steps. Run commands from the repository root.

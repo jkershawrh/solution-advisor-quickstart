@@ -45,5 +45,5 @@ def test_citation_contract_uses_only_observed_record_ids(monkeypatch):
             assert "Do not generate URLs" in messages[0].content
             return SimpleNamespace(content="Draft. Evidence used: intel-xeon6, pattern-retail-v1",response_metadata={"finish_reason":"stop"})
     monkeypatch.setattr(graph,"_get_llm",lambda **kw:Model())
-    result=asyncio.run(graph.generate_brief({**STATE,"query":"retail inventory","inference_log":[]}))
+    result=asyncio.run(graph.experimental_generate_brief({**STATE,"query":"retail inventory","inference_log":[]}))
     assert result["grounding"]["status"]=="citation_check_passed"

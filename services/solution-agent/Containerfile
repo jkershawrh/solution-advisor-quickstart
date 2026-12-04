@@ -12,7 +12,7 @@ COPY --from=builder /opt/runtime /opt/runtime
 ENV PYTHONPATH=/opt/runtime/lib/python3.12/site-packages:/opt/runtime/lib64/python3.12/site-packages PYTHONDONTWRITEBYTECODE=1
 RUN python3.12 -c "import fastapi, mcp, pydantic_core"
 WORKDIR /app
-COPY models.py prompts.py graph.py grounding.py agent.py ./
+COPY models.py prompts.py graph.py grounding.py evidence_gate.py agent.py ./
 USER 1001
 EXPOSE 8082
 ENTRYPOINT ["python3.12", "agent.py"]
