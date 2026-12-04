@@ -1,0 +1,6 @@
+# Evidence-first discovery candidate; runtime source 83ae9e47861c0db2169f354d3be00787ed02d338.
+# Local packaged checks passed; independent OpenShift installation remains pending.
+images:
+  agent: "quay.io/rh-ee-jkershaw/solution-advisor-agent@sha256:53e4861536830a4af19a14b0c177ef9da2657f76ca8140bdd61e244d9849c60d"
+  tools: "quay.io/rh-ee-jkershaw/solution-advisor-tools@sha256:b206447bf6acdc5c6e38e17fbe56f30bd2cc238e01ba31ba7a5c3fe74b90eea4"
+  ui: "quay.io/rh-ee-jkershaw/solution-advisor-ui@sha256:3a9adaaae20fcb1245aa4232d10c28531c268b4a8dade9439fc667306987e89c"

@@ -12,8 +12,8 @@ A retail solution architect uses a fictional inventory-assistant request to crea
 | Business problem, installation and cleanup | [README](../README.md) |
 | Guided exercise and business outcome | [Learner guide](learner-guide.md) |
 | Current engineering status and historical boundaries | [Readiness](quickstart-readiness.md) |
-| Tested runtime source | Current rc.5 source retains explicit thinking-mode configuration and hardens the customer-data boundary; see serving audit and prompt-hardening validation. Commit `e0d708d8a105742a7f7172b567f6eadc4d03f62f` describes historical rc.3 only |
-| Immutable candidate and CPU configuration | [rc.5 image lock](../releases/0.1.0-rc.5-images.yaml), [Red Hat CPU example](../releases/rhai-cpu-example.yaml), [configuration guide](model-configuration.md) |
+| Tested runtime source | rc.6 source 83ae9e4 uses one extraction call and deterministic discovery; see evidence-gate validation. Earlier two-call serving audits are historical. Commit `e0d708d8a105742a7f7172b567f6eadc4d03f62f` describes historical rc.3 only |
+| Immutable candidate and CPU configuration | [rc.6 image lock](../releases/0.1.0-rc.6-images.yaml), [Red Hat CPU example](../releases/rhai-cpu-example.yaml), [configuration guide](model-configuration.md) |
 | Evidence | [CPU validation](validation/2026-12-03/cpu-validation.json), [validation history](validation/2026-12-03/README.md) |
 | License and disclosure | [LICENSE](../LICENSE), [NOTICE](../NOTICE), [provenance](provenance.md), [disclosure review](disclosure-review.md) |
 | Security and product limits | [Security review](security-review.md), [compatibility review](product-compatibility.md) |
@@ -67,4 +67,4 @@ The [approved-content walkthrough](customization.md), [audience examples](audien
 
 ## Current source evidence gate
 
-Production drafting is now withheld: one extraction call plus deterministic discovery. Structured hosting exclusions and unresolved topology are exposed in the API/UI. This mitigates free-form proposal risks by narrowing behavior, not by certifying model accuracy. rc.5 remains historical; current source needs new immutable images and recipient qualification. R3 remains open for scoped product evidence and any future constrained synthesis. See [evidence gate](evidence-gate.md).
+Production drafting is now withheld: one extraction call plus deterministic discovery. Structured hosting exclusions and unresolved topology are exposed in the API/UI. This mitigates free-form proposal risks by narrowing behavior, not by certifying model accuracy. rc.5 remains historical; rc.6 images are published with local packaged gate checks and clean HIGH/CRITICAL scans. Recipient installation and qualification remain pending. R3 remains open for scoped product evidence and any future constrained synthesis. See [evidence gate](evidence-gate.md).

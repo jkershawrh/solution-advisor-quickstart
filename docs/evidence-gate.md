@@ -45,5 +45,7 @@ switch. R3 expert acceptance remains open. The historical prompt-review harness
 explicitly calls `experimental_generate_brief`, outside the production path, to
 retain reproducible adverse samples. Its citation passes are not gate passes.
 
-Rebuild all three images for this source revision. Existing published image locks
-remain historical; this change is not yet an immutable, live-qualified release.
+The [rc.6 image lock](../releases/0.1.0-rc.6-images.yaml) packages this behavior.
+[Packaged checks](validation/2026-12-04/rc6-images.json) passed using real MCP and
+synthetic requirements, with no model inference. Separate source-level live CPU
+evidence is retained. Independent rc.6 OpenShift installation remains pending.

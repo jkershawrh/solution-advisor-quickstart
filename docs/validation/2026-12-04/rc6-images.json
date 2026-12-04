@@ -1,0 +1,30 @@
+{
+  "candidate": "0.1.0-rc.6",
+  "runtime_source": "83ae9e47861c0db2169f354d3be00787ed02d338",
+  "platform": "linux/amd64",
+  "images": {
+    "agent": "quay.io/rh-ee-jkershaw/solution-advisor-agent@sha256:53e4861536830a4af19a14b0c177ef9da2657f76ca8140bdd61e244d9849c60d",
+    "tools": "quay.io/rh-ee-jkershaw/solution-advisor-tools@sha256:b206447bf6acdc5c6e38e17fbe56f30bd2cc238e01ba31ba7a5c3fe74b90eea4",
+    "ui": "quay.io/rh-ee-jkershaw/solution-advisor-ui@sha256:3a9adaaae20fcb1245aa4232d10c28531c268b4a8dade9439fc667306987e89c"
+  },
+  "tests_passed": 80,
+  "helm_lint": "passed",
+  "non_root_uid": "10001:0",
+  "packaged_checks": [
+    "UI HTTP",
+    "MCP discovery and calls through nginx",
+    "discovery summary from real MCP and synthetic requirements",
+    "explicit prohibited hosting blocks with both record IDs",
+    "422 ambiguity",
+    "502 absent model configuration"
+  ],
+  "high_critical_findings": {
+    "agent": 0,
+    "tools": 0,
+    "ui": 0
+  },
+  "live_model_in_packaged_test": false,
+  "source_live_evidence": "evidence-gate-live.json",
+  "independent_openshift_install": "pending",
+  "semantic_acceptance": "pending; production path emits deterministic discovery only"
+}

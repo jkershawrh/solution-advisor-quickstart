@@ -89,7 +89,7 @@ Have your administrator provision a namespace-local Secret with an `api-key` fie
 
 ### Installation
 
-The current UBI 10 candidate images are pinned in `releases/0.1.0-rc.5-images.yaml`. The updated agent supports the [Red Hat AI CPU profile](releases/rhai-cpu-example.yaml); rc.3 predates that option. Add that values file to Helm instead of image overrides only when qualifying this candidate on a compatible host. Local scans and OpenShift/live-model workflow tests pass for the documented configuration; this does not certify the external serving runtime or other model choices. Historical rc.1 images have unresolved vulnerabilities and should not be used for new deployments. Quay repositories are private: configure an authorized pull Secret through `imagePullSecrets`, or build into your own registry using `scripts/build-images.sh`.
+The current UBI 10 candidate images are pinned in `releases/0.1.0-rc.6-images.yaml`. The updated agent supports the [Red Hat AI CPU profile](releases/rhai-cpu-example.yaml); rc.3 predates that option. Add that values file to Helm instead of image overrides only when qualifying this candidate on a compatible host. rc.6 passed local non-root container checks and scans; its source passed the one-call live CPU/MCP workflow. Earlier OpenShift deployment evidence applies to earlier releases; independent rc.6 OpenShift installation remains pending. This does not certify the external serving runtime or other model choices. Historical rc.1 images have unresolved vulnerabilities and should not be used for new deployments. Quay repositories are private: configure an authorized pull Secret through `imagePullSecrets`, or build into your own registry using `scripts/build-images.sh`.
 
 
 Build and push the three images to a registry you control. For an x86 OpenShift target:
@@ -186,4 +186,4 @@ Development owner: `jkershawrh`. The [reviewer checklist](docs/reviewer-checklis
 
 ## Evidence-first discovery update
 
-Current source uses one AI call to extract customer requirements, then reads MCP catalogs and applies explicit component/host exclusions. It returns a deterministic discovery summary rather than an unqualified architecture recommendation. All shipped patterns still need topology and product-version review. See [evidence gate](docs/evidence-gate.md). Published rc.5 images predate this change; build current source to test it.
+Current source uses one AI call to extract customer requirements, then reads MCP catalogs and applies explicit component/host exclusions. It returns a deterministic discovery summary rather than an unqualified architecture recommendation. All shipped patterns still need topology and product-version review. See [evidence gate](docs/evidence-gate.md). Use the rc.6 image lock for this discovery behavior; rc.5 predates it.
