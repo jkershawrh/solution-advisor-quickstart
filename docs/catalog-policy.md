@@ -1,24 +1,27 @@
 # Catalog evidence and selection policy
 
-Catalog version: `2026-12-03.1`.
+Catalog version: `2026-12-04.1`. Discovery policy: `evidence-discovery-v2`. Industry selection policy: `industry-pattern-v1`.
 
-## What a source means
+## Sources and selection
 
-Every record has an ID, evidence status and source references. References point to product documentation or overview pages. Their review status is `product_version_review_required`: inclusion is not a claim that the linked documentation validates a complete pattern. Product support and version-specific compatibility still require review.
+Records have stable IDs, evidence status and public source references. Source review status remains `product_version_review_required`; it does not grant architecture approval. Patterns are QuickStart-authored `illustrative_pattern` records. Tools read local JSON, not websites or infrastructure.
 
-The QuickStart authors own the industry patterns. They are explicitly `illustrative_pattern`, not Intel/Red Hat validated reference architectures. This revision removes precise SKU specifications, AMX assumptions, node counts, operator resource sizing, savings percentages and compliance guarantees from the imported catalogs. No live infrastructure is queried by these tools.
+1. Explicit industry selection takes precedence. Otherwise exactly one keyword group must match the original request; ambiguity returns HTTP 422 before inference.
+2. The model extracts requirements but does not select industry, tools, product variants or topology.
+3. Capability lookup always includes AI/ML and adds areas based on keywords in the original request. These are discovery aids, not suitability scoring.
+4. Hardware lookup returns an Intel Xeon 6 family candidate, not a measured serving processor or ranked SKU.
+5. Optional scale is context only; it does not calculate sizing.
 
-## Selection
+## Evidence gate
 
-1. Explicit API/UI industry selection takes precedence.
-2. Otherwise, exactly one industry keyword group must match the original user request. Model-extracted text is not used to invent an industry.
-3. Missing or ambiguous matches return a clarification response before inference.
-4. Optional scale is passed only if the user supplies it. It never implies a computed node count.
-5. AI/ML is always relevant to this advisory use case. Additional capability areas follow explicit keyword rules in the original request. These rules are discovery aids, not an architecture optimizer.
-6. Hardware lookup returns an Intel Xeon family candidate, not a ranked SKU or proof of serving hardware.
+Architecture `topology` lists `{component, host}` pairs. Platform `excluded_hosts` lists prohibited pairs. An exact match returns `blocked` with both record IDs. Missing or `unresolved` hosts remain unknown. Using MicroShift at the edge is distinct from hosting OpenShift AI Self-Managed on MicroShift.
 
-Responses expose selection basis, policy version, catalog version, tool arguments and the actual returned records. The generated brief is instructed to cite record IDs and sources, state unknowns, and avoid unsupported claims. This is provenance visibility, not a guarantee that an LLM follows every instruction. The automated evaluator checks exact record-ID coverage and rejects unknown URL references as review_required; expert claim validation remains a release gate.
+Every production response remains `needs_review` or `blocked`, never approved. Changing a source status to `reviewed` does not enable recommendations. The report has unverified customer requirements, empty measurements, tailored questions and explicitly illustrative pattern context. Catalog content is displayed and exported as context; it is not sent to the production extraction model. Experimental drafting has a different boundary.
 
-## Updates
+The citation checker counts expected record IDs and flags recognized unknown IDs/URLs. It does not verify claim-source agreement or block the response on its own. Read selection, evidence status and citation coverage separately.
 
-Change the catalog version whenever records change. Add source scope and review status. Add a regression case before changing selection rules. Product experts must qualify retained claims against specific documentation versions before publication.
+## Local changes
+
+Edit the JSON and required fields, preserve source scope and exclusions, update all three data-file versions plus `CATALOG_VERSION` in `server.py` and the version assertion in tests, then run `make test` and restart the local launcher. No image build is required. See [customization](customization.md) for contracts and validation commands.
+
+New industries, families or capability areas need contract, selection, UI and test changes. Permission to use source material and factual accuracy remain the content author's responsibility; the app does not enforce source expiry or document rights.

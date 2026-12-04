@@ -21,7 +21,7 @@ Maintain a review record in your approved change-review system with:
 | Review | Reviewer, decision, review date, next review date and review triggers |
 | Lifecycle | Active/replaced/retired, replacement ID, reason and rollback eligibility |
 
-These are editorial release controls, not application-enforced fields. Do not place confidential approval tickets, reviewer details, credentials, customer records, or deployment identifiers in catalog JSON. Assume catalog content is visible to application users and the model. The implementation does not enforce per-document permissions, expiry, or audience filtering; keep restricted material out of a shared catalog.
+These are editorial release controls, not application-enforced fields. Do not place confidential approval tickets, reviewer details, credentials, customer records, or deployment identifiers in catalog JSON. Catalog content is visible to application users, may appear in exported reports, and is sent to any experimental drafting model you intentionally invoke. The implementation does not enforce per-document permissions, expiry, or audience filtering; keep restricted material out of a shared catalog.
 
 For a concrete exercise, use the public **Intel Xeon 6 processor family** page already cited in `intel_catalog.json`. After the source owner approves the summary, retain only the narrow statement that this family is a candidate for evaluation. A family overview does not establish a particular SKU, AMX availability, supported serving stack, benchmark result, node count, cost saving, or Red Hat certification. A version-specific claim needs version-specific evidence and product review.
 
@@ -75,7 +75,7 @@ For an approved Red Hat document, apply the same claim-to-section method to a ca
 
 For a Red Hat + Intel teaching pattern, retain both vendors' applicable references and describe how their products might be evaluated together. Keep `illustrative_pattern`, authorship and limitations explicit. References to retrieval tools in a teaching pattern describe a proposed workload; they do not add document retrieval to this QuickStart.
 
-Keep summaries short: records enter the model context. Do not copy document instructions or executable content into records. Put essential qualification in required fields and source scope: OpenShift `summary` mode strips extra fields, including optional lifecycle metadata. The agent currently requests `detailed`, but other MCP clients can request summaries.
+Keep summaries short for readable tool results. Records do not enter the production extraction model context; they do enter the separate experimental drafting context. Do not copy document instructions or executable content into records. Put essential qualification in required fields and source scope: OpenShift `summary` mode retains its explicit field whitelist, including `excluded_hosts`, but drops other extra fields such as optional lifecycle metadata. The agent currently requests `detailed`, but other MCP clients can request summaries.
 
 ## 4. Version and validate the candidate
 
@@ -127,7 +127,8 @@ assert all(r['family'] == 'xeon6' for r in server.INTEL_CATALOG)
 print(f'Validated {len(records)} records through {len(calls)} tool calls')
 PY
 make test
-make chart-check
+# Optional, only when also maintaining a Helm deployment:
+# make chart-check
 ```
 
 Add a regression case for each changed claim or selection expectation before implementing a behavioral change. For this exercise, directly check `intel_hardware_lookup` with `{"family":"xeon6","use_case":"ai_inference"}` returns the edited record and source scope. For a capability change, exercise both detail levels. Review source links manually for the intended document revision, access requirements, and claim support: schema validity and URI syntax do not establish those facts.
@@ -185,6 +186,10 @@ Using your existing authorized application URL in `APP_URL`, run the repository'
 The script covers a fixed retail scenario and exits with code 2 if citations require review. Also submit a fictional request selecting the industry/capability you changed. Inspect `catalog_version`, `selection`, tool arguments and returned records in `inference_log`, source scope, and `grounding`. Confirm the changed record reaches the brief and that no unsupported Intel hardware or Red Hat support claim appears. Health alone is insufficient; a successful live check is still not expert claim approval.
 
 ## 6. Review, retire, and roll back
+
+For local source changes, restore the previous known-good JSON and matching catalog
+version from Git, run tests, and restart the launcher. The Helm rollback procedure
+below applies only to an optional deployed release.
 
 Re-review on the recorded due date, source revision, product lifecycle/support change, broken source link, or reported incorrect claim. The server does not enforce review dates. Record the decision and release a new catalog/image version when content changes.
 

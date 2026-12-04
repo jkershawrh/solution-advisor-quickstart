@@ -1,3 +1,4 @@
+# Experimental drafting only; this overlay does not change production discovery.
 # Helm values overlay: changes only the advisor drafting prompt.
 # Retains existing model settings; default brief output budget is 768 tokens.
 prompt: |

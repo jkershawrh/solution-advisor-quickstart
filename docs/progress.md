@@ -1,9 +1,7 @@
-# Release-candidate progress
+# Current progress
 
-The UBI 10 rc.3 candidate adds configurable endpoint/model selection, output allowance, model deadlines and an opt-in legacy token parameter. It passes 41 tests, Helm validation, non-root image smoke tests and zero HIGH/CRITICAL findings across all three images.
+The local discovery path is implemented: one requirements-extraction call, read-only MCP catalogs, deterministic evidence checks, tailored questions and a local Markdown handoff. The [README](../README.md) is the primary setup and usage guide.
 
-Two live workflows using the CPU-labeled 3B endpoint passed in 17.48 and 18.05 seconds, including the external OpenShift route and all required citation IDs. Physical serving hardware was not independently verified. The 8B CPU configuration remains unqualified. Larger models and Mac-hosted compatible APIs are configurable, not certified by these tests.
+The latest application review recorded 84 passing tests, successful desktop/mobile rendering and a mobile-controls fix. Model protocol fixtures are synthetic and do not qualify third-party services. Download content was tested; saved-file confirmation in the embedded browser is still unverified.
 
-The temporary validation release and namespace have been deleted. The immutable image lock is `releases/0.1.0-rc.3-images.yaml`; see the model configuration guide and sanitized CPU validation evidence.
-
-The public source is ready for Level 1 community review, with `work-in-progress` status. Remaining decisions include supported Red Hat AI evidence, recommendation review, image access and maintenance/organizational ownership; see [reviewer checklist](reviewer-checklist.md). Later redhat.com publication has separate requirements. Generated wording still requires expert review. This is a self-deployed GitHub QuickStart, not a maintained hosted demo.
+No further formal qualification is required for this local scope. OpenShift/container guidance remains optional. Use current source; rc.6 predates local discovery v2. See [readiness](quickstart-readiness.md) for limits, [handoff](reviewer-checklist.md) for community submission, and [historical progress](history/progress-before-local-first.md) for older results.

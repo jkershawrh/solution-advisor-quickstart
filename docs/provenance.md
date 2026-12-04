@@ -1,6 +1,6 @@
 # Extraction provenance
 
-The application was extracted from the Triforce solution-advisor services on 2026-12-03. Standard MCP transport, grounded requirements and standalone deployment have since been implemented in this repository.
+The application was extracted from the Triforce solution-advisor services on 2026-12-03. Standard MCP transport, filtered requirement extraction and standalone deployment were added here. Current source prioritizes the Python local launcher and deterministic discovery, replacing the earlier production drafting call. Historical deployment and drafting records remain labeled separately.
 
 Only the application and necessary reference catalogs were carried forward. Environment-specific learner credentials, infrastructure configuration and ordering-system integrations are excluded.
 

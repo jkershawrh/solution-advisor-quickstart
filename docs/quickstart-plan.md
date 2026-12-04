@@ -1,40 +1,21 @@
-# QuickStart implementation plan
+# Local QuickStart scope and journey
 
-Current handoff status is maintained in the [reviewer checklist](reviewer-checklist.md); this implementation plan is not an acceptance record.
+## Outcome
 
-## V1 outcome
+Help an architect or technical seller turn a business request into an evidence-backed discovery conversation. Deliver a local Markdown brief with the original request, illustrative catalog workflow, questions about missing information and unresolved decisions. No architecture approval or performance promise is produced.
 
-Deploy a three-service advisor, inspect the evidence behind a draft architecture brief, customize one bounded control, prove the behavior, and clean up only owned resources.
+## Current journey
 
-## Learner journey
+1. Configure your chosen compatible model endpoint in `.env`.
+2. Run `scripts/run-local.py`; no cluster or containers required.
+3. Submit a fictional request and select an industry when needed.
+4. Confirm extracted requirements, inspect actual MCP results and distinguish targets from measurements.
+5. Read tailored discovery questions and the known hosting limitations.
+6. Download the discovery brief. Stop the launcher; your model server remains yours to manage.
+7. For local catalog edits, run tests and restart the launcher, then compare returned records.
 
-1. Frame one fictional retail inventory-assistant request and explicit constraints.
-2. Inspect the architecture: browser, fixed workflow, model endpoint, catalog tools.
-3. Configure an approved endpoint and deploy in an existing OpenShift namespace.
-4. Follow requirements, tool arguments, returned catalog records, and the draft brief.
-5. Change the advisor prompt or a catalog record; compare the same request.
-6. Export evidence, exercise dependency failure, and clean up.
+Implementation and validation status are in [readiness](quickstart-readiness.md). Historical plans are [retained separately](history/quickstart-plan-before-local-first.md); their mandatory cluster and two-call drafting steps are superseded.
 
-## Implementation sequence
+## Optional future work
 
-- Establish contracts for requirements, tool results, status, and evidence provenance.
-- Add failing tests for malformed model output, unavailable tools, missing domain, and prompt customization.
-- Fail closed instead of presenting partial execution as successful advice.
-- Replace default healthcare/medium assumptions with explicit selection or clarification.
-- Select applicable capability areas from validated requirements.
-- Version catalog entries, add citations and review dates, and remove unsupported quantitative claims.
-- Verify MCP SDK initialization, discovery, tool calls and invalid-input behavior.
-- Show source evidence and honest inference status in the UI.
-- Provide standalone deployment configuration, preflight, health checks, and scoped cleanup.
-- Build immutable images for linux/amd64 and pin manifests to digests.
-- Author standalone learner content and versioned reuse instructions.
-
-## Completion gates
-
-Unit/contract tests, tool-client interoperability, end-to-end evidence propagation, model failure and timeout tests, UI review, fresh-namespace install, prompt-change comparison, cleanup verification, secret scan, and immutable-image provenance.
-
-A healthy HTTP response alone is not proof of successful model execution. Catalog claims require cited evidence. Performance observations apply only to the configured endpoint and test case.
-
-## Out of scope for v1
-
-Autonomous deployment, customer sizing approval, multi-agent coordination, live hardware inventory, full TCO modeling, and environment-specific provisioning integrations.
+Additional model-service adapters, a packaged Claude/Codex skill, richer source curation, constrained recommendation synthesis, independent OpenShift deployment and updated images are separate extensions. They are not prerequisites for this local discovery release. User feedback should guide the next change.

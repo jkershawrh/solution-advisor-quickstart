@@ -59,7 +59,7 @@ Have your administrator provision a namespace-local Secret with an `api-key` fie
 
 ### Installation
 
-The current UBI 10 candidate images are pinned in `releases/0.1.0-rc.6-images.yaml`. The updated agent supports the [Red Hat AI CPU profile](../releases/rhai-cpu-example.yaml); rc.3 predates that option. Add that values file to Helm instead of image overrides only when qualifying this candidate on a compatible host. rc.6 passed local non-root container checks and scans; its source passed the one-call live CPU/MCP workflow. Earlier OpenShift deployment evidence applies to earlier releases; independent rc.6 OpenShift installation remains pending. This does not certify the external serving runtime or other model choices. Historical rc.1 images have unresolved vulnerabilities and should not be used for new deployments. Quay repositories are private: configure an authorized pull Secret through `imagePullSecrets`, or build into your own registry using `scripts/build-images.sh`.
+The published UBI 10 rc.6 images are pinned in `releases/0.1.0-rc.6-images.yaml`. They contain discovery v1, not the local launcher, v2 questions/export or later UI fixes. Build current source if those features are needed in a container. The updated agent supports the [Red Hat AI CPU profile](../releases/rhai-cpu-example.yaml); rc.3 predates that option. The image-lock file supplies `images.*` only; the CPU overlay supplies client settings only. They are separate inputs. To use the historical rc.6 artifacts, replace the three image `--set-string` options below with `-f releases/0.1.0-rc.6-images.yaml`. If intentionally using the recorded CPU settings too, add `-f releases/rhai-cpu-example.yaml` and omit conflicting model-token/deadline/legacy overrides. Keep your endpoint, model name and existing Secret explicit. The CPU overlay alone does not select any images. rc.6 passed local non-root container checks and scans; its source passed the one-call live CPU/MCP workflow. Earlier OpenShift deployment evidence applies to earlier releases; independent rc.6 OpenShift installation remains pending. This does not certify the external serving runtime or other model choices. Historical rc.1 images have unresolved vulnerabilities and should not be used for new deployments. Quay repositories are private: configure an authorized pull Secret through `imagePullSecrets`, or build into your own registry using `scripts/build-images.sh`.
 
 
 Build and push the three images to a registry you control. For an x86 OpenShift target:
@@ -75,7 +75,7 @@ for component in agent tools ui; do
 done
 ```
 
-Set endpoint, model name and Secret name to your approved configuration. Endpoint may include `/v1`. Use registry digests for repeatable deployments. Set the output allowance and deadline for your model; the values below are compact defaults. Older compatible servers may require `MODEL_LEGACY_MAX_TOKENS=true` so they honor the requested output allowance; see the [configuration guide](model-configuration.md).
+Set endpoint, model name and Secret name to your approved configuration. Endpoint may include `/v1`. Use registry digests for repeatable deployments. Set the deadline for your model; the values below are compact defaults. `model.maxOutputTokens` affects experimental drafting only, not the production 512-token extraction allowance. Older compatible servers may require `MODEL_LEGACY_MAX_TOKENS=true` so they honor the requested output allowance; see the [configuration guide](model-configuration.md).
 
 ```bash
 export MODEL_ENDPOINT=https://YOUR_ENDPOINT/v1
@@ -97,7 +97,7 @@ helm upgrade --install advisor ./chart --namespace "$PROJECT" \
   --wait --timeout 5m
 ```
 
-For the tested CPU example, use an endpoint exposing `qwen25-3b-cpu`, `MODEL_TIMEOUT_SECONDS=180`, and `MODEL_LEGACY_MAX_TOKENS=true`. The model identifier is provider-specific. Larger models and Mac-hosted compatible APIs are configurable alternatives that require their own validation.
+For the historical rc.3 CPU example (not a required model), the tested endpoint exposed `qwen25-3b-cpu` with `MODEL_TIMEOUT_SECONDS=180` and `MODEL_LEGACY_MAX_TOKENS=true`. The model identifier is provider-specific. Larger models and Mac-hosted compatible APIs are configurable alternatives that require their own validation.
 
 ### Validating the deployment
 

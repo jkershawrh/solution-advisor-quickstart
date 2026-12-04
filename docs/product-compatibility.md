@@ -1,5 +1,7 @@
 # Product compatibility review — 2026-12-03
 
+> Historical serving/container qualification observations from December 3, 2026. These do not describe the current local one-call discovery path and are not local prerequisites. Current setup is in the [README](../README.md); no claim is made that these product support matrices remain current.
+
 This repository is a deploy-it-yourself GitHub QuickStart. It does not depend on a maintained hosted demo. Images are build artifacts; users can build them into their own registry.
 
 ## What the evidence establishes
@@ -12,7 +14,7 @@ This repository is a deploy-it-yourself GitHub QuickStart. It does not depend on
 | UBI runtime | UBI 10 migration candidate, Python 3.12 and vendor nginx | Zero HIGH/CRITICAL in candidate scans; see security review |
 | Intel Xeon 6 | CPU serving pods expose Xeon 6767P and AVX2/AVX-512/AMX | Guest-visible identification is not capacity qualification or a support certification |
 
-## Required deployment choices
+## Historical deployment choices reviewed
 
 Select a currently supported OpenShift release and a matching OpenShift AI release from the [Red Hat supported configurations matrix](https://access.redhat.com/kb/rhoai-supported-configs). Reviewed December 3, 2026: the current 3.4/3.5 matrix starts at OpenShift 4.19.9. Our 4.18.16 application test therefore does **not** establish compatibility with those releases. Older OpenShift AI 2.x releases have a separate linked matrix; do not infer their support status from an older successful test.
 
@@ -50,8 +52,8 @@ The qualification below establishes the selected image release, model provenance
 
 Historical attempt before disabling thinking: the candidate workflow retry reached vLLM (HTTP 200), but requirement extraction was rejected as truncated or filtered under the existing 512-token extraction allowance. The application returned HTTP 502 and produced no brief. That attempt failed qualification. The subsequent explicit thinking-mode profile below supersedes it; this is not a throughput benchmark.
 
-### Qualified client configuration
+### Historical two-call client configuration
 
-The final source uses `thinkingMode: disabled` for Qwen3, leaving extraction at 512 tokens and drafting at 768, with a 180-second per-call deadline. This sends `chat_template_kwargs.enable_thinking=false` per request; the shared server is unchanged. The final local-agent workflow passed all six citation checks in 57.87 seconds. See the [CPU settings overlay](../releases/rhai-cpu-example.yaml) and serving audit for exact configuration and additional run results. This is standalone model/API integration qualification, not an OpenShift AI operator-managed deployment test or vendor certification. The 64-core/96-GiB model deployment is an observed configuration, not a customer sizing recommendation. Customer entitlements, supported host lifecycle and independent installation remain recipient checks.
+The source tested in that historical run used `thinkingMode: disabled` for Qwen3, leaving extraction at 512 tokens and drafting at 768, with a 180-second per-call deadline. This sends `chat_template_kwargs.enable_thinking=false` per request; the shared server is unchanged. The final local-agent workflow passed all six citation checks in 57.87 seconds. See the [CPU settings overlay](../releases/rhai-cpu-example.yaml) and serving audit for exact configuration and additional run results. This is standalone model/API integration qualification, not an OpenShift AI operator-managed deployment test or vendor certification. The 64-core/96-GiB model deployment is an observed configuration, not a customer sizing recommendation. Customer entitlements, supported host lifecycle and independent installation remain recipient checks.
 
 The built linux/amd64 agent repeated the final workflow under UID 10001:0 in 51.77 seconds, with complete citations. R2 technical client qualification is complete for this narrow profile; receiving maintainers still review the evidence. Entitlement, host lifecycle, independent installation and product-expert recommendation review are not inferred from these runs.

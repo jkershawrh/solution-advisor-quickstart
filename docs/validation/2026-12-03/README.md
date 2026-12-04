@@ -1,6 +1,8 @@
+> Historical December 3 evidence for earlier releases and experimental drafting. For current local workflow behavior, use the [README](../../../README.md) and [current readiness](../../quickstart-readiness.md). These records do not impose local deployment or certification requirements.
+
 # Release candidate validation — 2026-12-03
 
-## Current rc.5 prompt-hardening checks
+## Historical rc.5 prompt-hardening checks
 
 See [normal-workflow validation](prompt-hardening-validation.json), the [retained adversarial baseline](recommendation-baseline.json) and [review rubric](../../recommendation-review.md). 73 tests and Helm checks pass; the non-root amd64 container completed the normal workflow with all six citations. All three images scanned with zero HIGH/CRITICAL findings. Prompt changes mitigate a demonstrated unsupported-guarantee failure; semantic review remains mandatory. The [rc.5 image lock](../../../releases/0.1.0-rc.5-images.yaml) pins the changed agent and unchanged tools/UI.
 
@@ -22,7 +24,7 @@ The UBI 10 rc.2 digests passed three live workflows (20.36–22.24 seconds), a f
 
 The temporary release and namespace have been deleted, including the copied model Secret and namespace image references. Shared model infrastructure was not changed. No hosted QuickStart service remains.
 
-The separate CPU-labeled model trial failed at draft generation because its context window was too small. It is not a qualifying configuration. See docs/ai-workflow.md for the stage explanation and measurements.
+The separate CPU-labeled model trial failed at draft generation because its context window was too small. It is not a qualifying configuration. See the [historical workflow](../../history/ai-workflow-before-local-first.md) for the stage explanation and measurements.
 
 ## Historical rc.1 evidence
 
@@ -62,4 +64,4 @@ Full scanner outputs are retained outside the repository; the committed summary 
 
 ## Handoff
 
-Use the rc.3 image lock and standalone deployment instructions. Validation evidence is historical; no maintained demo endpoint is part of the QuickStart. Run `scripts/validate-live.py` in a new user-owned deployment to repeat the workload. It exits 2 when citation review is required. Use the documented Helm cleanup afterward and retain only sanitized evidence.
+Do not run the current one-call validator against rc.3: it expects a discovery response that rc.3 does not implement. To reproduce an old result, use the source revision and matching validation script recorded with that release in an isolated checkout. For current local use, follow the [README](../../../README.md) and current validator. No maintained demo endpoint is provided. Historical images are not a recommendation for new deployment.

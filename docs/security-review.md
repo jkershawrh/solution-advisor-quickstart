@@ -1,8 +1,10 @@
 # Security review — 2026-12-03
 
-## Current candidate: UBI 10 rc.3
+> Historical image scan and review results, not a current scan of the local Python environment. Later rc.6 image findings are in [its dated evidence](validation/2026-12-04/rc6-images.json). Local operation uses Python source; image certification is not a prerequisite.
 
-The complete agent, tools and UI migration candidates scan with **zero HIGH and zero CRITICAL findings** using the current Trivy database. The runtime is digest-pinned UBI 10, Python 3.12.16 and vendor nginx. No ignore list, severity override, package-metadata removal or CVE waiver was used. Both OS and installed Python packages were scanned.
+## Historical candidate: UBI 10 rc.3
+
+The complete agent, tools and UI migration candidates scan with **zero HIGH and zero CRITICAL findings** using the Trivy database available at that scan. The runtime is digest-pinned UBI 10, Python 3.12.16 and vendor nginx. No ignore list, severity override, package-metadata removal or CVE waiver was used. Both OS and installed Python packages were scanned.
 
 All 41 tests pass under Python 3.12. The three-image smoke test passes at UID 10001:0, including UI proxying, real MCP discovery/calls, invalid input and fail-closed model handling. The exact rc.3 digests passed the CPU workflow through both in-pod and external-route paths; see [cpu-validation.json](validation/2026-12-03/cpu-validation.json). Fresh-install, browser and catalog-outage checks belong to the historical rc.2 evidence, not a repeated rc.3 full-journey test. These are not certified images. Historical UBI 9 counts below are retained for traceability and do not describe the new candidates.
 

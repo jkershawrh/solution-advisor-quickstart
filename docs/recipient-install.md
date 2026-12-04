@@ -1,4 +1,8 @@
-# Recipient namespace readiness
+# Optional OpenShift recipient readiness
+
+For local use, follow the [README](../README.md); no namespace, image registry or
+`oc` preflight is needed. This guide applies only when choosing the optional
+[OpenShift deployment](openshift-install.md).
 
 Run the read-only preflight using Python 3 and an installed `oc` already configured
 for the intended cluster and identity. It does not log in, export authentication,
@@ -64,17 +68,17 @@ python3 -m pytest -q -p no:cacheprovider services/solution-agent/tests/test_reci
 ## Independent install evidence to return
 
 Use your own authorized registry and model endpoint; no contributor cluster address
-or account is required. Follow README build/install instructions and retain the
+or account is required. Follow the optional OpenShift build/install instructions and retain the
 source commit, exact three image digests and selected model/runtime configuration.
-After installation, run `scripts/validate-live.py`, complete the learner's prompt
-comparison, and inspect the draft and evidence in the UI. Exercise missing industry
+After installation, run `scripts/validate-live.py`, complete the learner's request/requirements
+comparison, and inspect the discovery summary and evidence in the UI. Exercise missing industry
 and dependency failure only in your isolated test release. Run the documented Helm
 uninstall and verify that owned resources are gone while existing Secrets and shared
 model services remain intact.
 
 Return a sanitized record with: reviewer/date, source revision, build or pull result,
 image digests, OpenShift/runtime versions, namespace-scoped identity scope, workload
-and citation results, manual recommendation/UI observations, failed steps and cleanup
+and citation results, manual extraction/discovery/UI observations, failed steps and cleanup
 result. Omit credentials, infrastructure addresses and customer data. This record is
-what can close R5/R7; a passing preflight or the author's own validation cannot count
-as an independent recipient installation.
+evidence for the optional historical R5/R7 deployment checks; it is not required
+for local discovery use. A preflight pass alone is not an independent installation.

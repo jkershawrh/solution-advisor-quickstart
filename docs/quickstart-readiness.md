@@ -1,37 +1,24 @@
-# rh-ai-quickstart release-candidate readiness
+# Local QuickStart status
 
-Reviewed December 3, 2026. Target: [rh-ai-quickstart](https://github.com/rh-ai-quickstart). The [organization fork](https://github.com/rh-ai-quickstart/solution-advisor-quickstart) is submitted in contribution issue #85 with `work-in-progress` status. Acceptance and certification have not occurred.
+The current source is ready to share as a **local discovery tool**. It is not a validated architecture recommendation engine. Organizational acceptance of [submission #85](https://github.com/rh-ai-quickstart/ai-quickstart-contrib/issues/85) remains a maintainer decision, not implied by tests or public source.
 
-The candidate is ready to present for **Level 1 community review**. Acceptance remains a maintainer decision. Use the [reviewer checklist](reviewer-checklist.md) for outstanding requirements and the [upstream alignment review](quickstart-alignment.md) for the business-first assessment. Level 2 redhat.com publication is a separate, later process.
+## Implemented and checked
 
-## Current rc.5 follow-up
+- Python-only localhost launcher for UI, agent and MCP catalog; configurable model endpoint and owned-process cleanup.
+- One AI extraction call, three read-only tool types, deterministic hosting exclusions and discovery questions.
+- Original request, unverified targets and illustrative workflow visible; local Markdown export implemented.
+- 84 tests passed at the latest application review, including real local/MCP transport with a synthetic model fixture.
+- Desktop and mobile browser review completed; mobile controls corrected. See [browser evidence](validation/2026-12-04/browser-review.json).
+- Secret scans passed at recorded commits; these are dated checks, not a permanent guarantee.
 
-73 tests and Helm checks pass. The hardened non-root amd64 agent completed the normal MCP workflow and all six citation checks in 64.6 seconds. All three candidate images scanned with zero HIGH/CRITICAL findings. See [normal-workflow evidence](validation/2026-12-03/prompt-hardening-validation.json). A recipient preflight and opt-in synthetic quality-review harness now make the remaining reviews reproducible. Live adversarial failures are retained; R3 remains an expert-review gate.
+## Practical limits
 
-## Historical rc.4 follow-up
+The synthetic fixture validates plumbing, not a chosen model's accuracy. Users must confirm extracted intent, especially negation. The production summary is deterministic; no architecture proposal is generated. Markdown content generation is tested and the button executed without console errors, but saved-file confirmation in the embedded browser remains unverified. No complete accessibility audit is claimed.
 
-56 tests, Helm validation, non-root image smoke checks and zero HIGH/CRITICAL findings on all three candidate images passed. The final source and built amd64 agent each completed the two-call workload against Red Hat AI Inference CPU 3.5.0/Qwen3-14B with all six citation IDs (57.87 s and 51.77 s). These are individual observations, not capacity benchmarks. See the [serving audit](validation/2026-12-03/serving-stack-audit.json) and [CPU overlay](../releases/rhai-cpu-example.yaml). Fresh OpenShift deployment, independent installation and expert recommendation review remain separate gates.
+Other model-service qualification, independent OpenShift installation and formal certification are **not local release blockers**. They are optional paths if a recipient needs them. New free-form recommendations would require separate work; their absence does not prevent using the present discovery tool.
 
-Approved-content onboarding, three role prompts, a before/after learner exercise and a recommendation-review rubric are now included. The app still uses curated JSON catalogs, not document ingestion.
+## Source versus images
 
-## Historical engineering evidence: rc.3
+Use current repository source for local use. [rc.6 images](../releases/0.1.0-rc.6-images.yaml) package discovery v1 from `83ae9e4`, before the local launcher, tailored v2 questions, export and later mobile fixes. [Image evidence](validation/2026-12-04/rc6-images.json) is specific to those artifacts. It does not qualify current source as a new container release.
 
-- Apache-2.0 license and NOTICE, authorized by the repository owner.
-- Standalone retail architecture-planning use case, diagram, Helm deployment and guided learner journey.
-- Standard MCP SDK transport; explicit industry selection; missing requirements remain unknown; model failures and detected truncation fail closed; citation coverage is visible.
-- **41 Python 3.12 tests**, Helm lint and [CI for runtime commit e0d708d](https://github.com/jkershawrh/solution-advisor-quickstart/actions/runs/47207560432) passed. Documentation changes are checked separately by subsequent CI runs.
-- Digest-pinned UBI 10 rc.3 images: **zero HIGH/CRITICAL scan findings** at validation time, plus non-root three-image smoke checks. These are time-bound scan results, not certified images.
-- Two `qwen25-3b-cpu` workflows passed on the exact rc.3 digests: **17.48 seconds inside the pod, 18.05 seconds through the external route**, with all six supplied citation IDs. Output allowance 768, deadline 180 seconds, legacy token parameter enabled. See [sanitized CPU evidence](validation/2026-12-03/cpu-validation.json).
-- Model endpoint/name, output allowance and deadline are configurable. Larger models and Mac-hosted compatible APIs have not been qualified by these runs.
-- Temporary release and namespace deleted, copied Secret removed, shared model services unchanged.
-- Secret/disclosure review found no identified credentials or NDA-sensitive material within the reviewed scope; see [disclosure review](disclosure-review.md).
-
-## Evidence boundaries
-
-The successful 3B endpoint runs supersede the earlier smaller-model incomplete-output result. The separate 8B CPU endpoint remains unqualified. Model labels do not independently establish physical hardware, runtime version or supported Red Hat AI configuration. Citation coverage does not prove answer correctness: the generated privacy assurance still needs expert review/correction.
-
-Fresh-install, browser and catalog-outage tests are **historical rc.2 evidence**, not new rc.3 executions of those checks. rc.3 adds the CPU workflow, configuration and timeout changes; see [validation history](validation/2026-12-03/README.md). The release reviewer should decide whether to repeat the complete journey on the selected handoff stack.
-
-Historical immutable references: [rc.3 images](../releases/0.1.0-rc.3-images.yaml). Historical rc.1 images retain known vulnerabilities and must not be used for new deployments. Private image access or a user-controlled build is required; the source repository is public. This QuickStart is distributed through GitHub and does not depend on a maintained hosted demo.
-
-Current immutable references: [rc.5 images](../releases/0.1.0-rc.5-images.yaml). The agent is updated; tools/UI are unchanged from rc.3. Private registry access or an independent build remains necessary.
+Earlier milestones are preserved in [readiness history](history/quickstart-readiness-before-local-first.md) and immutable validation records. Start with the [README](../README.md), not historical deployment instructions.

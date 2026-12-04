@@ -1,5 +1,7 @@
 # Documentation disclosure review — 2026-12-03
 
+> Dated disclosure observations only. Later local changes are described in the [README](../README.md). Do not infer a fresh history-wide or legal audit from this record.
+
 Scope: tracked source, documentation, catalogs, validation evidence and Git history in this repository. This review found no credentials, confidential customer data, non-public SKU specifications, pricing commitments, or embargoed roadmap material. Git-history secret scanning also passed. This is a content/secret audit, not legal certification against agreements unavailable to the reviewer.
 
 - Catalog evidence links to public Red Hat documentation/support matrices and Intel product-family information.

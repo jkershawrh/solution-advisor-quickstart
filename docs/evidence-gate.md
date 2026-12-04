@@ -36,19 +36,19 @@ The UI renders source records separately for inspection, not as approved claims.
 Dependency failures remain errors; the fallback does not conceal an unavailable
 model or catalog. No additional judge-model call is used.
 
-## Remaining work
+## Optional future recommendation work
 
 Scoped product review, provenance/expiry checks, a complete qualified topology and
 constrained, claim-level synthesis are still needed before enabling recommendations.
 Do not change a review-status string to bypass this gate; there is no approval
-switch. R3 expert acceptance remains open. The historical prompt-review harness
+switch. This is future recommendation work (historical R3), not a requirement for using the local discovery tool. The historical prompt-review harness
 explicitly calls `experimental_generate_brief`, outside the production path, to
 retain reproducible adverse samples. Its citation passes are not gate passes.
 
-The [rc.6 image lock](../releases/0.1.0-rc.6-images.yaml) packages this behavior.
+The [rc.6 image lock](../releases/0.1.0-rc.6-images.yaml) packages the earlier v1 gate, not current local v2 questions/export.
 [Packaged checks](validation/2026-12-04/rc6-images.json) passed using real MCP and
 synthetic requirements, with no model inference. Separate source-level live CPU
-evidence is retained. Independent rc.6 OpenShift installation remains pending.
+evidence is retained. Independent rc.6 OpenShift installation remains pending and is optional for local users.
 
 ## Local discovery handoff (policy v2)
 

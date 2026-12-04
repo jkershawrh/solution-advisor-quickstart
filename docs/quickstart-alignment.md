@@ -1,5 +1,7 @@
 # Business-first QuickStart alignment review
 
+> Historical upstream comparison captured December 3, 2026; no fresh upstream policy check is claimed. The app now returns local discovery summaries, not proposals or role-prompt comparisons. The [current handoff](reviewer-checklist.md) states local scope. Upstream maintainers decide acceptance independently; changing our scope does not waive their requirements.
+
 Reviewed December 3, 2026 against the upstream files below. This is a contributor assessment, not approval by rh-ai-quickstart. Only the named files/sections were reviewed; this is not an audit of the entire organization.
 
 ## What upstream actually requires

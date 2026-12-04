@@ -308,6 +308,8 @@ local launcher; use this repository source for the local path.
 This is a self-run GitHub QuickStart, not a maintained hosted service or a certified
 model stack. See the [reviewer checklist](docs/reviewer-checklist.md).
 
+See the [documentation map](docs/README.md) for current guides versus optional and historical material.
+
 ## Repository structure
 
 - `services/`: agent, MCP catalogs and browser UI.

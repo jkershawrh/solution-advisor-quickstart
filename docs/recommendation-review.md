@@ -1,4 +1,4 @@
-# Recommendation review
+# Experimental recommendation review
 
 > Current source uses the [evidence-first discovery gate](evidence-gate.md). Production responses are deterministic discovery summaries, not model-generated proposals. Drafting prompts and historical two-call reviews below apply to the experimental generator only.
 
@@ -6,9 +6,9 @@ Status: **baseline and hardened live runs collected; expert acceptance remains o
 cases below are reviewer exercises. Actual outputs are retained separately in
 [baseline evidence](validation/2026-12-03/recommendation-baseline.json); these are
 not a claim that the deployed model passes semantic review. Prompt changes guide generation; they do not enforce semantic accuracy.
-This rubric supports the open recommendation-quality review (R3).
+This rubric supports research into future recommendation generation (historical R3). It is not an additional acceptance gate for the current local discovery tool. Production `generate_brief` calls the deterministic gate and does not invoke this drafting model.
 
-## What the application actually checks
+## What the experimental harness checks
 
 `understand_requirements` requests JSON and retains values that occur in the user
 request, using a case-insensitive substring check. Missing or rejected values become
@@ -17,7 +17,7 @@ completeness or negation: `cloud storage` occurs in `no cloud storage`, and a la
 value could be copied into a budget field. Review the original request as well as
 the extracted requirements.
 
-`generate_brief` sends requirements, selection and compact catalog records to the
+`experimental_generate_brief` sends requirements, selection and compact catalog records to the
 model. Record limitations, evidence status, source scope and review status reach
 the prompt; source URLs are omitted there. A mounted advisor prompt is prepended.
 The returned draft is not semantically rejected or rewritten by `evaluate_citations`.
