@@ -35,7 +35,16 @@ whether interactive latency or batch processing is needed. Do not report a targe
 as achieved performance. Inspect citations separately: they measure record-ID
 coverage, not factual correctness or deployment approval.
 
-## 6. Validate and hand off
+## 6. Save a useful handoff
+
+Review **Questions still to answer** and **Confirm what we understood**. Provided
+targets appear as confirmations, not achieved measurements. The illustrative catalog
+workflow is attributed content, not an approved architecture. Open **Decision boundary**
+for the detailed limits, then choose **Download discovery brief**. The Markdown file
+contains the original request, catalog workflow, questions, policy/catalog versions
+and unresolved decisions. It downloads locally and is not uploaded to another service.
+
+## 7. Validate and hand off
 
 Run `scripts/validate-live.py` as documented in the README. Current source expects
 one model call for extraction, all three MCP tool types, and a discovery summary.
@@ -47,7 +56,7 @@ Role-specific drafting prompts and the experimental recommendation harness remai
 available for isolated research; they do not change the production summary. See
 [evidence gate](evidence-gate.md) and [customization](customization.md).
 
-## 7. Clean up
+## 8. Clean up
 
 For local use, press Ctrl+C in the launcher terminal. It stops its UI, agent and
 MCP processes, leaving your model server intact. For optional OpenShift installs,

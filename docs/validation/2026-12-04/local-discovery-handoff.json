@@ -1,0 +1,10 @@
+{
+  "scope": "Local discovery handoff; no new model or infrastructure qualification",
+  "tests_passed": 84,
+  "javascript_syntax": "passed",
+  "isolated_render_and_export_checks": "passed: escaped target text, required headings, original request, decision limits in Markdown",
+  "visual_browser_review": "not performed",
+  "policy_version": "evidence-discovery-v2",
+  "immutable_image": "not built; rc.6 remains v1",
+  "model_calls": "unchanged: one extraction call"
+}

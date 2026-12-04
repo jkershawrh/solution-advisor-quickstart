@@ -14,7 +14,9 @@ It does not connect to inventory, place orders or approve an architecture.
 The current workflow uses **one AI call** to extract requirements, reads three
 read-only MCP catalog tool types, then applies deterministic evidence checks.
 The result is a discovery summary, not an AI-generated architecture proposal.
-Customer targets are not measurements. Unknown topology stays unresolved, and
+The UI distinguishes missing information from extracted values to confirm and
+exports a local Markdown discovery brief. The selected workflow is shown as an
+illustrative catalog example. Customer targets are not measurements. Unknown topology stays unresolved, and
 known prohibited hosting combinations are reported with their record IDs.
 
 ```mermaid

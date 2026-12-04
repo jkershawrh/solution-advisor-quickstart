@@ -49,3 +49,7 @@ The [rc.6 image lock](../releases/0.1.0-rc.6-images.yaml) packages this behavior
 [Packaged checks](validation/2026-12-04/rc6-images.json) passed using real MCP and
 synthetic requirements, with no model inference. Separate source-level live CPU
 evidence is retained. Independent rc.6 OpenShift installation remains pending.
+
+## Local discovery handoff (policy v2)
+
+The report retains the original customer request and adds structured `questions`: missing fields prompt discovery; supplied values require confirmation. `pattern_context` quotes the selected catalog name and workflow as `illustrative_catalog_content`, not validated design. The browser presents these separately from technical diagnostics and exports a local Markdown brief. This adds no model call or approval status. Published rc.6 images retain v1; use current source for this local improvement.

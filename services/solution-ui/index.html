@@ -26,6 +26,10 @@ details pre{background:#F5F5F5;padding:10px;border-radius:4px;margin-top:6px;fon
 #prompt{flex:1;resize:none;border:1px solid #CCC;border-radius:6px;padding:10px 12px;font-size:14px;font-family:inherit;min-height:44px;max-height:120px;outline:none}
 #prompt:focus{border-color:#EE0000}
 #send{background:#EE0000;color:#FFF;border:none;border-radius:6px;padding:10px 20px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.discovery-card{border-left:3px solid #EE0000;padding:10px 14px;margin:12px 0;background:#fafafa}
+.discovery-card h3{font-size:14px;margin-bottom:6px}
+.discovery-card ul{padding-left:20px}
+.download{margin-top:12px;padding:8px 12px;border:1px solid #888;background:white;cursor:pointer;border-radius:4px}
 #send:hover{background:#CC0000}
 #send:disabled{background:#999;cursor:not-allowed}
 .spinner{display:inline-block;width:18px;height:18px;border:2px solid #DDD;border-top-color:#EE0000;border-radius:50%;animation:spin .6s linear infinite;margin-right:8px;vertical-align:middle}
@@ -99,6 +103,45 @@ function renderInference(logs) {
   return h + '</details>';
 }
 
+function renderDiscovery(data) {
+  const report = data.evidence_check || {};
+  const pattern = report.pattern_context || {};
+  let html = '<div class="discovery-card"><h3>Illustrative catalog workflow</h3>';
+  html += '<p>' + esc(pattern.name || 'No named pattern supplied') + '</p><p>' + esc(pattern.flow || 'Workflow still needs definition') + '</p>';
+  html += '<small>Catalog content — not a validated architecture or deployment recommendation.</small></div>';
+  for (const kind of ['missing', 'confirm']) {
+    const items = (report.questions || []).filter(q => q.kind === kind);
+    html += '<div class="discovery-card"><h3>' + (kind === 'missing' ? 'Questions still to answer' : 'Confirm what we understood') + '</h3><ul>';
+    for (const q of items) {
+      const value = Array.isArray(q.value) ? q.value.join('; ') : q.value;
+      html += '<li>' + (value ? '<strong>' + esc(value) + '</strong> — ' : '') + esc(q.question) + '</li>';
+    }
+    html += items.length ? '</ul></div>' : '</ul><p>No missing fields identified by extraction; verify against the original request.</p></div>';
+  }
+  return html;
+}
+
+function downloadDiscovery(data) {
+  const report = data.evidence_check || {};
+  const pattern = report.pattern_context || {};
+  // Plain text export: quote user/catalog values without interpreting Markdown or HTML.
+  const quote = value => String(value || '').split('\n').map(line => '> ' + line).join('\n');
+  const lines = ['# Discovery brief', '', 'Status: ' + report.status + ' — not an approved architecture.',
+    '', '## Original customer request', quote(report.customer_request), '', '## Illustrative catalog workflow',
+    quote(pattern.name), quote(pattern.flow), 'Catalog example only; product and topology review remain required.',
+    '', '## Questions and confirmations'];
+  for (const q of report.questions || []) {
+    lines.push('', q.kind === 'missing' ? 'Missing information:' : 'Confirm customer text (unverified):');
+    if (q.value) lines.push(quote(Array.isArray(q.value) ? q.value.join('; ') : q.value));
+    lines.push(quote(q.question));
+  }
+  lines.push('', '## Evidence checks', quote(data.brief), '', 'Catalog version: ' + data.catalog_version,
+    'Policy version: ' + report.policy_version, '', 'No measured performance, savings or compliance approval is included.');
+  const url = URL.createObjectURL(new Blob([lines.join('\n')], {type:'text/markdown;charset=utf-8'}));
+  const a = document.createElement('a'); a.href = url; a.download = 'discovery-brief.md'; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 async function send() {
   const text = prompt.value.trim();
   if (!text || busy) return;
@@ -118,14 +161,19 @@ async function send() {
     if (!res.ok) throw new Error('HTTP ' + res.status + ': ' + (await res.text()));
     const data = await res.json();
     const brief = data.brief || data.recommendation || data.response || JSON.stringify(data, null, 2);
-    let html = '<p><strong>Discovery summary — architecture decision pending</strong></p><div>' + esc(brief).replace(/\n/g, '<br>') + '</div>';
-    html += '<details open><summary>Evidence checks and customer requirements</summary><pre>' + esc(JSON.stringify(data.evidence_check, null, 2)) + '</pre></details>';
-    html += '<details open><summary>Why this pattern?</summary><pre>' + esc(JSON.stringify(data.selection, null, 2)) + '</pre></details>';
-    html += '<details open><summary>Citation coverage</summary><pre>' + esc(JSON.stringify(data.grounding, null, 2)) + '</pre></details>';
+    let html = '<p><strong>Discovery summary — architecture decision pending</strong></p>' + renderDiscovery(data);
+    html += '<details><summary>Decision boundary</summary><div>' + esc(brief).replace(/\n/g, '<br>') + '</div></details>';
+    html += '<details><summary>Evidence checks and customer requirements</summary><pre>' + esc(JSON.stringify(data.evidence_check, null, 2)) + '</pre></details>';
+    html += '<details><summary>Why this pattern?</summary><pre>' + esc(JSON.stringify(data.selection, null, 2)) + '</pre></details>';
+    html += '<details><summary>Citation coverage</summary><pre>' + esc(JSON.stringify(data.grounding, null, 2)) + '</pre></details>';
     html += '<p>Catalog version: ' + esc(data.catalog_version) + '</p>';
     html += renderTools((data.inference_log || []).filter(x => x.tool));
     html += renderInference((data.inference_log || []).filter(x => x.model));
     loading.innerHTML = '<div class="ts">' + ts() + '</div>' + html;
+    const download = document.createElement('button');
+    download.className = 'download'; download.textContent = 'Download discovery brief';
+    download.addEventListener('click', () => downloadDiscovery(data));
+    loading.appendChild(download);
   } catch (e) {
     loading.innerHTML = '<div class="ts">' + ts() + '</div><div class="error">Error: ' + esc(e.message) + '</div>';
   }

@@ -33,14 +33,36 @@ def assess_evidence(state):
     if any(source.get('review_status') != 'reviewed' for r in records for source in r.get('sources', []) if isinstance(source, dict)):
         reasons.append('source_review_required')
     reasons.append('architecture_qualification_required')
+    requirements = state.get('requirements') or {}
+    labels = {
+        'workload_type':'What business task should the assistant help complete?',
+        'latency_requirements':'What response time is needed, and is batch processing acceptable?',
+        'throughput_needed':'How many users or requests must it handle?',
+        'budget_range':'What budget and cost assumptions should guide evaluation?',
+        'current_stack':'Which systems, product versions and model endpoint are available?',
+    }
+    questions = []
+    for field, question in labels.items():
+        value = requirements.get(field)
+        provided = isinstance(value, str) and bool(value.strip()) and value != 'not specified'
+        questions.append({'field':field, 'kind':'confirm' if provided else 'missing',
+                          'value':value if provided else None,
+                          'question':'Confirm this extracted customer requirement and how it will be validated.' if provided else question})
+    questions.append({'field':'constraints','kind':'confirm',
+                      'value':copy.deepcopy(requirements.get('constraints', [])),
+                      'question':'Confirm data location, access, privacy and human decision responsibilities against the original request.'})
     # No status here grants semantic approval. Even a resolved topology needs
     # version, workload, provenance and product-expert qualification.
-    return {'policy_version':'evidence-discovery-v1',
+    return {'policy_version':'evidence-discovery-v2',
             'status':'blocked' if conflicts else 'needs_review',
             'response_kind':'discovery_summary', 'reason_codes':reasons,
             'conflicts':conflicts, 'topology_unresolved':unresolved,
             'record_ids':[r['id'] for r in records if isinstance(r.get('id'), str)],
-            'customer_requirements':copy.deepcopy(state.get('requirements') or {}),
+            'customer_requirements':copy.deepcopy(requirements),
+            'customer_request':state.get('query', ''),
+            'questions':questions,
+            'pattern_context':{'id':architecture.get('id'), 'name':architecture.get('name'),
+                               'flow':architecture.get('flow'), 'status':'illustrative_catalog_content'},
             'requirements_status':'Customer text extracted by AI; confirm against original request. Not measured capabilities.',
             'measurements':[],
             'limitations':['Only exact structured host exclusions are checked; absence of a conflict is not proof of support.',

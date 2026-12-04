@@ -49,3 +49,23 @@ def test_fallback_does_not_call_model_or_echo_unsupported_claims(monkeypatch):
     assert '40%' not in r['brief'] and 'guaranteed' not in r['brief']
     assert r['evidence_check']['response_kind']=='discovery_summary'
     assert s==before
+
+
+def test_discovery_questions_distinguish_missing_and_provided_targets():
+    s=state()
+    s['requirements']['budget_range']='not specified'
+    r=assess_evidence(s)
+    assert r['customer_request']==s['query']
+    questions={q['field']:q for q in r['questions']}
+    assert questions['latency_requirements']['kind']=='confirm'
+    assert questions['latency_requirements']['value']=='10ms but batch OK'
+    assert questions['budget_range']['kind']=='missing'
+    assert r['measurements']==[]
+
+
+def test_pattern_is_quoted_catalog_context_not_validated_recommendation():
+    s=state();s['architecture'].update(name='Retail inventory',flow='Records → tools → draft → planner')
+    r=assess_evidence(s)
+    assert r['pattern_context']['flow']=='Records → tools → draft → planner'
+    assert r['pattern_context']['status']=='illustrative_catalog_content'
+    assert r['status']=='needs_review'
