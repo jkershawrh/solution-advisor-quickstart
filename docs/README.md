@@ -10,7 +10,8 @@ Start with the [repository README](../README.md) for local setup and a first req
 - [Audience guidance](audience-guidance.md): architects, specialists and sellers.
 - [Catalog policy](catalog-policy.md) and [customization](customization.md): edit local source records and restart.
 - [Evidence gate](evidence-gate.md): exact hosting checks, unknowns and limitations.
-- [Readiness](quickstart-readiness.md), [progress](progress.md), [scope](quickstart-plan.md) and [handoff](reviewer-checklist.md): current local delivery boundaries.
+- [Readiness](quickstart-readiness.md) and [handoff](reviewer-checklist.md): delivery boundaries and reviewer walkthrough.
+- [Customer customization example](customer-example.md): adapt an existing pattern and verify what changes in the app.
 
 ## Optional or historical material
 
@@ -25,3 +26,5 @@ Start with the [repository README](../README.md) for local setup and a first req
 Published rc.6 images implement discovery v1. Current source implements local
 v2 questions/export and UI fixes. Source, container, live-model, synthetic-fixture
 and browser checks are separate evidence; none is a blanket quality guarantee.
+
+Keep user instructions here; dated plans and progress snapshots belong in `history/`. Preserve useful validation evidence with its tested revision and limitations rather than treating old results as current.

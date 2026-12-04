@@ -297,6 +297,7 @@ follow-on work, not blockers for the local QuickStart.
 
 ## Customize and understand the limits
 
+- [Customer customization example](docs/customer-example.md): adapt a fictional manufacturing discovery conversation.
 - [Approved catalog customization](docs/customization.md): curate evidence; no automatic document ingestion.
 - [Evidence gate](docs/evidence-gate.md): known exclusions, unresolved topology and remaining recommendation work.
 - [Audience guidance](docs/audience-guidance.md): architect and technical-seller use cases.

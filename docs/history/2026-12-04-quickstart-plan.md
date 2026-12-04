@@ -1,3 +1,5 @@
+> Archived snapshot, December 4, 2026. Use the [current README](../../README.md) and [handoff](../reviewer-checklist.md) for current instructions.
+
 # Local QuickStart scope and journey
 
 ## Outcome
@@ -14,7 +16,7 @@ Help an architect or technical seller turn a business request into an evidence-b
 6. Download the discovery brief. Stop the launcher; your model server remains yours to manage.
 7. For local catalog edits, run tests and restart the launcher, then compare returned records.
 
-Implementation and validation status are in [readiness](quickstart-readiness.md). Historical plans are [retained separately](history/quickstart-plan-before-local-first.md); their mandatory cluster and two-call drafting steps are superseded.
+Implementation and validation status are in [readiness](../quickstart-readiness.md). Historical plans are [retained separately](../history/quickstart-plan-before-local-first.md); their mandatory cluster and two-call drafting steps are superseded.
 
 ## Optional future work
 
