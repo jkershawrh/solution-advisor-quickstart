@@ -1,6 +1,10 @@
 # Release candidate validation — 2026-12-03
 
-## Current rc.4 serving qualification
+## Current rc.5 prompt-hardening checks
+
+See [normal-workflow validation](prompt-hardening-validation.json), the [retained adversarial baseline](recommendation-baseline.json) and [review rubric](../../recommendation-review.md). 73 tests and Helm checks pass; the non-root amd64 container completed the normal workflow with all six citations. All three images scanned with zero HIGH/CRITICAL findings. Prompt changes mitigate a demonstrated unsupported-guarantee failure; semantic review remains mandatory. The [rc.5 image lock](../../../releases/0.1.0-rc.5-images.yaml) pins the changed agent and unchanged tools/UI.
+
+## Historical rc.4 serving qualification
 
 The [serving audit](serving-stack-audit.json) records the exact Red Hat AI Inference CPU 3.5.0 image/model provenance, client settings, two passing final runs, earlier failures and review limits. The [rc.4 image lock](../../../releases/0.1.0-rc.4-images.yaml) identifies the tested agent update and unchanged tools/UI. 56 tests, Helm, non-root smoke and zero HIGH/CRITICAL image scan findings passed. No temporary OpenShift application deployment was created in this follow-up.
 

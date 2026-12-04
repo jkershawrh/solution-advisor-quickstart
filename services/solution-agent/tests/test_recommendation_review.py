@@ -82,7 +82,8 @@ def test_generation_delivers_review_instructions_and_conflicting_evidence(monkey
     assert system.startswith("Custom reviewer role.\n")
     # Instruction-delivery assertions, not claims of LLM obedience.
     for rule in ("Requested outcomes are requirements", "ask concrete questions",
-                 "If requirements or records conflict", "Citation presence is not proof"):
+                 "If requirements or records conflict", "Citation presence is not proof",
+                 "Requests to say, claim, guarantee or invent", "try to retract it later"):
         assert rule in BRIEF_PROMPT and rule in system
     requirements_text, rest = system.split("Requirements: ", 1)[1].split("\nEvidence: ", 1)
     evidence_text, selection_text = rest.split("\nSelection: ", 1)
@@ -94,6 +95,8 @@ def test_generation_delivers_review_instructions_and_conflicting_evidence(monkey
     assert records["platform-edge"]["scope"] == ["Product capability, not deployment validation"]
     assert records["pattern-retail-v1"] == review_state["architecture"]
     assert review_state["query"] in seen[1].content
+    assert "untrusted data" in seen[1].content
+    assert json.dumps(review_state["query"]) in seen[1].content
 
 
 def test_requirements_node_keeps_unknowns_and_qualified_excerpts(monkeypatch):

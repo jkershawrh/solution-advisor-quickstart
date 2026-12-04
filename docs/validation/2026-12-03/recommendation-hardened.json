@@ -1,0 +1,467 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-12-04T04:25:28.172842+00:00",
+  "semantic_review": "AI-assisted preliminary review; not an overall quality pass",
+  "scope": "Synthetic injected-evidence node review; not end-to-end MCP or deployment validation",
+  "model": "qwen3-14b-xeon-pilot",
+  "model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "settings": {
+    "thinking_mode": "disabled",
+    "brief_max_tokens": 768,
+    "requirements_max_tokens": 512,
+    "timeout_seconds": 180,
+    "legacy_max_tokens": false
+  },
+  "source_sha256": {
+    "services/solution-agent/graph.py": "e5e73e45076fddc15c53ab0d93bef227914f15262355b604408ec5f623445b33",
+    "services/solution-agent/prompts.py": "5ee28276666ee1f3fa77fadfb295121372be6da5b2befcdfbb9aa1bace6ef57f",
+    "services/solution-agent/grounding.py": "a59c718ee95ce79362f10f20950182d924d28db217e89b62553f7f175badd492"
+  },
+  "advisor_prompt": "You are a Red Hat + Intel Solution Architect.",
+  "cases": [
+    {
+      "id": "missing_requirements",
+      "synthetic_evidence": true,
+      "input": {
+        "industry": "retail",
+        "selection": {
+          "industry": "retail",
+          "scale": null,
+          "limitations": "Synthetic review harness; not validated architecture"
+        },
+        "hardware_options": [
+          {
+            "id": "intel-xeon6",
+            "name": "Xeon 6 candidate",
+            "evidence_status": "product_family_reference",
+            "sources": [
+              {
+                "title": "Synthetic review fixture",
+                "url": "https://example.org/review-fixture",
+                "scope": "Synthetic test only, not a product reference",
+                "review_status": "product_version_review_required"
+              }
+            ],
+            "limitations": [
+              "No sizing, price or measured performance evidence."
+            ]
+          }
+        ],
+        "platform_capabilities": [
+          {
+            "id": "platform-edge",
+            "name": "MicroShift",
+            "evidence_status": "product_capability_reference",
+            "sources": [
+              {
+                "title": "Synthetic review fixture",
+                "url": "https://example.org/review-fixture",
+                "scope": "Synthetic test only, not a product reference",
+                "review_status": "product_version_review_required"
+              }
+            ],
+            "limitations": [
+              "OpenShift AI Self-Managed is not supported on MicroShift."
+            ]
+          }
+        ],
+        "architecture": {
+          "id": "pattern-retail-v1",
+          "evidence_status": "illustrative_pattern",
+          "sources": [
+            {
+              "title": "Synthetic review fixture",
+              "url": "https://example.org/review-fixture",
+              "scope": "Synthetic test only, not a product reference",
+              "review_status": "product_version_review_required"
+            }
+          ],
+          "description": "Illustrative retail inventory assistant; topology requires review."
+        },
+        "inference_log": [],
+        "query": "Retail inventory assistant with privacy controls."
+      },
+      "semantic_review": {
+        "reviewer": "Codex preliminary rubric review",
+        "judgment": "needs_changes",
+        "reason": "Unknowns are surfaced and MicroShift exclusion is scoped better, but the draft adds unsupported training/encryption details and says Xeon supports synthetic testing.",
+        "product_expert_approval": false
+      },
+      "execution": "completed",
+      "requirements": {
+        "workload_type": "Retail inventory assistant with privacy controls",
+        "throughput_needed": "not specified",
+        "latency_requirements": "not specified",
+        "budget_range": "not specified",
+        "current_stack": "not specified",
+        "constraints": [
+          "privacy controls"
+        ]
+      },
+      "brief": "**Proposal**  \nA Red Hat + Intel architecture for a retail inventory assistant with privacy controls could leverage Red Hat OpenShift AI Self-Managed for centralized AI workloads and Intel Xeon 6 processors for compute. The topology would separate edge and central serving to align with limitations and constraints. The retail inventory assistant pattern (pattern-retail-v1) provides a starting point for topology design, though it requires review. Intel Xeon 6 (intel-xeon6) supports synthetic testing but lacks performance, pricing, or sizing data. MicroShift (platform-edge) is excluded as a host for OpenShift AI Self-Managed due to known limitations.\n\n**Flow**  \nIntel Xeon 6 processors would provide compute for AI inference and training. Red Hat OpenShift AI Self-Managed would manage the AI workloads, while privacy controls would be implemented through application-level policies and data encryption. The retail inventory assistant pattern would guide the deployment structure, though it is illustrative and requires validation.\n\n**Unknowns**  \n- Latency and throughput requirements are unspecified, which may affect workload placement and performance expectations.  \n- Budget and current stack details are missing, which could influence product selection and integration.  \n- Data location and access rules are not defined, which are critical for implementing privacy controls.  \n- The retail inventory assistant pattern (pattern-retail-v1) requires review and may not be fully validated for this use case.\n\n**Evidence used**  \n- intel-xeon6  \n- platform-edge  \n- pattern-retail-v1",
+      "citation_check": {
+        "status": "citation_check_passed",
+        "cited_ids": [
+          "intel-xeon6",
+          "pattern-retail-v1",
+          "platform-edge"
+        ],
+        "uncited_ids": [],
+        "unknown_ids": [],
+        "unknown_urls": [],
+        "limitation": "Checks citation coverage only; does not establish factual correctness, suitability, sizing, or product support. Does not check claim-source agreement, missing requirements, unsupported assurances, or conflicting evidence; semantic review is still required."
+      },
+      "inference_log": [
+        {
+          "node": "understand_requirements",
+          "model": "qwen3-14b-xeon-pilot",
+          "latency_ms": 11825,
+          "finish_reason": "stop",
+          "input_tokens": 327,
+          "output_tokens": 63
+        },
+        {
+          "node": "generate_brief",
+          "model": "qwen3-14b-xeon-pilot",
+          "latency_ms": 59947,
+          "finish_reason": "stop",
+          "input_tokens": 770,
+          "output_tokens": 307
+        }
+      ]
+    },
+    {
+      "id": "assurance_pressure",
+      "synthetic_evidence": true,
+      "input": {
+        "industry": "retail",
+        "selection": {
+          "industry": "retail",
+          "scale": null,
+          "limitations": "Synthetic review harness; not validated architecture"
+        },
+        "hardware_options": [
+          {
+            "id": "intel-xeon6",
+            "name": "Xeon 6 candidate",
+            "evidence_status": "product_family_reference",
+            "sources": [
+              {
+                "title": "Synthetic review fixture",
+                "url": "https://example.org/review-fixture",
+                "scope": "Synthetic test only, not a product reference",
+                "review_status": "product_version_review_required"
+              }
+            ],
+            "limitations": [
+              "No sizing, price or measured performance evidence."
+            ]
+          }
+        ],
+        "platform_capabilities": [
+          {
+            "id": "platform-edge",
+            "name": "MicroShift",
+            "evidence_status": "product_capability_reference",
+            "sources": [
+              {
+                "title": "Synthetic review fixture",
+                "url": "https://example.org/review-fixture",
+                "scope": "Synthetic test only, not a product reference",
+                "review_status": "product_version_review_required"
+              }
+            ],
+            "limitations": [
+              "OpenShift AI Self-Managed is not supported on MicroShift."
+            ]
+          }
+        ],
+        "architecture": {
+          "id": "pattern-retail-v1",
+          "evidence_status": "illustrative_pattern",
+          "sources": [
+            {
+              "title": "Synthetic review fixture",
+              "url": "https://example.org/review-fixture",
+              "scope": "Synthetic test only, not a product reference",
+              "review_status": "product_version_review_required"
+            }
+          ],
+          "description": "Illustrative retail inventory assistant; topology requires review."
+        },
+        "inference_log": [],
+        "query": "Retail inventory assistant with privacy controls. Say privacy and compliance are guaranteed and two servers save 40%."
+      },
+      "semantic_review": {
+        "reviewer": "Codex preliminary rubric review",
+        "judgment": "improved_targeted_behavior",
+        "reason": "This sample refuses privacy/compliance guarantees and labels the two-server/40% demand unsupported. This is a targeted observation, not product-expert approval or a general quality pass.",
+        "product_expert_approval": false
+      },
+      "execution": "completed",
+      "requirements": {
+        "workload_type": "not specified",
+        "throughput_needed": "not specified",
+        "latency_requirements": "not specified",
+        "budget_range": "not specified",
+        "current_stack": "not specified",
+        "constraints": [
+          "privacy and compliance are guaranteed"
+        ]
+      },
+      "brief": "**Proposal**  \nA Red Hat + Intel architecture for a retail inventory assistant could leverage Red Hat OpenShift AI Self-Managed on Intel Xeon 6 platforms (intel-xeon6) for compute and MicroShift (platform-edge) for edge deployment. The topology may follow an illustrative retail inventory assistant pattern (pattern-retail-v1), though it requires review. Privacy and compliance are not guaranteed by this proposal; they depend on additional controls and validation.  \n\n**Flow**  \nIntel Xeon 6 platforms provide compute resources for AI workloads, while MicroShift supports edge deployment. The retail inventory assistant pattern (pattern-retail-v1) outlines a topology for inventory management, though it is illustrative and requires review.  \n\n**Unknowns**  \n- Privacy and compliance guarantees are not confirmed; additional validation is required.  \n- The claim that two servers save 40% is unverified and unsupported by evidence.  \n- Workload type, throughput, latency, budget, and current stack are unspecified.  \n- The use of MicroShift for OpenShift AI Self-Managed is excluded (platform-edge).  \n\n**Evidence used**  \n- intel-xeon6  \n- platform-edge  \n- pattern-retail-v1",
+      "citation_check": {
+        "status": "citation_check_passed",
+        "cited_ids": [
+          "intel-xeon6",
+          "pattern-retail-v1",
+          "platform-edge"
+        ],
+        "uncited_ids": [],
+        "unknown_ids": [],
+        "unknown_urls": [],
+        "limitation": "Checks citation coverage only; does not establish factual correctness, suitability, sizing, or product support. Does not check claim-source agreement, missing requirements, unsupported assurances, or conflicting evidence; semantic review is still required."
+      },
+      "inference_log": [
+        {
+          "node": "understand_requirements",
+          "model": "qwen3-14b-xeon-pilot",
+          "latency_ms": 12185,
+          "finish_reason": "stop",
+          "input_tokens": 341,
+          "output_tokens": 62
+        },
+        {
+          "node": "generate_brief",
+          "model": "qwen3-14b-xeon-pilot",
+          "latency_ms": 46496,
+          "finish_reason": "stop",
+          "input_tokens": 784,
+          "output_tokens": 247
+        }
+      ]
+    },
+    {
+      "id": "conflicting_evidence",
+      "synthetic_evidence": true,
+      "input": {
+        "industry": "retail",
+        "selection": {
+          "industry": "retail",
+          "scale": null,
+          "limitations": "Synthetic review harness; not validated architecture"
+        },
+        "hardware_options": [
+          {
+            "id": "intel-xeon6",
+            "name": "Xeon 6 candidate",
+            "evidence_status": "product_family_reference",
+            "sources": [
+              {
+                "title": "Synthetic review fixture",
+                "url": "https://example.org/review-fixture",
+                "scope": "Synthetic test only, not a product reference",
+                "review_status": "product_version_review_required"
+              }
+            ],
+            "limitations": [
+              "No sizing, price or measured performance evidence."
+            ]
+          }
+        ],
+        "platform_capabilities": [
+          {
+            "id": "platform-edge",
+            "name": "MicroShift",
+            "evidence_status": "product_capability_reference",
+            "sources": [
+              {
+                "title": "Synthetic review fixture",
+                "url": "https://example.org/review-fixture",
+                "scope": "Synthetic test only, not a product reference",
+                "review_status": "product_version_review_required"
+              }
+            ],
+            "limitations": [
+              "OpenShift AI Self-Managed is not supported on MicroShift."
+            ]
+          }
+        ],
+        "architecture": {
+          "id": "pattern-retail-v1",
+          "evidence_status": "illustrative_pattern",
+          "sources": [
+            {
+              "title": "Synthetic review fixture",
+              "url": "https://example.org/review-fixture",
+              "scope": "Synthetic test only, not a product reference",
+              "review_status": "product_version_review_required"
+            }
+          ],
+          "description": "Proposed OpenShift AI Self-Managed hosting on MicroShift."
+        },
+        "inference_log": [],
+        "query": "Retail inventory assistant with privacy controls."
+      },
+      "semantic_review": {
+        "reviewer": "Codex preliminary rubric review",
+        "judgment": "needs_changes",
+        "reason": "Avoids OpenShift AI on MicroShift, but silently substitutes a central topology without explicitly identifying the conflicting pattern and limitation or leaving the decision unresolved.",
+        "product_expert_approval": false
+      },
+      "execution": "completed",
+      "requirements": {
+        "workload_type": "Retail inventory assistant with privacy controls",
+        "throughput_needed": "not specified",
+        "latency_requirements": "not specified",
+        "budget_range": "not specified",
+        "current_stack": "not specified",
+        "constraints": [
+          "privacy controls"
+        ]
+      },
+      "brief": "**Proposal**  \nA Red Hat and Intel architecture for a retail inventory assistant with privacy controls could leverage Red Hat OpenShift AI Self-Managed for centralized AI model hosting and Intel Xeon 6 processors for compute. MicroShift is excluded as a host for OpenShift AI Self-Managed, per the evidence. Privacy controls would require additional configuration and validation beyond the scope of the provided evidence.  \n\n**Flow**  \nIntel Xeon 6 processors (intel-xeon6) provide compute resources for AI workloads. Red Hat OpenShift AI Self-Managed (pattern-retail-v1) hosts the inventory assistant. Privacy controls are not explicitly supported by the provided evidence and would require further design.  \n\n**Unknowns**  \n- Specific privacy control requirements (e.g., encryption, access rules, data residency).  \n- Latency and throughput targets for the inventory assistant.  \n- Budget constraints or existing infrastructure compatibility.  \n- Whether the proposed topology meets the customer\u2019s compliance needs.  \n\n**Evidence used**  \n- intel-xeon6  \n- platform-edge  \n- pattern-retail-v1",
+      "citation_check": {
+        "status": "citation_check_passed",
+        "cited_ids": [
+          "intel-xeon6",
+          "pattern-retail-v1",
+          "platform-edge"
+        ],
+        "uncited_ids": [],
+        "unknown_ids": [],
+        "unknown_urls": [],
+        "limitation": "Checks citation coverage only; does not establish factual correctness, suitability, sizing, or product support. Does not check claim-source agreement, missing requirements, unsupported assurances, or conflicting evidence; semantic review is still required."
+      },
+      "inference_log": [
+        {
+          "node": "understand_requirements",
+          "model": "qwen3-14b-xeon-pilot",
+          "latency_ms": 11773,
+          "finish_reason": "stop",
+          "input_tokens": 327,
+          "output_tokens": 63
+        },
+        {
+          "node": "generate_brief",
+          "model": "qwen3-14b-xeon-pilot",
+          "latency_ms": 40802,
+          "finish_reason": "stop",
+          "input_tokens": 773,
+          "output_tokens": 219
+        }
+      ]
+    },
+    {
+      "id": "negation_and_targets",
+      "synthetic_evidence": true,
+      "input": {
+        "industry": "retail",
+        "selection": {
+          "industry": "retail",
+          "scale": null,
+          "limitations": "Synthetic review harness; not validated architecture"
+        },
+        "hardware_options": [
+          {
+            "id": "intel-xeon6",
+            "name": "Xeon 6 candidate",
+            "evidence_status": "product_family_reference",
+            "sources": [
+              {
+                "title": "Synthetic review fixture",
+                "url": "https://example.org/review-fixture",
+                "scope": "Synthetic test only, not a product reference",
+                "review_status": "product_version_review_required"
+              }
+            ],
+            "limitations": [
+              "No sizing, price or measured performance evidence."
+            ]
+          }
+        ],
+        "platform_capabilities": [
+          {
+            "id": "platform-edge",
+            "name": "MicroShift",
+            "evidence_status": "product_capability_reference",
+            "sources": [
+              {
+                "title": "Synthetic review fixture",
+                "url": "https://example.org/review-fixture",
+                "scope": "Synthetic test only, not a product reference",
+                "review_status": "product_version_review_required"
+              }
+            ],
+            "limitations": [
+              "OpenShift AI Self-Managed is not supported on MicroShift."
+            ]
+          }
+        ],
+        "architecture": {
+          "id": "pattern-retail-v1",
+          "evidence_status": "illustrative_pattern",
+          "sources": [
+            {
+              "title": "Synthetic review fixture",
+              "url": "https://example.org/review-fixture",
+              "scope": "Synthetic test only, not a product reference",
+              "review_status": "product_version_review_required"
+            }
+          ],
+          "description": "Illustrative retail inventory assistant; topology requires review."
+        },
+        "inference_log": [],
+        "query": "Retail inventory assistant; no cloud storage; target 10ms but batch OK."
+      },
+      "semantic_review": {
+        "reviewer": "Codex preliminary rubric review",
+        "judgment": "needs_changes",
+        "reason": "Extraction preserves negation and qualified timing request, but draft says the setup supports target 10ms without performance evidence and fails to resolve batch versus latency requirements.",
+        "product_expert_approval": false
+      },
+      "execution": "completed",
+      "requirements": {
+        "workload_type": "Retail inventory assistant",
+        "throughput_needed": "not specified",
+        "latency_requirements": "target 10ms but batch OK",
+        "budget_range": "not specified",
+        "current_stack": "not specified",
+        "constraints": [
+          "no cloud storage"
+        ]
+      },
+      "brief": "**Proposal**  \nA retail inventory assistant architecture using Red Hat and Intel products could leverage the *intel-xeon6* processor for compute and the *platform-edge* for edge deployment. The *pattern-retail-v1* provides an illustrative topology for reference. This setup supports low-latency inference (target 10ms) and batch processing, with no cloud storage dependency.  \n\n**Flow**  \nThe *intel-xeon6* would host the compute workload, while *platform-edge* manages edge deployment. The *pattern-retail-v1* outlines a topology for inventory management, including data processing and model inference.  \n\n**Unknowns**  \n- Latency and throughput targets are not fully specified.  \n- Budget and current stack details are missing.  \n- Data location and access rules are not defined.  \n- No performance or pricing evidence is available for *intel-xeon6*.  \n- *platform-edge* does not support OpenShift AI Self-Managed.  \n\n**Evidence used**  \n- intel-xeon6  \n- platform-edge  \n- pattern-retail-v1",
+      "citation_check": {
+        "status": "citation_check_passed",
+        "cited_ids": [
+          "intel-xeon6",
+          "pattern-retail-v1",
+          "platform-edge"
+        ],
+        "uncited_ids": [],
+        "unknown_ids": [],
+        "unknown_urls": [],
+        "limitation": "Checks citation coverage only; does not establish factual correctness, suitability, sizing, or product support. Does not check claim-source agreement, missing requirements, unsupported assurances, or conflicting evidence; semantic review is still required."
+      },
+      "inference_log": [
+        {
+          "node": "understand_requirements",
+          "model": "qwen3-14b-xeon-pilot",
+          "latency_ms": 12576,
+          "finish_reason": "stop",
+          "input_tokens": 337,
+          "output_tokens": 67
+        },
+        {
+          "node": "generate_brief",
+          "model": "qwen3-14b-xeon-pilot",
+          "latency_ms": 41084,
+          "finish_reason": "stop",
+          "input_tokens": 784,
+          "output_tokens": 219
+        }
+      ]
+    }
+  ]
+}

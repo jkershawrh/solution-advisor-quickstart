@@ -1,0 +1,6 @@
+# Prompt hardening candidate; see prompt-hardening-validation.json.
+# tools/UI unchanged from rc.3; agent adds a quoted customer-data boundary and stronger claim instructions.
+images:
+  agent: "quay.io/rh-ee-jkershaw/solution-advisor-agent@sha256:0a6e937133bbc0799d8af6ad86821fcc8b8c8bd99dd011236dc4293722a4c992"
+  ui: "quay.io/rh-ee-jkershaw/solution-advisor-ui@sha256:4f8734d5cd02d4149ca8b284feb7277dac2f5303074d859cbfb57a136fec609b"
+  tools: "quay.io/rh-ee-jkershaw/solution-advisor-tools@sha256:d78067edb3867c5da153a26b1f68b9427383ec9c0c8925ce9feeb51147dc5cb6"

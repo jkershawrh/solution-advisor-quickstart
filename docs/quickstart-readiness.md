@@ -4,7 +4,11 @@ Reviewed December 3, 2026. Target: [rh-ai-quickstart](https://github.com/rh-ai-q
 
 The candidate is ready to present for **Level 1 community review**. Acceptance remains a maintainer decision. Use the [reviewer checklist](reviewer-checklist.md) for outstanding requirements and the [upstream alignment review](quickstart-alignment.md) for the business-first assessment. Level 2 redhat.com publication is a separate, later process.
 
-## Current source and rc.4 follow-up
+## Current rc.5 follow-up
+
+73 tests and Helm checks pass. The hardened non-root amd64 agent completed the normal MCP workflow and all six citation checks in 64.6 seconds. All three candidate images scanned with zero HIGH/CRITICAL findings. See [normal-workflow evidence](validation/2026-12-03/prompt-hardening-validation.json). A recipient preflight and opt-in synthetic quality-review harness now make the remaining reviews reproducible. Live adversarial failures are retained; R3 remains an expert-review gate.
+
+## Historical rc.4 follow-up
 
 56 tests, Helm validation, non-root image smoke checks and zero HIGH/CRITICAL findings on all three candidate images passed. The final source and built amd64 agent each completed the two-call workload against Red Hat AI Inference CPU 3.5.0/Qwen3-14B with all six citation IDs (57.87 s and 51.77 s). These are individual observations, not capacity benchmarks. See the [serving audit](validation/2026-12-03/serving-stack-audit.json) and [CPU overlay](../releases/rhai-cpu-example.yaml). Fresh OpenShift deployment, independent installation and expert recommendation review remain separate gates.
 
@@ -30,4 +34,4 @@ Fresh-install, browser and catalog-outage tests are **historical rc.2 evidence**
 
 Historical immutable references: [rc.3 images](../releases/0.1.0-rc.3-images.yaml). Historical rc.1 images retain known vulnerabilities and must not be used for new deployments. Private image access or a user-controlled build is required; the source repository is public. This QuickStart is distributed through GitHub and does not depend on a maintained hosted demo.
 
-Current immutable references: [rc.4 images](../releases/0.1.0-rc.4-images.yaml). The agent is updated; tools/UI are unchanged from rc.3. Private registry access or an independent build remains necessary.
+Current immutable references: [rc.5 images](../releases/0.1.0-rc.5-images.yaml). The agent is updated; tools/UI are unchanged from rc.3. Private registry access or an independent build remains necessary.

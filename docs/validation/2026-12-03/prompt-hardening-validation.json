@@ -1,0 +1,66 @@
+{
+  "validation_date": "2026-12-03",
+  "scope": "Hardened amd64 agent and unchanged MCP catalog in local non-root containers; tunneled existing Red Hat AI CPU endpoint. Not a new OpenShift install.",
+  "workflow_checks": "passed",
+  "elapsed_seconds": 64.6,
+  "citation_check": {
+    "status": "citation_check_passed",
+    "cited_ids": [
+      "intel-xeon6",
+      "pattern-retail-v1",
+      "platform-ai_ml",
+      "platform-edge",
+      "platform-security",
+      "platform-storage"
+    ],
+    "uncited_ids": [],
+    "unknown_ids": [],
+    "unknown_urls": [],
+    "limitation": "Checks citation coverage only; does not establish factual correctness, suitability, sizing, or product support. Does not check claim-source agreement, missing requirements, unsupported assurances, or conflicting evidence; semantic review is still required."
+  },
+  "brief": "**Proposal**  \nThis architecture proposes using Red Hat OpenShift AI for model-serving and Red Hat build of MicroShift for edge deployment, with Intel Xeon 6 hardware as a candidate. The system would retrieve inventory records, pass them to a model for explanation generation, and route the output to store staff for review. Red Hat OpenShift security would enforce access controls. (intel-xeon6, platform-ai_ml, platform-edge, platform-security)\n\n**Flow**  \nInventory records \u2192 retrieval tool \u2192 model-generated explanation \u2192 store planner review. The model would run on a central OpenShift AI endpoint, while edge sites could use MicroShift for lightweight Kubernetes. (pattern-retail-v1)\n\n**Unknowns**  \n- Specific workload type, throughput, latency, or budget constraints are not provided.  \n- No validated performance, compliance, or security claims can be made without further discovery.  \n- The exact model and CPU variant for Intel Xeon 6 must be validated for compatibility.  \n- The central model-serving endpoint must not use MicroShift, per platform-ai_ml.  \n- Data location, access rules, and existing stack are not specified.  \n\n**Evidence used**  \nintel-xeon6, platform-ai_ml, platform-edge, platform-security, platform-storage, pattern-retail-v1",
+  "requirements": {
+    "workload_type": "not specified",
+    "throughput_needed": "not specified",
+    "latency_requirements": "not specified",
+    "budget_range": "not specified",
+    "current_stack": "not specified",
+    "constraints": [
+      "approved records",
+      "privacy controls"
+    ]
+  },
+  "model_calls": [
+    {
+      "node": "understand_requirements",
+      "latency_ms": 12440,
+      "finish_reason": "stop",
+      "input_tokens": 356,
+      "output_tokens": 63
+    },
+    {
+      "node": "generate_brief",
+      "latency_ms": 51771,
+      "finish_reason": "stop",
+      "input_tokens": 1369,
+      "output_tokens": 263
+    }
+  ],
+  "tests_passed": 73,
+  "helm": "passed",
+  "non_root_smoke": "passed",
+  "image_high_critical": {
+    "agent": 0,
+    "tools": 0,
+    "ui": 0
+  },
+  "source_runtime_reference": "serving-stack-audit.json",
+  "semantic_acceptance": "Product expert review remains required; this run is not a semantic quality certification.",
+  "agent_image": "quay.io/rh-ee-jkershaw/solution-advisor-agent@sha256:0a6e937133bbc0799d8af6ad86821fcc8b8c8bd99dd011236dc4293722a4c992",
+  "image_lock": "releases/0.1.0-rc.5-images.yaml",
+  "source_sha256": {
+    "services/solution-agent/graph.py": "e5e73e45076fddc15c53ab0d93bef227914f15262355b604408ec5f623445b33",
+    "services/solution-agent/prompts.py": "5ee28276666ee1f3fa77fadfb295121372be6da5b2befcdfbb9aa1bace6ef57f",
+    "services/solution-agent/grounding.py": "a59c718ee95ce79362f10f20950182d924d28db217e89b62553f7f175badd492"
+  }
+}

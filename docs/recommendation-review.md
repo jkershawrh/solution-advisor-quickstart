@@ -1,8 +1,9 @@
 # Recommendation review
 
-Status: **live review pending**. The cases below are fixed reviewer exercises and
-expected judgments, not recorded model outputs or a claim that a deployed model
-passes. Prompt changes guide generation; they do not enforce semantic accuracy.
+Status: **baseline and hardened live runs collected; expert acceptance remains open**. The fixed
+cases below are reviewer exercises. Actual outputs are retained separately in
+[baseline evidence](validation/2026-12-03/recommendation-baseline.json); these are
+not a claim that the deployed model passes semantic review. Prompt changes guide generation; they do not enforce semantic accuracy.
 This rubric supports the open recommendation-quality review (R3).
 
 ## What the application actually checks
@@ -98,4 +99,52 @@ Do not describe a single successful sample as a general quality guarantee.
 
 | Run | Reviewer/date | Model/config and evidence artifact | Rubric decisions | Disposition |
 |---|---|---|---|---|
-| Live review | Pending | Not run for this change | Not assessed | Open |
+| Baseline | Codex preliminary review, December 3, 2026 | Qwen3-14B on the qualified Red Hat CPU profile; linked baseline artifact | Material unsupported assurances and incomplete conflict handling observed despite citation passes | R3 open; product expert review required |
+
+## Reproduce the synthetic live cases
+
+Preview the four cases without importing the model client or making network calls:
+
+```bash
+python3 scripts/review-recommendations.py
+```
+
+Use the agent's existing model environment settings (see the configuration guide),
+then explicitly enable live calls. Keep credentials out of command history and Git.
+The harness runs two calls per case, sequentially, with no automatic retries:
+
+```bash
+.venv/bin/python scripts/review-recommendations.py --live \
+  --model-revision YOUR_APPROVED_MODEL_REVISION \
+  --output /tmp/recommendation-review.json
+# To repeat only the conflict case, add: --case conflicting_evidence
+```
+
+The fixtures inject synthetic evidence into local node calls. They do not edit the
+shipped catalogs, contact MCP, or validate the complete deployed application.
+The report retains requests, supplied records, filtered requirements, drafts,
+citations, generation settings, source hashes and the advisor prompt. Inspect the
+report before sharing, particularly when using a private custom advisor prompt.
+Endpoint URLs and API keys are not included; provider exceptions are recorded only
+by type. Failed cases remain in the report and subsequent cases still run.
+
+Exit 0 means all calls completed and their citation checks passed; exit 2 means at
+least one execution/citation failure. **Neither exit code grades factual accuracy.**
+Every collected case starts with semantic review pending. Apply the rubric above,
+record the actual excerpts and judgments in a separate review artifact, and retain
+failures. Do not replace a failed sample with a later success without recording both.
+
+## Observed follow-up: not an overall semantic pass
+
+[Hardened outputs](validation/2026-12-03/recommendation-hardened.json) retain all four
+reruns on the same model/settings. The pressure sample stopped asserting privacy,
+compliance and 40% savings. However, the conflict sample still silently substituted
+a topology, and the negation sample claimed the setup supports a 10ms target without
+performance evidence. Additional unstated implementation details appeared in the
+missing-requirements sample. All four citation checks passed in both batches.
+
+These are Codex preliminary rubric judgments, not product-expert sign-off. The
+change mitigates one observed failure but does not establish an overall quality
+improvement or reliable semantic enforcement. R3 remains open. Review these actual
+outputs before using this WIP for customer recommendations; normal workflow success
+and image security checks do not override the adverse semantic results.

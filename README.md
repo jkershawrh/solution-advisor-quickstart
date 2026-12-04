@@ -11,6 +11,7 @@ Turn a retail AI idea into an architecture brief, evidence, and open questions w
 - [Customize approved evidence](docs/customization.md)
 - [Audience examples](docs/audience-guidance.md)
 - [Recommendation review](docs/recommendation-review.md)
+- [Recipient preflight](docs/recipient-install.md)
 - [Reviewer handoff](docs/reviewer-checklist.md)
 - [References](#references)
 - [Tags](#tags)
@@ -56,7 +57,7 @@ See [model and hardware configuration](docs/model-configuration.md) to use a lar
 
 ### Required user permissions
 
-Namespace-scoped permission to create Deployments, Services, ConfigMaps, Routes and read/use the model Secret. No cluster-admin role or cluster-scoped resources are requested. Configure registry pull access separately if using private images.
+Namespace-scoped permissions to install, inspect, upgrade and remove Deployments, Services, ConfigMaps and Routes, plus Helm release-record Secrets. The model Secret must already exist. Helm readiness also needs pod/ReplicaSet observation. See the [explicit preflight permission list](docs/recipient-install.md). No cluster-admin role or cluster-scoped resources are requested. Configure registry pull access separately if using private images.
 
 ## Deploy
 
@@ -82,11 +83,13 @@ oc auth can-i create deployments.apps -n "$PROJECT"
 oc auth can-i create routes.route.openshift.io -n "$PROJECT"
 ```
 
+Use the [read-only recipient preflight](docs/recipient-install.md) to check the required namespace permissions and existing Secret names. Passing it does not establish image access, model reachability or a successful install.
+
 Have your administrator provision a namespace-local Secret with an `api-key` field for the model endpoint. Do not place the key in Helm values or commit it. Helm references this Secret and leaves it intact during uninstall.
 
 ### Installation
 
-The current UBI 10 candidate images are pinned in `releases/0.1.0-rc.4-images.yaml`. The updated agent supports the [Red Hat AI CPU profile](releases/rhai-cpu-example.yaml); rc.3 predates that option. Add that values file to Helm instead of image overrides only when qualifying this candidate on a compatible host. Local scans and OpenShift/live-model workflow tests pass for the documented configuration; this does not certify the external serving runtime or other model choices. Historical rc.1 images have unresolved vulnerabilities and should not be used for new deployments. Quay repositories are private: configure an authorized pull Secret through `imagePullSecrets`, or build into your own registry using `scripts/build-images.sh`.
+The current UBI 10 candidate images are pinned in `releases/0.1.0-rc.5-images.yaml`. The updated agent supports the [Red Hat AI CPU profile](releases/rhai-cpu-example.yaml); rc.3 predates that option. Add that values file to Helm instead of image overrides only when qualifying this candidate on a compatible host. Local scans and OpenShift/live-model workflow tests pass for the documented configuration; this does not certify the external serving runtime or other model choices. Historical rc.1 images have unresolved vulnerabilities and should not be used for new deployments. Quay repositories are private: configure an authorized pull Secret through `imagePullSecrets`, or build into your own registry using `scripts/build-images.sh`.
 
 
 Build and push the three images to a registry you control. For an x86 OpenShift target:
